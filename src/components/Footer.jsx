@@ -32,14 +32,36 @@ export default function Footer() {
             <SiteLink className="block hover:text-bone" to="/policies">Policies</SiteLink>
             <SiteLink className="block hover:text-bone" to="/about/booking-process">Booking Process</SiteLink>
           </div>
-          <div className="space-y-3 text-sm text-bone/70">
-            <div className="eyebrow !text-bone/45">Business Hours</div>
-            <p>Mondays — Closed</p>
-            <p>Tuesday to Friday — 9am–6pm</p>
-            <p>Weekends — 4pm–8pm</p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <a href="https://www.instagram.com/yasrahbeauty?gwpx=b3d3amhtejZ6bjBy" target="_blank" rel="noreferrer" className="hover:text-bone">Instagram</a>
-              <a href="https://www.tiktok.com/@yasrahbeauty?_r=1&_t=ZS-9C3L80s8mua" target="_blank" rel="noreferrer" className="hover:text-bone">TikTok</a>
+          <div className="text-sm text-bone/70">
+            <div className="space-y-3">
+              <div className="eyebrow !text-bone/45">Business Hours</div>
+              <p>Mondays — Closed</p>
+              <p>Tuesday to Friday — 9am–6pm</p>
+              <p>Weekends — 4pm–8pm</p>
+            </div>
+
+            <div className="mt-7 border-t border-bone/15 pt-6">
+              <div className="eyebrow !text-bone/45">Follow Yasrah</div>
+              <div className="mt-4 flex items-center gap-3 font-display text-xl text-bone/90 sm:text-2xl">
+                <a
+                  href="https://www.instagram.com/yasrahbeauty?gwpx=b3d3amhtejZ6bjBy"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-b border-transparent pb-0.5 transition hover:border-bone/55 hover:text-bone"
+                >
+                  Instagram
+                </a>
+                <span className="h-4 w-px bg-bone/20" aria-hidden="true" />
+                <a
+                  href="https://www.tiktok.com/@yasrahbeauty?_r=1&_t=ZS-9C3L80s8mua"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-b border-transparent pb-0.5 transition hover:border-bone/55 hover:text-bone"
+                >
+                  TikTok
+                </a>
+              </div>
+              <p className="mt-2 text-xs tracking-[0.08em] text-bone/40">@yasrahbeauty</p>
             </div>
           </div>
         </div>
