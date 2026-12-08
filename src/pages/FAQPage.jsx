@@ -24,11 +24,13 @@ const faqs = [
 function FAQItem({ item }) {
   const [open,setOpen] = useState(false)
   return <div className="border-b border-ink/10 py-5">
-    <button className="flex w-full items-start justify-between gap-5 text-left" onClick={() => setOpen(!open)}>
-      <span className="font-display text-2xl sm:text-3xl">{item[0]}</span>
-      <span className="mt-1 text-xl">{open ? '−' : '+'}</span>
+    <button aria-expanded={open} className="group flex w-full items-start justify-between gap-5 text-left" onClick={() => setOpen(!open)}>
+      <span className="font-display text-2xl transition group-hover:translate-x-1 sm:text-3xl">{item[0]}</span>
+      <span className={`accordion-icon mt-1 ${open ? 'is-open' : ''}`} aria-hidden="true"><i/><i/></span>
     </button>
-    {open && <div className="body-copy mt-5 max-w-4xl">{item[1]}</div>}
+    <div className={`accordion-panel ${open ? 'is-open' : ''}`}>
+      <div className="overflow-hidden"><div className="body-copy max-w-4xl pt-5">{item[1]}</div></div>
+    </div>
   </div>
 }
 

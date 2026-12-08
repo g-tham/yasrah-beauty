@@ -13,9 +13,13 @@ const treatments = [
 function Treatment({t}) {
   const [open,setOpen]=useState(false)
   return <article className="border-t border-ink/15 py-6 sm:py-8">
-    <button onClick={()=>setOpen(!open)} className="group flex w-full items-center justify-between gap-5 py-1 text-left"><h2 className="font-display text-3xl sm:text-5xl">{t.name}</h2><span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink/15 text-xl">{open?'−':'+'}</span></button>
+    <button aria-expanded={open} onClick={()=>setOpen(!open)} className="group flex w-full items-center justify-between gap-5 py-1 text-left"><h2 className="font-display text-3xl transition group-hover:translate-x-1 sm:text-5xl">{t.name}</h2><span className={`accordion-icon ${open ? 'is-open' : ''}`} aria-hidden="true"><i/><i/></span></button>
     <p className="body-copy mt-4 max-w-3xl">{t.summary}</p>
-    {open && (t.comingSoon ? <div className="mt-6 border-t border-ink/10 pt-6"><p className="body-copy">Coming soon.</p></div> : <div className="mt-6 grid gap-7 border-t border-ink/10 pt-6 md:grid-cols-2 md:gap-10"><div><p className="eyebrow text-ink/45">Benefits</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.benefits.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div><div><p className="eyebrow text-ink/45">Pricing</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.pricing.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div></div>)}
+    <div className={`accordion-panel ${open ? 'is-open' : ''}`}>
+      <div className="overflow-hidden">
+        {t.comingSoon ? <div className="mt-6 border-t border-ink/10 pt-6"><p className="body-copy">Coming soon.</p></div> : <div className="mt-6 grid gap-7 border-t border-ink/10 pt-6 md:grid-cols-2 md:gap-10"><div><p className="eyebrow text-ink/45">Benefits</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.benefits.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div><div><p className="eyebrow text-ink/45">Pricing</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.pricing.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div></div>}
+      </div>
+    </div>
   </article>
 }
 
@@ -24,7 +28,7 @@ export default function ClinicalPage() {
     <PageHero title="Clinical Esthetics" body="Where Science Meets Holistic Practices" />
     <section className="mx-auto max-w-6xl px-5 pt-10 lg:px-8">
       <p className="body-copy max-w-3xl">Yasrah Beauty Specialized in a range of clinical services from laser hair removal, laser skin rejuvenation, microneedling and more</p>
-      <Link to="/about/artist" className="btn-outline mt-7 w-full sm:w-auto">About Your Clinical Esthetician</Link>
+      <Link to="/about/artist" className="editorial-link mt-7">About Your Clinical Esthetician</Link>
     </section>
     <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16 lg:px-8 lg:py-20">
       {treatments.map(t=><Treatment key={t.name} t={t} />)}

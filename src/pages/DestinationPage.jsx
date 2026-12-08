@@ -1,11 +1,14 @@
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
+import LongFormChrome from '../components/LongFormChrome'
 
-const Section=({title,children,dark=false})=><section className={dark?'grain bg-smoke text-bone':''}><div className="mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8"><h2 className="font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-7 space-y-5 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
+const Section=({title,children,dark=false})=><section data-editorial-section={title} className={`editorial-section relative overflow-hidden ${dark?'editorial-dark grain bg-smoke text-bone':''}`}><div className="editorial-watermark" aria-hidden="true">{title}</div><div className="relative z-10 mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8"><div className="editorial-section-number" aria-hidden="true"/><h2 className="mt-3 font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-7 space-y-5 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
 
 export default function DestinationPage(){
   return <>
+    <LongFormChrome label="Destination Weddings" />
     <PageHero eyebrow="Destination Weddings" title="The Yasrah Destination Experience" body="Your destination may change. Your beauty experience doesn't have to." />
+    <div className="editorial-longform">
     <Section title="Your wedding may take you somewhere extraordinary.">
       <p>When it does, your beauty experience should feel just as intentional, personalized, and unforgettable.</p>
       <p>When you choose Yasrah Beauty for your destination wedding, you're not simply booking a destination hair and makeup artist. You're bringing a team you already know, trust, and feel comfortable with.</p>
@@ -39,7 +42,7 @@ export default function DestinationPage(){
       <p>Your makeup application can be thoughtfully adapted through skin preparation, product selection, complexion techniques, layering, setting, texture management, and long-wear application.</p>
       <p>Your hairstyle can be adapted through hair preparation, foundational techniques, product selection, structure, support, volume, texture management, and styling methods designed to help maintain the integrity of your look throughout the celebration.</p>
       <p>The goal isn't simply to create a beautiful look when you leave the chair.</p>
-      <p className="font-display text-2xl text-bone">The goal is to create beauty that is thoughtfully prepared for the experience ahead.</p>
+      <div className="editorial-pullquote editorial-pullquote-dark"><p>The goal is to create beauty that is thoughtfully prepared for the experience ahead.</p></div>
     </Section>
     <Section title="Your Beauty, Your Way">
       <p>Your features will always be at the centre of our artistry.</p>
@@ -82,5 +85,6 @@ export default function DestinationPage(){
       <p>Bring your vision.<br/>Bring your people.<br/>Bring the moments you'll remember forever.</p>
       <Link to="/inquire" className="btn-dark mt-6 w-full sm:w-auto">Inquire Now</Link>
     </Section>
+    </div>
   </>
 }

@@ -92,6 +92,38 @@ function MobileInquiryBar() {
   )
 }
 
+function DesktopInquiryPill() {
+  const { pathname } = useLocation()
+  const [visible, setVisible] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const footer = document.querySelector('footer')
+      const footerNear = footer ? footer.getBoundingClientRect().top < window.innerHeight + 80 : false
+      setVisible(window.scrollY > 520 && !footerNear)
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [pathname])
+
+  if (pathname === '/inquire') return null
+
+  return (
+    <div className={`fixed bottom-7 right-7 z-40 hidden transition duration-500 lg:block ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
+      <SiteLink to="/inquire" className="floating-inquire">
+        <span>Inquire</span>
+        <span aria-hidden="true">↗</span>
+      </SiteLink>
+    </div>
+  )
+}
+
 export default function App() {
   const location = useLocation()
 
@@ -120,6 +152,7 @@ export default function App() {
       </main>
       <Footer />
       <MobileInquiryBar />
+      <DesktopInquiryPill />
     </div>
   )
 }

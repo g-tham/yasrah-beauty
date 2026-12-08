@@ -1,11 +1,14 @@
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
+import LongFormChrome from '../components/LongFormChrome'
 
-const Section=({title,children,dark=false})=><section className={dark?'grain bg-smoke text-bone':''}><div className="mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8"><h2 className="font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-7 space-y-5 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
+const Section=({title,children,dark=false})=><section data-editorial-section={title} className={`editorial-section relative overflow-hidden ${dark?'editorial-dark grain bg-smoke text-bone':''}`}><div className="editorial-watermark" aria-hidden="true">{title}</div><div className="relative z-10 mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8"><div className="editorial-section-number" aria-hidden="true"/><h2 className="mt-3 font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-7 space-y-5 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
 
 export default function SouthAsianBridalPage(){
   return <>
+    <LongFormChrome label="South Asian Bridal" />
     <PageHero eyebrow="South Asian Bridal" title="Where Heritage, artistry, and beauty are thoughtfully brought together." body="Your wedding is more than a single day." />
+    <div className="editorial-longform">
     <Section title="South Asian Bridal">
       <p>South Asian weddings are filled with tradition, celebration, family, colour, emotion, and countless meaningful moments. From intimate pre-wedding ceremonies to grand receptions, every event has its own atmosphere, attire, jewellery, photography, and beauty aesthetic.</p>
       <p>Your hair and makeup should evolve with you throughout each one.</p>
@@ -30,7 +33,7 @@ export default function SouthAsianBridalPage(){
       <p>Rather than applying a predetermined bridal formula, we consider your:</p>
       <p>Facial structure • Eye shape • Skin tone and undertone • Skin texture and needs • Natural features • Hair texture and density • Personal style • Cultural background and traditions • Outfit and jewellery • Event aesthetic • Photography and lighting</p>
       <p>From there, we create a look that enhances your natural beauty while giving you the level of definition, dimension, and refinement appropriate for your celebration.</p>
-      <p className="font-display text-2xl text-bone">The goal is not to cover you.<br/>The goal is to reveal you beautifully.</p>
+      <div className="editorial-pullquote editorial-pullquote-dark"><p>The goal is not to cover you.<br/>The goal is to reveal you beautifully.</p></div>
     </Section>
     <Section title="Every Event Deserves Its Own Look">
       <p>One of the most beautiful parts of South Asian weddings is the celebration itself.</p>
@@ -81,5 +84,6 @@ export default function SouthAsianBridalPage(){
       </div>
       <Link to="/inquire" className="btn-dark mt-6 w-full sm:w-auto">Inquire Now</Link>
     </Section>
+    </div>
   </>
 }

@@ -20,8 +20,8 @@ export default function HomePage() {
             <p className="hero-copy mt-2 max-w-2xl font-display text-2xl text-bone sm:text-3xl">Enhanced Luxury, Accessible to You</p>
             <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link to="/inquire" className="btn-light w-full sm:w-auto">Inquire Now</Link>
-              <Link to="/services/bridal" className="btn-light w-full sm:w-auto">Explore Bridal</Link>
-              <Link to="/services/clinical" className="btn-light w-full sm:w-auto">Explore Esthetics</Link>
+              <Link to="/services/bridal" className="editorial-link-light">Explore Bridal</Link>
+              <Link to="/services/clinical" className="editorial-link-light">Explore Esthetics</Link>
             </div>
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function HomePage() {
             <div className="lg:pl-8 lg:pt-24">
               <h2 className="section-title">What matters to us.</h2>
               <p className="body-copy mt-6">Trust, transparency, authenticity, respect and compassion guide how Yasrah Beauty works to recreate a vision specifically curated to you.</p>
-              <Link to="/about" className="btn-outline mt-8 w-full sm:w-auto">Discover Yasrah</Link>
+              <Link to="/about" className="editorial-link mt-8">Discover Yasrah</Link>
             </div>
           </div>
         </section>
@@ -110,7 +110,7 @@ export default function HomePage() {
           <p className="eyebrow text-ink/45">South Asian Bridal</p>
           <h2 className="mx-auto mt-4 max-w-4xl font-display text-4xl sm:text-6xl">Your heritage deserves artistry as thoughtful as your love story.</h2>
           <p className="body-copy mx-auto mt-6 max-w-2xl">Where heritage, artistry, and beauty are thoughtfully brought together.</p>
-          <Link to="/services/south-asian-bridal" className="btn-dark mt-8 w-full sm:w-auto">Explore South Asian Bridal</Link>
+          <Link to="/services/south-asian-bridal" className="editorial-link mt-8">Explore South Asian Bridal</Link>
         </div>
       </section>
 
