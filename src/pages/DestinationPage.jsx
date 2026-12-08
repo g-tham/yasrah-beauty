@@ -1,3 +1,4 @@
+import EditorialList from '../components/EditorialList'
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
 import LongFormChrome from '../components/LongFormChrome'
@@ -19,7 +20,7 @@ export default function DestinationPage(){
       <h3 className="font-display text-3xl text-bone">The Uncertainty</h3>
       <p>Destination weddings naturally come with a lot of unknowns. Your beauty team should not be one of them.</p>
       <p>Rather than arriving at your destination and hoping to find artists who understand your aesthetic, your features, your cultural beauty traditions, your expectations, or the level of artistry you desire, you can bring the people who already know you.</p>
-      <ul className="space-y-2"><li>• We know what we created together at your Bridal Preview.</li><li>• We know what makes you feel beautiful.</li><li>• We understand weather changes and how that can affect overall function, finish and longevity</li><li>• We know your hair, texture, type and how it responds to styling.</li><li>• We understand your makeup preferences, skin needs, and desired finish.</li><li>• We understand the aesthetic you're creating for your wedding.</li></ul>
+      <EditorialList items={["We know what we created together at your Bridal Preview.", "We know what makes you feel beautiful.", "We understand weather changes and how that can affect overall function, finish and longevity", "We know your hair, texture, type and how it responds to styling.", "We understand your makeup preferences, skin needs, and desired finish.", "We understand the aesthetic you're creating for your wedding."]} />
       <p className="font-display text-2xl text-bone">And most importantly, we understand you.</p>
       <h3 className="pt-5 font-display text-3xl text-bone">Trust</h3>
       <p>You can settle into your wedding morning knowing the people helping you get ready are people you've already connected with, planned with, laughed with, and trusted with one of the most photographed days of your life.</p>
@@ -27,7 +28,7 @@ export default function DestinationPage(){
     <Section title="We Are Beauty Rooted in Education">
       <p>At Yasrah Beauty, our artistry is built on more than trends or techniques. It is rooted in education, fundamentals, theory, and an understanding of why beauty works the way it does.</p>
       <p>Our approach draws from foundational knowledge in:</p>
-      <p>Makeup fundamentals • Colour theory • Skin preparation • Skin analysis • Undertones • Complexion matching • Facial structure • Proportion • Texture • Dimension • Light • Photography • Product compatibility • Long-wear techniques • Hair structure • Hair texture • Hair density • Styling foundation • Volume • Support • Movement • Longevity</p>
+      <EditorialList variant="grid" items={["Makeup fundamentals", "Colour theory", "Skin preparation", "Skin analysis", "Undertones", "Complexion matching", "Facial structure", "Proportion", "Texture", "Dimension", "Light", "Photography", "Product compatibility", "Long-wear techniques", "Hair structure", "Hair texture", "Hair density", "Styling foundation", "Volume", "Support", "Movement", "Longevity"]} />
       <p>This foundation allows us to create beauty that is not only visually beautiful, but intentionally designed for you, your wedding, and your environment.</p>
       <p>And that becomes even more important when your wedding takes place somewhere different from home.</p>
     </Section>
@@ -49,7 +50,7 @@ export default function DestinationPage(){
       <p>We don't believe destination beauty should mean changing who you are to fit a particular aesthetic.</p>
       <p>Whether your vision is refined and timeless, soft and romantic, editorial and elevated, glamorous and luxurious, culturally traditional, or a modern interpretation of your heritage, our approach begins with understanding what makes you feel like yourself.</p>
       <p>We consider your:</p>
-      <p>Facial structure • Skin type and needs • Natural features • Hair texture and density • Personal style • Wedding aesthetic • Dress and accessories • Cultural traditions • Photography and lighting • Destination and climate • Wedding-day timeline</p>
+      <EditorialList variant="grid" items={["Facial structure", "Skin type and needs", "Natural features", "Hair texture and density", "Personal style", "Wedding aesthetic", "Dress and accessories", "Cultural traditions", "Photography and lighting", "Destination and climate", "Wedding-day timeline"]} />
       <p>Everything works together to create a cohesive beauty experience that feels intentional, personalized, and completely yours.</p>
     </Section>
     <Section title="More Than the Beauty Its the Memories" dark>
@@ -74,7 +75,7 @@ export default function DestinationPage(){
       <p>Bringing your dedicated Yasrah Beauty team to your destination requires travel accommodations for each artist.</p>
       <p className="font-display text-2xl text-bone">Did you know Yasrah Beauty works with an inhouse travel agent? Inquire for more info!</p>
       <p>Destination travel accommodations include:</p>
-      <ul className="space-y-2"><li>• Round-trip flights for artist(s)</li><li>• Hotel accommodations for the duration of the event schedule</li><li>• Transportation between the airport, accommodations, and wedding venues</li><li>• Applicable professional kit and luggage fees required to transport professional beauty equipment (flights etc.)</li></ul>
+      <EditorialList items={["Round-trip flights for artist(s)", "Hotel accommodations for the duration of the event schedule", "Transportation between the airport, accommodations, and wedding venues", "Applicable professional kit and luggage fees required to transport professional beauty equipment (flights etc.)"]} />
       <p>Travel requirements are customized according to your destination, event schedule, and number of artists required.</p>
     </Section>
     <Section title="Wherever Your Love Story Takes You">

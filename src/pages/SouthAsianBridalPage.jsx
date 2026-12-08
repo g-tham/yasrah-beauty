@@ -1,3 +1,4 @@
+import EditorialList from '../components/EditorialList'
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
 import LongFormChrome from '../components/LongFormChrome'
@@ -23,15 +24,15 @@ export default function SouthAsianBridalPage(){
     </Section>
     <Section title="Beauty Rooted in Education">
       <p>We believe the strongest artistry begins with understanding the fundamentals.</p>
-      <p>Our makeup approach is grounded in:</p><p>Makeup fundamentals • Colour theory • Undertone analysis • Skin preparation • Complexion matching • Facial structure • Facial balancing • Texture • Dimension • Highlight and contour • Blending • Product compatibility • Long-wear techniques • Photography • Lighting • Finishing</p>
-      <p>For hair, we focus on the foundations that allow a style to remain beautiful and supported throughout long celebrations:</p><p>Hair structure • Hair texture • Hair density • Preparation • Foundation techniques • Volume • Support • Direction • Pinning • Extensions • Veil placement • Jewellery placement • Styling longevity</p>
+      <p>Our makeup approach is grounded in:</p><EditorialList variant="grid" items={["Makeup fundamentals", "Colour theory", "Undertone analysis", "Skin preparation", "Complexion matching", "Facial structure", "Facial balancing", "Texture", "Dimension", "Highlight and contour", "Blending", "Product compatibility", "Long-wear techniques", "Photography", "Lighting", "Finishing"]} />
+      <p>For hair, we focus on the foundations that allow a style to remain beautiful and supported throughout long celebrations:</p><EditorialList variant="grid" items={["Hair structure", "Hair texture", "Hair density", "Preparation", "Foundation techniques", "Volume", "Support", "Direction", "Pinning", "Extensions", "Veil placement", "Jewellery placement", "Styling longevity"]} />
       <p>This education allows us to make informed decisions rather than simply following a trend.</p>
     </Section>
     <Section title="Your Features Come First" dark>
       <p>South Asian bridal makeup does not have to mean looking completely different from yourself.</p>
       <p>We believe your features should remain recognizable, beautiful, and celebrated.</p>
       <p>Rather than applying a predetermined bridal formula, we consider your:</p>
-      <p>Facial structure • Eye shape • Skin tone and undertone • Skin texture and needs • Natural features • Hair texture and density • Personal style • Cultural background and traditions • Outfit and jewellery • Event aesthetic • Photography and lighting</p>
+      <EditorialList variant="grid" items={["Facial structure", "Eye shape", "Skin tone and undertone", "Skin texture and needs", "Natural features", "Hair texture and density", "Personal style", "Cultural background and traditions", "Outfit and jewellery", "Event aesthetic", "Photography and lighting"]} />
       <p>From there, we create a look that enhances your natural beauty while giving you the level of definition, dimension, and refinement appropriate for your celebration.</p>
       <div className="editorial-pullquote editorial-pullquote-dark"><p>The goal is not to cover you.<br/>The goal is to reveal you beautifully.</p></div>
     </Section>
@@ -39,7 +40,7 @@ export default function SouthAsianBridalPage(){
       <p>One of the most beautiful parts of South Asian weddings is the celebration itself.</p>
       <p>Your Mehndi may feel vibrant and playful.</p><p>Your Sangeet may call for something glamorous and expressive.</p><p>Your ceremony may honour tradition and cultural symbolism.</p><p>Your reception may feel sophisticated, romantic, dramatic, or editorial.</p><p>Your beauty should move with each moment.</p>
       <p>We thoughtfully consider how your hair and makeup can complement each event while still creating a cohesive bridal identity across your entire wedding experience.</p>
-      <p>This may mean changing your:</p><p>Makeup intensity • Lip colour • Eye shape • Complexion finish • Hair silhouette • Volume • Texture • Parting • Extensions • Accessories • Jewellery placement • Veil styling</p>
+      <p>This may mean changing your:</p><EditorialList variant="grid" items={["Makeup intensity", "Lip colour", "Eye shape", "Complexion finish", "Hair silhouette", "Volume", "Texture", "Parting", "Extensions", "Accessories", "Jewellery placement", "Veil styling"]} />
       <p>The result is not four completely disconnected looks.</p><p className="font-display text-2xl">It's one beautifully considered bridal story.</p>
     </Section>
     <Section title="The Science of Long-Wear Bridal Beauty" dark>
@@ -58,12 +59,12 @@ export default function SouthAsianBridalPage(){
     </Section>
     <Section title="Hair Extensions & Bridal Structure" dark>
       <p>Extensions are not necessary for every bride, but they can make a significant difference in South Asian bridal styling.</p>
-      <p>Additional length, density, volume, and support can provide greater flexibility for:</p><p>Intricate updos • Braids • Ponytails • Long waves • Traditional hairstyles • Veil placement • Jewellery support • Fuller silhouettes • Dimensional styling</p>
+      <p>Additional length, density, volume, and support can provide greater flexibility for:</p><EditorialList variant="grid" items={["Intricate updos", "Braids", "Ponytails", "Long waves", "Traditional hairstyles", "Veil placement", "Jewellery support", "Fuller silhouettes", "Dimensional styling"]} />
       <p>For brides with fine, short, layered, or lower-density hair, extensions can also create the foundation needed for a fuller, more structured bridal hairstyle.</p>
       <p>Our goal is never to add extensions simply for the sake of it.</p><p>We recommend them when they will meaningfully improve the shape, proportion, volume, support, or longevity of your desired style.</p>
     </Section>
     <Section title="A Bridal Experience Built Around You">
-      <p>Your consultation is where everything begins.</p><p>We take the time to understand your:</p><p>Vision • Features • Wedding aesthetic • Cultural traditions • Events • Outfits • Jewellery • Hair • Skin • Photography • Timeline • Personal preferences</p>
+      <p>Your consultation is where everything begins.</p><p>We take the time to understand your:</p><EditorialList variant="grid" items={["Vision", "Features", "Wedding aesthetic", "Cultural traditions", "Events", "Outfits", "Jewellery", "Hair", "Skin", "Photography", "Timeline", "Personal preferences"]} />
       <p>Together, we can determine what makes sense for each celebration and how your looks can work together as a complete bridal experience.</p>
       <p>Because your wedding should not feel like a collection of appointments.</p><p className="font-display text-2xl">It should feel like a beautifully planned experience.</p>
     </Section>

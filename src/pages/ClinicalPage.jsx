@@ -1,3 +1,4 @@
+import EditorialList from '../components/EditorialList'
 import { useId, useState } from 'react'
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
@@ -25,7 +26,7 @@ function Treatment({t}) {
     <p className="body-copy mt-4 max-w-3xl">{t.summary}</p>
     <div id={panelId} aria-hidden={!open} className={`accordion-panel ${open ? 'is-open' : ''}`}>
       <div className="overflow-hidden">
-        <div className="mt-6 grid gap-7 border-t border-ink/10 pt-6 md:grid-cols-2 md:gap-10"><div><p className="eyebrow text-ink/65">Benefits</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.benefits.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div><div><p className="eyebrow text-ink/65">Pricing</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.pricing.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div></div>
+        <div className="mt-6 grid gap-7 border-t border-ink/10 pt-6 md:grid-cols-2 md:gap-10"><div><p className="eyebrow text-ink/65">Benefits</p><EditorialList className="mt-4 text-sm text-ink/70" items={t.benefits} /></div><div><p className="eyebrow text-ink/65">Pricing</p><EditorialList className="mt-4 text-sm text-ink/70" items={t.pricing} /></div></div>
       </div>
     </div>
   </article>

@@ -513,3 +513,47 @@ header nav .dropdown-link::after { display: none; }
     .package-summary { grid-row: span 3; grid-template-rows: subgrid; row-gap: .9rem; }
   }
 }
+
+/* Consistent, understated editorial lists across light and dark sections. */
+.editorial-list {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  column-gap: 1.15rem;
+  row-gap: 0;
+  list-style: none;
+  padding: 0;
+  min-width: 0;
+}
+.editorial-list > li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: .7rem 0;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.editorial-list > li::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .2;
+  pointer-events: none;
+}
+.editorial-list--grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.editorial-list--grid > li {
+  align-items: flex-start;
+}
+@media (min-width: 768px) {
+  .editorial-list--grid {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    column-gap: 2rem;
+  }
+}
+@media (max-width: 359px) {
+  .editorial-list--grid { column-gap: .85rem; }
+}
