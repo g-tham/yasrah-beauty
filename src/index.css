@@ -227,25 +227,6 @@ header nav a:not(.btn-dark):hover::after {
   opacity: .45;
 }
 
-.editorial-watermark {
-  position: absolute;
-  right: -1vw;
-  top: 50%;
-  transform: translateY(-50%);
-  max-width: 95vw;
-  white-space: nowrap;
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(5rem, 11vw, 12rem);
-  line-height: .8;
-  color: rgba(23,23,21,.035);
-  pointer-events: none;
-  user-select: none;
-}
-
-.editorial-dark .editorial-watermark {
-  color: rgba(241,238,232,.035);
-}
-
 .editorial-pullquote {
   margin-top: 2.25rem;
   border-top: 1px solid rgba(23,23,21,.14);
@@ -372,12 +353,6 @@ header nav a:not(.btn-dark):hover::after {
 .accordion-icon.is-open i:last-child {
   transform: rotate(0deg);
   opacity: 0;
-}
-
-@media (max-width: 1023px) {
-  .editorial-watermark {
-    font-size: clamp(4rem, 17vw, 8rem);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
