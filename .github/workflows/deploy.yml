@@ -15,10 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
 
     steps:
@@ -49,7 +46,9 @@ jobs:
 
       - name: Generate social preview
         run: |
-          curl -L --fail --silent --show-error             https://raw.githubusercontent.com/CatharsisFonts/Cormorant/master/fonts/ttf/CormorantGaramond-Regular.ttf             -o /tmp/CormorantGaramond-Regular.ttf
+          curl -L --fail --silent --show-error \
+            https://raw.githubusercontent.com/CatharsisFonts/Cormorant/master/fonts/ttf/CormorantGaramond-Regular.ttf \
+            -o /tmp/CormorantGaramond-Regular.ttf
           python scripts/generate_og_preview.py /tmp/CormorantGaramond-Regular.ttf dist/yasrah-og-preview-v5.png
 
       - name: Add SPA fallback
@@ -63,6 +62,14 @@ jobs:
         with:
           path: ./dist
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
