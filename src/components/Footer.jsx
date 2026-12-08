@@ -37,7 +37,10 @@ export default function Footer() {
             <p>Mondays — Closed</p>
             <p>Tuesday to Friday — 9am–6pm</p>
             <p>Weekends — 4pm–8pm</p>
-            <p className="pt-2">@yasrahbeauty</p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <a href="https://www.instagram.com/yasrahbeauty?gwpx=b3d3amhtejZ6bjBy" target="_blank" rel="noreferrer" className="hover:text-bone">Instagram</a>
+              <a href="https://www.tiktok.com/@yasrahbeauty?_r=1&_t=ZS-9C3L80s8mua" target="_blank" rel="noreferrer" className="hover:text-bone">TikTok</a>
+            </div>
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-bone/15 pt-6 text-[10px] uppercase tracking-[0.2em] text-bone/45 sm:flex-row sm:items-center sm:justify-between">
