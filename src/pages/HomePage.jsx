@@ -12,8 +12,7 @@ export default function HomePage() {
         <div className="absolute inset-0 z-[1] bg-gradient-to-r from-black/60 via-black/30 to-black/10" />
         <div className="relative z-10 mx-auto flex min-h-[72vh] max-w-7xl items-end px-5 pb-10 pt-20 sm:min-h-[78vh] sm:pb-14 lg:min-h-[84vh] lg:px-8 lg:pb-20">
           <div className="max-w-4xl">
-            <p className="hero-kicker eyebrow text-bone/70">Yasrah Beauty · Luxury Bridal Hair Styling & Artistry</p>
-            <h1 className="hero-title display-title mt-4">Luxury beauty, authentically yours.</h1>
+            <h1 className="hero-title display-title">Luxury beauty, authentically yours.</h1>
             <p className="hero-copy mt-6 max-w-2xl text-sm leading-7 text-bone/85 sm:text-base">Based in Calgary & Vancouver · Destination / Worldwide</p>
             <p className="hero-copy mt-2 max-w-2xl font-display text-2xl text-bone sm:text-3xl">Enhanced Luxury, Accessible to You</p>
             <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
