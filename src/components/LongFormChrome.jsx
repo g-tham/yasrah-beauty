@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { createPortal } from 'react-dom'
 import Icon from './Icon'
 
 export default function LongFormChrome({ label }) {
@@ -54,12 +53,6 @@ export default function LongFormChrome({ label }) {
         </div>
         <div className="absolute inset-x-0 bottom-0 h-px bg-ink/10" aria-hidden="true"><div className="h-full origin-left bg-ink/60" style={{ transform: `scaleX(${progress})` }} /></div>
       </nav>
-      {createPortal(
-        <aside className="fixed left-3 top-1/2 z-30 hidden -translate-y-1/2 items-center gap-3 xl:flex" aria-hidden="true">
-          <span className="vertical-label text-[9px] uppercase tracking-[0.24em] text-ink/30">{label}</span>
-          <span className="h-12 w-px bg-ink/15" />
-          <span className="vertical-label max-h-48 overflow-hidden text-[9px] uppercase tracking-[0.18em] text-ink/55">{sections[active] || label}</span>
-        </aside>, document.body)}
     </>
   )
 }

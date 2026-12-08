@@ -20,11 +20,11 @@ const Steps = ({items}) => <div className="mt-8 grid gap-px bg-ink/10 md:grid-co
 export default function BookingProcessPage() {
   return <>
     <PageHero title="Our Booking Process" body="Luxury Bridal Booking Process and Clinical Esthetics Booking Process." />
-    <section className="mx-auto max-w-7xl px-5 py-14 sm:py-20 lg:px-8">
+    <section className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8">
       <h2 className="section-title">Luxury Bridal Booking Process</h2>
       <Steps items={bridalSteps} />
       <div className="mt-8"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Start an Inquiry</Link></div>
     </section>
-    <section className="bg-white/30"><div className="mx-auto max-w-7xl px-5 py-14 sm:py-20 lg:px-8"><h2 className="section-title">Clinical Esthetics Booking Process</h2><Steps items={clinicalSteps} /><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link to="/services/clinical" className="btn-outline w-full sm:w-auto">Discover Clinical Esthetics</Link><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div></div></section>
+    <section className="bg-white/30"><div className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8"><h2 className="section-title">Clinical Esthetics Booking Process</h2><Steps items={clinicalSteps} /><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link to="/services/clinical" className="btn-outline w-full sm:w-auto">Discover Clinical Esthetics</Link><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div></div></section>
   </>
 }

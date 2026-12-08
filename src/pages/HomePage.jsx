@@ -9,10 +9,6 @@ export default function HomePage() {
       <section className="relative min-h-[72vh] overflow-hidden bg-smoke text-bone sm:min-h-[78vh] lg:min-h-[84vh]">
         <PlaceholderImage label="Home 1" className="mobile-hero-image absolute inset-0" />
         <div className="absolute inset-0 z-[1] bg-gradient-to-r from-black/60 via-black/30 to-black/10" />
-        <div className="absolute right-5 top-5 z-10 hidden items-center gap-4 text-[10px] uppercase tracking-[0.22em] text-bone/70 sm:flex">
-          <a href="https://www.instagram.com/yasrahbeauty?gwpx=b3d3amhtejZ6bjBy" target="_blank" rel="noreferrer" className="transition hover:text-bone">Instagram</a>
-          <a href="https://www.tiktok.com/@yasrahbeauty?_r=1&_t=ZS-9C3L80s8mua" target="_blank" rel="noreferrer" className="transition hover:text-bone">TikTok</a>
-        </div>
         <div className="relative z-10 mx-auto flex min-h-[72vh] max-w-7xl items-end px-5 pb-10 pt-20 sm:min-h-[78vh] sm:pb-14 lg:min-h-[84vh] lg:px-8 lg:pb-20">
           <div className="max-w-4xl">
             <p className="hero-kicker eyebrow text-bone/70">Yasrah Beauty · Luxury Bridal Hair Styling & Artistry</p>
@@ -25,15 +21,6 @@ export default function HomePage() {
               <Link to="/services/clinical" className="editorial-link-light">Explore Esthetics</Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="overflow-hidden border-y border-ink/10 bg-bone py-4" aria-label="Yasrah Beauty services and locations">
-        <div className="marquee-track whitespace-nowrap text-[10px] uppercase tracking-[0.32em] text-ink/50">
-          <span className="mx-8">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
-          <span className="mx-8" aria-hidden="true">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
-          <span className="mx-8" aria-hidden="true">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
-          <span className="mx-8" aria-hidden="true">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
         </div>
       </section>
 

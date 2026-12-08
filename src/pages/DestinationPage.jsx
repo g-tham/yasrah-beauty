@@ -2,7 +2,7 @@ import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
 import LongFormChrome from '../components/LongFormChrome'
 
-const Section=({title,children,dark=false})=><section data-editorial-section={title} className={`editorial-section relative overflow-hidden ${dark?'editorial-dark grain bg-smoke text-bone':''}`}><div className="relative z-10 mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8"><div className="editorial-section-number" aria-hidden="true"/><h2 className="mt-3 font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-7 space-y-5 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
+const Section=({title,children,dark=false})=><section data-editorial-section={title} className={`editorial-section relative overflow-hidden ${dark?'editorial-dark grain bg-smoke text-bone':''}`}><div className="relative z-10 mx-auto max-w-5xl px-5 py-10 sm:py-14 lg:px-8 lg:py-16"><div className="editorial-section-number" aria-hidden="true"/><h2 className="mt-3 font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-5 space-y-4 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
 
 export default function DestinationPage(){
   return <>

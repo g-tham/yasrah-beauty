@@ -81,12 +81,24 @@ function FloatingActions() {
     const update = () => {
       const footer = document.querySelector('footer')
       const footerNear = footer && footer.getBoundingClientRect().top < window.innerHeight + 80
-      setVisibility({ inquire: window.scrollY > 360 && !footerNear && pathname !== '/inquire', top: window.scrollY > 950 })
+      const headerBottom = document.querySelector('header')?.getBoundingClientRect().bottom || 0
+      const stickyNavigation = document.querySelector('main .bridal-tabs, main .longform-nav')
+      const stickyRect = stickyNavigation?.getBoundingClientRect()
+      const visibleTop = stickyRect && stickyRect.top <= headerBottom + 1 ? stickyRect.bottom : headerBottom
+      const inlineInquiryVisible = Array.from(document.querySelectorAll('main a[href^="/inquire"]')).some(link => {
+        const rect = link.getBoundingClientRect()
+        return rect.width > 0 && rect.height > 0 && rect.top >= visibleTop && rect.bottom <= window.innerHeight
+      })
+      setVisibility({ inquire: window.scrollY > 360 && !footerNear && !inlineInquiryVisible && pathname !== '/inquire', top: window.scrollY > 950 && !footerNear })
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
     window.addEventListener('resize', update)
+    const resize = new ResizeObserver(update)
+    const main = document.querySelector('main')
+    if (main) resize.observe(main)
     return () => {
+      resize.disconnect()
       window.removeEventListener('scroll', update)
       window.removeEventListener('resize', update)
     }

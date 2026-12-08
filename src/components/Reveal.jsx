@@ -1,20 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
-
+// Keep editorial content visible even when visitors scroll quickly or reduce motion.
 export default function Reveal({ children, className = '' }) {
-  const ref = useRef(null)
-  const [visible, setVisible] = useState(false)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setVisible(true)
-    }, { threshold: 0.12 })
-    if (ref.current) observer.observe(ref.current)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div ref={ref} className={`${className} transition-all duration-1000 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'}`}>
-      {children}
-    </div>
-  )
+  return <div className={className}>{children}</div>
 }

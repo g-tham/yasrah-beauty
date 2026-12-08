@@ -22,6 +22,7 @@ const serviceLinks = [
 export default function Header() {
   const [open, setOpen] = useState(false)
   const [dropdown, setDropdown] = useState(null)
+  const [mobileGroup, setMobileGroup] = useState(null)
   const location = useLocation()
   const header = useRef(null)
   const menuButton = useRef(null)
@@ -32,6 +33,7 @@ export default function Header() {
   const aboutActive = aboutLinks.some(([path]) => active(path))
   const servicesActive = location.pathname.startsWith('/services/')
   const closeMobile = () => setOpen(false)
+  const openMobile = () => { setMobileGroup(aboutActive ? 'about' : servicesActive ? 'services' : null); setOpen(true) }
 
   useEffect(() => {
     if (!header.current) return
@@ -93,8 +95,8 @@ export default function Header() {
     <header ref={header} className="sticky top-0 z-50 border-b border-ink/10 bg-bone/95 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-5 py-3 lg:px-8 lg:py-4">
         <div className="relative flex min-h-11 items-center justify-center lg:hidden">
-          <SiteLink to="/" className="font-display text-xl tracking-[0.16em]">YASRAH BEAUTY</SiteLink>
-          <button ref={menuButton} onClick={() => setOpen(true)} className="absolute right-0 flex h-11 w-11 items-center justify-center" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open}>
+          <SiteLink to="/" className="mobile-wordmark font-display text-xl tracking-[0.16em]">YASRAH BEAUTY</SiteLink>
+          <button ref={menuButton} onClick={openMobile} className="absolute right-0 flex h-11 w-11 items-center justify-center" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={open}>
             <span className="grid w-5 gap-[5px]" aria-hidden="true"><span className="h-px w-full bg-ink"/><span className="ml-auto h-px w-4 bg-ink"/></span>
           </button>
         </div>
@@ -105,7 +107,6 @@ export default function Header() {
             {desktopDropdown('about', 'About', aboutLinks, aboutActive, '/about')}
             {desktopDropdown('services', 'Services', serviceLinks, servicesActive)}
             <SiteLink to="/portfolio" className={navClass('/portfolio')} aria-current={active('/portfolio') ? 'page' : undefined}>Portfolio</SiteLink>
-            <span className="cursor-not-allowed text-[11px] uppercase tracking-[0.18em] text-ink/35" aria-disabled="true">Courses</span>
             <SiteLink to="/inquire" className="btn-dark !px-5 !py-3">Inquire Now</SiteLink>
           </nav>
         </div>
@@ -122,19 +123,18 @@ export default function Header() {
               <SiteLink to="/" onClick={closeMobile} className={`mobile-main-link ${active('/') ? 'is-current' : ''}`} aria-current={active('/') ? 'page' : undefined}><span>01</span>Home<Icon /></SiteLink>
             </div>
             <div className="mobile-menu-item" style={{ '--menu-order': 1 }}>
-              <div className="mobile-main-link"><span>02</span>About</div>
-              <div className="mobile-sub-links">{aboutLinks.map(mobileLink)}</div>
+              <button type="button" className={`mobile-main-link mobile-group-toggle ${aboutActive ? 'is-current' : ''}`} aria-expanded={mobileGroup === 'about'} aria-controls="mobile-about" onClick={() => setMobileGroup(v => v === 'about' ? null : 'about')}><span aria-hidden="true">02</span>About<Icon name="chevron-down" className={mobileGroup === 'about' ? 'rotate-180' : ''} /></button>
+              {mobileGroup === 'about' && <div id="mobile-about" className="mobile-sub-links">{aboutLinks.map(mobileLink)}</div>}
             </div>
             <div className="mobile-menu-item" style={{ '--menu-order': 2 }}>
-              <div className="mobile-main-link"><span>03</span>Services</div>
-              <div className="mobile-sub-links">{serviceLinks.map(mobileLink)}</div>
+              <button type="button" className={`mobile-main-link mobile-group-toggle ${servicesActive ? 'is-current' : ''}`} aria-expanded={mobileGroup === 'services'} aria-controls="mobile-services" onClick={() => setMobileGroup(v => v === 'services' ? null : 'services')}><span aria-hidden="true">03</span>Services<Icon name="chevron-down" className={mobileGroup === 'services' ? 'rotate-180' : ''} /></button>
+              {mobileGroup === 'services' && <div id="mobile-services" className="mobile-sub-links">{serviceLinks.map(mobileLink)}</div>}
             </div>
             <div className="mobile-menu-item" style={{ '--menu-order': 3 }}>
               <SiteLink to="/portfolio" onClick={closeMobile} className={`mobile-main-link ${active('/portfolio') ? 'is-current' : ''}`} aria-current={active('/portfolio') ? 'page' : undefined}><span>04</span>Portfolio<Icon /></SiteLink>
-              <div className="mt-4 pl-9 text-sm text-bone/40" aria-disabled="true">Courses · Coming soon</div>
             </div>
             <SiteLink to="/inquire" onClick={closeMobile} className="btn-light w-full">Inquire Now</SiteLink>
-            <div className="flex justify-between gap-6 border-t border-bone/15 pt-6 text-xs text-bone/65">
+            <div className="flex justify-between gap-6 pt-3 text-xs text-bone/75">
               <span className="eyebrow text-bone/50">Follow Yasrah</span>
               <div className="flex gap-5">
                 <a href="https://www.instagram.com/yasrahbeauty?gwpx=b3d3amhtejZ6bjBy" target="_blank" rel="noreferrer">Instagram</a>

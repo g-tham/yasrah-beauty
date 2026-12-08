@@ -21,7 +21,7 @@ export default function AboutPage() {
       </section>
 
       <section className="bg-white/30">
-        <div className="mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mx-auto max-w-5xl px-5 py-10 sm:py-16 lg:px-8 lg:py-20">
           <p className="eyebrow text-ink/45">Our Back Story</p>
           <h2 className="section-title mt-4">How Yasrah Beauty Was Born</h2>
           <div className="mt-8 space-y-5">

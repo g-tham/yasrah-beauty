@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
 
@@ -12,12 +12,20 @@ const treatments = [
 
 function Treatment({t}) {
   const [open,setOpen]=useState(false)
-  return <article className="border-t border-ink/15 py-6 sm:py-8">
-    <button aria-expanded={open} onClick={()=>setOpen(!open)} className="group flex w-full items-center justify-between gap-5 py-1 text-left"><h2 className="font-display text-3xl transition group-hover:translate-x-1 sm:text-5xl">{t.name}</h2><span className={`accordion-icon ${open ? 'is-open' : ''}`} aria-hidden="true"><i/><i/></span></button>
+  const panelId = useId()
+  if (t.comingSoon) return <article className="border-t border-ink/15 py-6 sm:py-8">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+      <h2 className="font-display text-3xl sm:text-5xl">{t.name}</h2>
+      <span className="coming-soon">Coming soon</span>
+    </div>
     <p className="body-copy mt-4 max-w-3xl">{t.summary}</p>
-    <div className={`accordion-panel ${open ? 'is-open' : ''}`}>
+  </article>
+  return <article className="border-t border-ink/15 py-6 sm:py-8">
+    <h2><button type="button" aria-expanded={open} aria-controls={panelId} onClick={()=>setOpen(!open)} className="group flex w-full items-center justify-between gap-5 py-1 text-left"><span className="font-display text-3xl transition group-hover:translate-x-1 sm:text-5xl">{t.name}</span><span className={`accordion-icon ${open ? 'is-open' : ''}`} aria-hidden="true"><i/><i/></span></button></h2>
+    <p className="body-copy mt-4 max-w-3xl">{t.summary}</p>
+    <div id={panelId} aria-hidden={!open} className={`accordion-panel ${open ? 'is-open' : ''}`}>
       <div className="overflow-hidden">
-        {t.comingSoon ? <div className="mt-6 border-t border-ink/10 pt-6"><p className="body-copy">Coming soon.</p></div> : <div className="mt-6 grid gap-7 border-t border-ink/10 pt-6 md:grid-cols-2 md:gap-10"><div><p className="eyebrow text-ink/45">Benefits</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.benefits.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div><div><p className="eyebrow text-ink/45">Pricing</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.pricing.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div></div>}
+        <div className="mt-6 grid gap-7 border-t border-ink/10 pt-6 md:grid-cols-2 md:gap-10"><div><p className="eyebrow text-ink/65">Benefits</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.benefits.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div><div><p className="eyebrow text-ink/65">Pricing</p><ul className="mt-4 space-y-3 text-sm leading-6 text-ink/70">{t.pricing.map(x=><li key={x} className="border-b border-ink/10 pb-3">{x}</li>)}</ul></div></div>
       </div>
     </div>
   </article>
@@ -30,7 +38,7 @@ export default function ClinicalPage() {
       <p className="body-copy max-w-3xl">Yasrah Beauty Specialized in a range of clinical services from laser hair removal, laser skin rejuvenation, microneedling and more</p>
       <Link to="/about/artist" className="editorial-link mt-7">About Your Clinical Esthetician</Link>
     </section>
-    <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16 lg:px-8 lg:py-20">
+    <section className="mx-auto max-w-6xl px-5 py-9 sm:py-14 lg:px-8 lg:py-16">
       {treatments.map(t=><Treatment key={t.name} t={t} />)}
       <div className="mt-8"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div>
     </section>

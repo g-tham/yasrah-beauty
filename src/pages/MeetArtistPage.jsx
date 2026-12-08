@@ -19,8 +19,8 @@ export default function MeetArtistPage() {
   return (
     <>
       <PageHero eyebrow="Meet the Artist" title="Hi, I’m Nikeeta, the heart and soul behind Yasrah Beauty." />
-      <section className="mx-auto max-w-4xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
-        <div className="space-y-6">{paragraphs.map((p,i) => <p key={i} className="body-copy">{p}</p>)}</div>
+      <section className="mx-auto max-w-4xl px-5 py-10 sm:py-16 lg:px-8 lg:py-20">
+        <div className="space-y-5">{paragraphs.map((p,i) => <p key={i} className="body-copy">{p}</p>)}</div>
         <div className="mt-12 border-t border-ink/10 pt-8"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div>
       </section>
     </>

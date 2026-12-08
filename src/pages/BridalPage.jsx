@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import Icon from '../components/Icon'
 import Link from '../components/SiteLink'
 import PlaceholderImage from '../components/PlaceholderImage'
@@ -36,38 +36,42 @@ const packageGroups = {
 const inquiryPath = (name, group) => `/inquire?service=${encodeURIComponent(group === 'South Asian Bridal Packages' ? 'South Asian Bridal' : 'Bridal Hair & Makeup')}&package=${encodeURIComponent(name)}`
 
 function PackageComparison({ group }) {
-  const [expanded, setExpanded] = useState(false)
-  return <div className="comparison">
-    <button type="button" className="comparison-toggle" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>
-      <div><p className="eyebrow text-ink/65">At a glance</p><p className="mt-1 font-display text-2xl">Compare packages</p></div>
-      <Icon name="chevron-down" className={expanded ? 'rotate-180' : ''}/>
-    </button>
-    {expanded && <div className="comparison-grid">
-      {packageGroups[group].map(([name, scope, price]) => <div className="comparison-row" key={name}>
-        <div><p className="font-display text-xl leading-tight">{name}</p><p className="mt-1 text-xs leading-5 text-ink/65">{scope}</p></div>
-        <div className="text-right"><p className="font-display text-2xl leading-none">{price}</p><Link to={inquiryPath(name, group)} className="editorial-link mt-2">Inquire</Link></div>
-      </div>)}
-    </div>}
-  </div>
+  return <section aria-label="Compare packages" className="package-comparison">
+    <div className="package-grid grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+      {packageGroups[group].map(([name, scope, price]) => {
+        const [amount, tax] = price.split(' + ')
+        return <article className="package-summary" key={name}>
+          <div className="package-summary-name"><h3 className="font-display text-2xl leading-tight sm:text-3xl">{name}</h3><p className="package-scope">{scope}</p></div>
+          <div className="package-summary-price"><p className="font-display text-4xl leading-none sm:text-5xl">{amount}</p><p className="min-h-4 text-xs text-ink/65">{tax && '+ ' + tax}</p></div>
+          <Link to={inquiryPath(name, group)} className="editorial-link">Inquire about package</Link>
+        </article>
+      })}
+    </div>
+  </section>
 }
 
-const Card = ({title,price,children}) => {
-  const group = Object.keys(packageGroups).find(key => packageGroups[key].some(([name]) => name === title))
-  return <div className={`surface p-6 sm:p-8 ${price ? 'package-card' : ''}`}><h3 className="font-display text-3xl">{title}</h3>{price && <PriceLine price={price} />}<div className="body-copy mt-5 space-y-2">{children}</div>{group && <Link to={inquiryPath(title, group)} className="editorial-link mt-6">Inquire about package</Link>}</div>
+function SharedInclusions({ children }) {
+  return <section className="shared-inclusions">
+    <h3 className="font-display text-3xl">Included with every package</h3>
+    <div className="body-copy mt-4 space-y-3">{children}</div>
+  </section>
 }
+
+const Card = ({title,price,children}) => <div className="surface p-5 sm:p-7"><h3 className="font-display text-3xl">{title}</h3>{price && <PriceLine price={price} />}<div className="body-copy mt-5 space-y-2">{children}</div></div>
 const Bullet = ({children}) => <p>• {children}</p>
 
 export default function BridalPage() {
   const [active,setActive]=useState('Brides to Be')
   const strip = useRef(null)
-  useEffect(() => {
-    const container = strip.current
-    const selected = container?.querySelector('[aria-pressed="true"]')
-    if (container && selected) {
-      const left = selected.offsetLeft - container.offsetLeft - (container.clientWidth - selected.offsetWidth) / 2
-      container.scrollTo({ left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
-    }
-  }, [active])
+  const selectTab = tab => {
+    const stickyTop = Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 69
+    const wasSticky = strip.current && strip.current.getBoundingClientRect().top <= stickyTop + 1
+    setActive(tab)
+    if (wasSticky) requestAnimationFrame(() => {
+      const parent = strip.current?.parentElement
+      if (parent) window.scrollTo({ top: parent.getBoundingClientRect().top + window.scrollY - stickyTop, behavior: 'instant' })
+    })
+  }
 
   return <>
     <section className="relative min-h-[70vh] overflow-hidden bg-ink text-bone">
@@ -85,19 +89,25 @@ export default function BridalPage() {
 
     <section className="border-b border-ink/10 bg-[#ded9d2]"><div className="mx-auto max-w-7xl px-5 py-8 text-right lg:px-8"><p className="font-display text-2xl">“we know you want to book your bridal glam, keep scrolling”</p></div></section>
 
-    <section className="mx-auto max-w-7xl px-5 py-14 sm:py-20 lg:px-8">
+    <section className="mx-auto max-w-7xl px-5 py-10 sm:py-16 lg:px-8">
       <div className="flex items-end justify-between gap-6"><div><p className="eyebrow text-ink/45">Investment</p><h2 className="section-title mt-3">Bridal Services & Packages</h2></div></div>
       <p className="mt-6 text-xs uppercase tracking-[0.18em] text-ink/50">All prices are subject to a 5% gst fee.</p>
 
-      <div className="bridal-tabs sticky z-30 -mx-5 mt-10 border-y border-ink/10 bg-bone/95 px-5 py-2 backdrop-blur-xl sm:mx-0 sm:px-0">
-        <div ref={strip} className="relative overflow-x-auto" aria-label="Bridal service categories">
-          <div className="flex min-w-max gap-2 sm:gap-3">
-            {tabs.map((tab,index)=><button key={tab} type="button" onClick={()=>setActive(tab)} aria-pressed={active===tab} className={`bridal-tab ${active===tab ? 'is-current' : ''}`}><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span>{tab}</button>)}
+      <div ref={strip} className="bridal-tabs sticky z-30 -mx-5 mt-8 border-y border-ink/10 bg-bone/95 px-5 py-2 backdrop-blur-xl sm:mx-0 sm:px-0">
+        <div className="flex items-center gap-3 lg:hidden">
+          <span className="eyebrow shrink-0 text-ink/65">Explore</span>
+          <div className="relative min-w-0 flex-1">
+            <select className="longform-select bridal-select" aria-label="Bridal service category" value={active} onChange={e => selectTab(e.target.value)}>
+              {tabs.map((tab,index)=><option key={tab} value={tab}>{String(index+1).padStart(2,'0')} · {tab}</option>)}
+            </select><Icon name="chevron-down" className="longform-chevron"/>
           </div>
+        </div>
+        <div className="hidden lg:grid lg:grid-cols-7" aria-label="Bridal service categories">
+          {tabs.map((tab,index)=><button key={tab} type="button" onClick={()=>selectTab(tab)} aria-pressed={active===tab} className={`bridal-tab ${active===tab ? 'is-current' : ''}`}><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span>{tab}</button>)}
         </div>
       </div>
 
-      <div key={active} className="tab-panel mt-10">
+      <div key={active} className="tab-panel mt-7 sm:mt-9">
         {active==='Brides to Be' && <div className="space-y-6">
           <p className="body-copy max-w-3xl">The minimum booking requirement for weekends is either The Yasrah Signature package (minimum package price of $1,900), or a Bride-only booking at a flat rate of $800.</p>
           <Card title="Bridal Services"><p>This investment is specifically for our brides receiving luxury services with at least a minimum 2 or more guests receiving both luxury Makeup and Hair services or equivalent to a minimum $1900</p><Bullet>Bridal Hair and Makeup $500 +gst</Bullet><Bullet>Bridal Hair and Makeup Preview $500 +gst</Bullet><Bullet>Bridal Pre Event Makeup $275 + gst</Bullet><Bullet>Bridal Pre Event Hair $275+ gst</Bullet></Card>
@@ -111,27 +121,26 @@ export default function BridalPage() {
 
         {active==='Packages' && <div className="space-y-6">
           <PackageComparison key={active} group={active} />
-          <p className="body-copy max-w-4xl">All Yasrah Beauty packages include Bridal Hair and Makeup, Bridal preview, local travel within the city only, fees for additional artists if necessary, extension installation, pinning, setting, dressing, non bridal services, touch up kits and lashes.</p>
-          <p className="text-xs uppercase tracking-[0.18em] text-ink/50">All prices are subject to a 5% gst fee. Out of city travel will require an additional fee. Fees are per event.</p>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            <Card title="The Yasrah Signature Package" price="Bride + 2 guests — $1900 + gst"><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet><Bullet>Non Bridal Hair and Makeup</Bullet><Bullet>Travel within calgary</Bullet><Bullet>Touch up Kits</Bullet><Bullet>Lashes</Bullet><Bullet>Western Veil setting / Eastern Bridal Setting and Pinning</Bullet><Bullet>Content Creation (1hr) (optional)</Bullet></Card>
-            <Card title="The Muse Package" price="Bride + 3 guests — $2400"><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet><Bullet>Non Bridal Hair and Makeup</Bullet><Bullet>Travel within calgary</Bullet><Bullet>Touch up Kits</Bullet><Bullet>Lashes</Bullet><Bullet>Western Veil setting / Eastern Bridal Setting and Pinning</Bullet><Bullet>Content Creation (1hr) (optional)</Bullet></Card>
-            <Card title="The Heirloom Package" price="Bride + 4 guests — $2850"><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet><Bullet>Non Bridal Hair and Makeup</Bullet><Bullet>Travel within calgary</Bullet><Bullet>Touch up Kits</Bullet><Bullet>Lashes</Bullet><Bullet>Western Veil setting / Eastern Bridal Setting and Pinning</Bullet><Bullet>Content Creation (1hr) (optional)</Bullet></Card>
-            <Card title="The Amour Package" price="Bride + 5 guests — $3500"><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet><Bullet>Non Bridal Hair and Makeup</Bullet><Bullet>Travel within calgary</Bullet><Bullet>Touch up Kits</Bullet><Bullet>Lashes</Bullet><Bullet>Western Veil setting / Eastern Bridal Setting and Pinning</Bullet><Bullet>Content Creation (1hr) (optional)</Bullet></Card>
-          </div>
+          <p className="text-xs leading-5 uppercase tracking-[0.12em] text-ink/65">All prices are subject to a 5% gst fee. Out of city travel will require an additional fee. Fees are per event.</p>
+          <SharedInclusions>
+            <p>All Yasrah Beauty packages include Bridal Hair and Makeup, Bridal preview, local travel within the city only, fees for additional artists if necessary, extension installation, pinning, setting, dressing, non bridal services, touch up kits and lashes.</p>
+            <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
+              <li>• Non Bridal Hair and Makeup</li>
+              <li>• Western Veil setting / Eastern Bridal Setting and Pinning</li>
+              <li>• Content Creation (1hr) (optional)</li>
+            </ul>
+          </SharedInclusions>
         </div>}
 
         {active==='South Asian Bridal Packages' && <div className="space-y-6">
           <PackageComparison key={active} group={active} />
-          <p className="body-copy max-w-4xl">Extra Services, touch-ups, or additional services can be added if needed. If there are more than 6 services needed, an extra assistant/ artist will be required.</p>
-          <p className="body-copy max-w-4xl">All Yasrah Beauty packages include Bridal Hair and Makeup, Bridal preview, local travel within the city ONLY, fees for additional artists if necessary, extension installation, pinning, setting, dressing, non bridal services hair and makeup, touch up kits and lashes.</p>
-          <p className="text-xs uppercase tracking-[0.18em] text-ink/50">Prices are subject to increase as final number of services increase.</p>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-            <Card title="The Ayah Package" price="3 Event Days · Bride + minimum of 2+ guests · $3,949+"><Bullet>Guest hair + makeup</Bullet><Bullet>Local city travel (Outside of Calgary and BC travel are subject to changes)</Bullet><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet></Card>
-            <Card title="The Noor Package" price="4 Event Days · Bride + minimum of 2+ guests · $5,099+"><Bullet>Guest hair + makeup</Bullet><Bullet>Local city travel (Outside of Calgary and BC travel are subject to changes)</Bullet><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet></Card>
-            <Card title="The Rooh Package" price="5 Event Days · Bride + minimum of 2+ guests · $5,749+"><Bullet>Guest hair + makeup</Bullet><Bullet>Local city travel (Outside of Calgary and BC travel are subject to changes)</Bullet><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet></Card>
-            <Card title="The Yasrah Rani Package" price="7 Event Days · Bride + minimum of 2+ guests · $7,999+"><Bullet>Guest hair + makeup</Bullet><Bullet>Local city travel (Outside of Calgary and BC travel are subject to changes)</Bullet><Bullet>Bridal Hair and Makeup + Bridal Preview</Bullet></Card>
-          </div>
+          <p className="text-xs leading-5 uppercase tracking-[0.12em] text-ink/65">Prices are subject to increase as final number of services increase.</p>
+          <SharedInclusions>
+            <p>All Yasrah Beauty packages include Bridal Hair and Makeup, Bridal preview, local travel within the city ONLY, fees for additional artists if necessary, extension installation, pinning, setting, dressing, non bridal services hair and makeup, touch up kits and lashes.</p>
+            <p>• Guest hair + makeup</p>
+            <p>• Local city travel (Outside of Calgary and BC travel are subject to changes)</p>
+            <p>Extra Services, touch-ups, or additional services can be added if needed. If there are more than 6 services needed, an extra assistant/ artist will be required.</p>
+          </SharedInclusions>
           <Link to="/services/south-asian-bridal" className="btn-dark w-full sm:w-auto">South Asian Bridal FAQ</Link>
         </div>}
 
