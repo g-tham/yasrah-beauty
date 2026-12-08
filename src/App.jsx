@@ -50,11 +50,13 @@ function MobileInquiryBar() {
 }
 
 export default function App() {
+  const location = useLocation()
+
   return (
     <div className="min-h-screen bg-bone text-ink">
       <ScrollToTop />
       <Header />
-      <main>
+      <main key={location.pathname} className="page-transition">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />

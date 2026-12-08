@@ -30,9 +30,15 @@ export default function BridalPage() {
       <div className="flex items-end justify-between gap-6"><div><p className="eyebrow text-ink/45">Investment</p><h2 className="section-title mt-3">Bridal Services & Packages</h2></div></div>
       <p className="mt-6 text-xs uppercase tracking-[0.18em] text-ink/50">All prices are subject to a 5% gst fee.</p>
 
-      <div className="mt-10 overflow-x-auto border-b border-ink/15"><div className="flex min-w-max gap-7">{tabs.map(tab=><button key={tab} onClick={()=>setActive(tab)} className={`border-b-2 px-1 pb-4 text-xs uppercase tracking-[0.16em] transition ${active===tab ? 'border-ink text-ink' : 'border-transparent text-ink/45'}`}>{tab}</button>)}</div></div>
+      <div className="sticky top-[68px] z-30 -mx-5 mt-10 border-y border-ink/10 bg-bone/95 px-5 py-4 backdrop-blur-xl sm:mx-0 sm:px-0">
+        <div className="overflow-x-auto">
+          <div className="flex min-w-max gap-7">
+            {tabs.map(tab=><button key={tab} onClick={()=>setActive(tab)} aria-pressed={active===tab} className={`border-b-2 px-1 pb-3 text-xs uppercase tracking-[0.16em] transition ${active===tab ? 'border-ink text-ink' : 'border-transparent text-ink/45 hover:text-ink'}`}>{tab}</button>)}
+          </div>
+        </div>
+      </div>
 
-      <div className="mt-10">
+      <div key={active} className="tab-panel mt-10">
         {active==='Brides to Be' && <div className="space-y-6">
           <p className="body-copy max-w-3xl">The minimum booking requirement for weekends is either The Yasrah Signature package (minimum package price of $1,900), or a Bride-only booking at a flat rate of $800.</p>
           <Card title="Bridal Services"><p>This investment is specifically for our brides receiving luxury services with at least a minimum 2 or more guests receiving both luxury Makeup and Hair services or equivalent to a minimum $1900</p><Bullet>Bridal Hair and Makeup $500 +gst</Bullet><Bullet>Bridal Hair and Makeup Preview $500 +gst</Bullet><Bullet>Bridal Pre Event Makeup $275 + gst</Bullet><Bullet>Bridal Pre Event Hair $275+ gst</Bullet></Card>

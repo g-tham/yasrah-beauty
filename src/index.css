@@ -123,3 +123,77 @@ header nav a:not(.btn-dark):hover::after {
     animation: none;
   }
 }
+
+
+/* Editorial polish */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tabEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marqueeMove {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.page-transition {
+  animation: pageEnter .5s cubic-bezier(.22,1,.36,1) both;
+}
+
+.tab-panel {
+  animation: tabEnter .45s cubic-bezier(.22,1,.36,1) both;
+}
+
+.marquee-track {
+  display: inline-block;
+  min-width: max-content;
+  animation: marqueeMove 28s linear infinite;
+  will-change: transform;
+}
+
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .055;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.55) 0 .5px, transparent .7px),
+    radial-gradient(circle at 70% 60%, rgba(255,255,255,.35) 0 .5px, transparent .7px);
+  background-size: 7px 7px, 11px 11px;
+}
+
+.surface {
+  transition: transform .55s cubic-bezier(.22,1,.36,1), border-color .55s cubic-bezier(.22,1,.36,1), background-color .55s cubic-bezier(.22,1,.36,1);
+}
+.surface:hover {
+  transform: translateY(-2px);
+  border-color: rgba(23,23,21,.18);
+  background-color: rgba(255,255,255,.52);
+}
+
+.editorial-quote {
+  animation: luxeRise .9s cubic-bezier(.22,1,.36,1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .tab-panel,
+  .marquee-track,
+  .editorial-quote {
+    animation: none;
+  }
+  .surface {
+    transition: none;
+  }
+}

@@ -27,6 +27,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="overflow-hidden border-y border-ink/10 bg-bone py-4" aria-label="Yasrah Beauty services and locations">
+        <div className="marquee-track whitespace-nowrap text-[10px] uppercase tracking-[0.32em] text-ink/50">
+          <span className="mx-8">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
+          <span className="mx-8" aria-hidden="true">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
+          <span className="mx-8" aria-hidden="true">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
+          <span className="mx-8" aria-hidden="true">Luxury Bridal · Clinical Esthetics · Calgary · Vancouver · Destination / Worldwide</span>
+        </div>
+      </section>
+
       <Reveal>
         <section className="border-b border-ink/10 bg-[#ded9d2]">
           <div className="mx-auto max-w-6xl px-5 py-12 text-center sm:py-16 lg:px-8 lg:py-24">
@@ -87,7 +96,7 @@ export default function HomePage() {
         </section>
       </Reveal>
 
-      <section className="bg-ink text-bone">
+      <section className="grain bg-ink text-bone">
         <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
           <p className="eyebrow text-bone/45">Beauty Rooted in Education</p>
           <h2 className="mt-5 max-w-4xl font-display text-4xl leading-tight sm:text-6xl">Our artistry is built on more than trends or techniques.</h2>

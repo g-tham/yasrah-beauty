@@ -1,7 +1,7 @@
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
 
-const Section=({title,children,dark=false})=><section className={dark?'bg-smoke text-bone':''}><div className="mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8"><h2 className="font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-7 space-y-5 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
+const Section=({title,children,dark=false})=><section className={dark?'grain bg-smoke text-bone':''}><div className="mx-auto max-w-5xl px-5 py-14 sm:py-20 lg:px-8"><h2 className="font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-7 space-y-5 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
 
 export default function SouthAsianBridalPage(){
   return <>
@@ -76,7 +76,9 @@ export default function SouthAsianBridalPage(){
     <Section title="Your Beauty. Your Heritage. Your Story.">
       <p>There is no single definition of a South Asian bride.</p><p>Your traditions may be deeply rooted in generations before you. Your style may be modern. Your wedding may blend cultures. Your beauty may be soft and understated or bold and dramatic.</p>
       <p>Whatever your vision looks like, our job is not to place you inside a formula.</p><p>It is to understand your story and create the beauty that belongs to you.</p><p>From your first event to your final celebration, Yasrah Beauty is here to create an experience that feels as beautiful, personal, and meaningful as the memories you're creating.</p>
-      <p className="pt-5 font-display text-3xl">Your heritage deserves artistry as thoughtful as your love story.</p>
+      <div className="editorial-quote mt-10 border-y border-ink/15 py-10 text-center">
+        <p className="mx-auto max-w-4xl font-display text-4xl leading-tight sm:text-6xl">Your heritage deserves artistry as thoughtful as your love story.</p>
+      </div>
       <Link to="/inquire" className="btn-dark mt-6 w-full sm:w-auto">Inquire Now</Link>
     </Section>
   </>

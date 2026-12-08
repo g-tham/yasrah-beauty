@@ -81,24 +81,37 @@ export default function Header() {
       </div>
 
       {open && (
-        <div className="border-t border-ink/10 bg-bone/98 px-6 py-8 backdrop-blur-xl lg:hidden">
-          <div className="mx-auto grid max-w-sm gap-5 text-center">
-            <SiteLink onClick={closeMobile} to="/" className="font-display text-2xl">Home</SiteLink>
-            <div className="border-t border-ink/10 pt-5">
-              <div className="eyebrow text-ink/35">About</div>
-              <div className="mt-4 grid gap-3 text-sm">
-                {aboutLinks.map(([to,label]) => <SiteLink key={to} onClick={closeMobile} to={to}>{label}</SiteLink>)}
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-ink px-6 pb-10 pt-24 text-bone lg:hidden">
+          <div className="mx-auto flex min-h-full max-w-md flex-col">
+            <div className="grid gap-5">
+              <SiteLink onClick={closeMobile} to="/" className="font-display text-4xl">Home</SiteLink>
+
+              <div className="border-t border-bone/15 pt-5">
+                <div className="eyebrow text-bone/35">About</div>
+                <div className="mt-4 grid gap-3">
+                  {aboutLinks.map(([to,label]) => <SiteLink key={to} onClick={closeMobile} to={to} className="font-display text-2xl text-bone/85">{label}</SiteLink>)}
+                </div>
+              </div>
+
+              <div className="border-t border-bone/15 pt-5">
+                <div className="eyebrow text-bone/35">Services</div>
+                <div className="mt-4 grid gap-3">
+                  {serviceLinks.map(([to,label]) => <SiteLink key={to} onClick={closeMobile} to={to} className="font-display text-2xl text-bone/85">{label}</SiteLink>)}
+                </div>
+              </div>
+
+              <SiteLink onClick={closeMobile} to="/portfolio" className="border-t border-bone/15 pt-5 font-display text-4xl">Portfolio</SiteLink>
+              <span className="font-display text-3xl text-bone/25" aria-disabled="true">Courses</span>
+              <SiteLink onClick={closeMobile} to="/inquire" className="mt-2 inline-flex min-h-12 items-center justify-center border border-bone/45 px-6 text-xs uppercase tracking-[0.22em] text-bone">Inquire Now</SiteLink>
+            </div>
+
+            <div className="mt-auto flex items-end justify-between gap-6 border-t border-bone/15 pt-8">
+              <p className="text-[10px] uppercase tracking-[0.22em] text-bone/35">Yasrah Beauty</p>
+              <div className="flex gap-4 text-xs text-bone/65">
+                <a href="https://www.instagram.com/yasrahbeauty?gwpx=b3d3amhtejZ6bjBy" target="_blank" rel="noreferrer">Instagram</a>
+                <a href="https://www.tiktok.com/@yasrahbeauty?_r=1&_t=ZS-9C3L80s8mua" target="_blank" rel="noreferrer">TikTok</a>
               </div>
             </div>
-            <div className="border-t border-ink/10 pt-5">
-              <div className="eyebrow text-ink/35">Services</div>
-              <div className="mt-4 grid gap-3 text-sm">
-                {serviceLinks.map(([to,label]) => <SiteLink key={to} onClick={closeMobile} to={to}>{label}</SiteLink>)}
-              </div>
-            </div>
-            <SiteLink onClick={closeMobile} to="/portfolio" className="font-display text-2xl">Portfolio</SiteLink>
-            <span className="font-display text-2xl text-ink/25" aria-disabled="true">Courses</span>
-            <SiteLink onClick={closeMobile} to="/inquire" className="btn-dark mt-2 w-full">Inquire Now</SiteLink>
           </div>
         </div>
       )}
