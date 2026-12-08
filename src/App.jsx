@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import SiteLink from './components/SiteLink'
+import Icon from './components/Icon'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
 import MeetArtistPage from './pages/MeetArtistPage'
@@ -22,9 +23,10 @@ const R3SYNERGY_BUILD_CREDIT = 'Built by R3Synergy Inc.'
 void R3SYNERGY_BUILD_CREDIT
 
 function VersionRefresh() {
+  const { pathname } = useLocation()
   useEffect(() => {
     const currentBuild = import.meta.env.VITE_BUILD_SHA
-    if (!currentBuild) return
+    if (!currentBuild || pathname === '/inquire') return
 
     let cancelled = false
 
@@ -36,6 +38,7 @@ function VersionRefresh() {
 
         if (!cancelled && sha && sha !== currentBuild) {
           const url = new URL(window.location.href)
+          if (url.searchParams.get('v') === sha.slice(0, 8)) return
           url.searchParams.set('v', sha.slice(0, 8))
           window.location.replace(url.toString())
         }
@@ -59,69 +62,58 @@ function VersionRefresh() {
       window.removeEventListener('focus', checkForUpdate)
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [])
+  }, [pathname])
 
   return null
 }
 
 function ScrollToTop() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }) }, [pathname])
   return null
 }
 
-function MobileInquiryBar() {
+function FloatingActions() {
   const { pathname } = useLocation()
-  const [visible, setVisible] = useState(false)
+  const [visibility, setVisibility] = useState({ inquire: false, top: false })
 
   useEffect(() => {
-    const onScroll = () => setVisible(window.scrollY > 360)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    const update = () => {
+      const footer = document.querySelector('footer')
+      const footerNear = footer && footer.getBoundingClientRect().top < window.innerHeight + 80
+      setVisibility({ inquire: window.scrollY > 360 && !footerNear && pathname !== '/inquire', top: window.scrollY > 950 })
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
   }, [pathname])
 
-  if (pathname === '/inquire') return null
-
   return (
-    <div className={`fixed inset-x-4 bottom-4 z-40 transition duration-500 lg:hidden ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-5 opacity-0'}`}>
-      <SiteLink to="/inquire" className="flex items-center justify-center border border-bone/20 bg-ink/95 px-5 py-3.5 text-[10px] uppercase tracking-[0.28em] text-bone shadow-soft backdrop-blur-xl">
-        Inquire
-      </SiteLink>
+    <div className="floating-actions">
+      {visibility.top && <button className="back-to-top" type="button" aria-label="Back to top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}><Icon name="arrow-up" /></button>}
+      {visibility.inquire && <SiteLink to="/inquire" className="floating-inquire">Inquire Now</SiteLink>}
     </div>
   )
 }
 
-function DesktopInquiryPill() {
+function SectionDetails() {
   const { pathname } = useLocation()
-  const [visible, setVisible] = useState(false)
-
   useEffect(() => {
-    const onScroll = () => {
-      const footer = document.querySelector('footer')
-      const footerNear = footer ? footer.getBoundingClientRect().top < window.innerHeight + 80 : false
-      setVisible(window.scrollY > 520 && !footerNear)
-    }
-
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
+    const nodes = document.querySelectorAll('main section.border-t, main .editorial-pullquote, main .editorial-section')
+    if (!('IntersectionObserver' in window)) return
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-revealed'); observer.unobserve(entry.target) }
+      })
+    }, { threshold: 0.08 })
+    nodes.forEach(node => { node.classList.add('reveal-rule'); observer.observe(node) })
+    return () => observer.disconnect()
   }, [pathname])
-
-  if (pathname === '/inquire') return null
-
-  return (
-    <div className={`fixed bottom-7 right-7 z-40 hidden transition duration-500 lg:block ${visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}>
-      <SiteLink to="/inquire" className="floating-inquire">
-        <span>Inquire</span>
-        <span aria-hidden="true">↗</span>
-      </SiteLink>
-    </div>
-  )
+  return null
 }
 
 export default function App() {
@@ -132,6 +124,7 @@ export default function App() {
       <ScrollToTop />
       <VersionRefresh />
       <Header />
+      <SectionDetails />
       <main key={location.pathname} className="page-transition">
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -151,8 +144,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
-      <MobileInquiryBar />
-      <DesktopInquiryPill />
+      <FloatingActions />
     </div>
   )
 }

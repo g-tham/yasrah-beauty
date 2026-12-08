@@ -1,13 +1,23 @@
-const BASE = import.meta.env.BASE_URL || '/yasrah-beauty/'
+import { Link, useLocation } from 'react-router-dom'
+import Icon from './Icon'
 
-export default function SiteLink({ to, children, className = '', onClick, ...props }) {
-  const href = !to || to === '/'
-    ? BASE
-    : `${BASE}${to.replace(/^\/+/, '')}`
+const services = {
+  '/services/bridal': 'Bridal Hair & Makeup',
+  '/services/non-bridal': 'Non-Bridal Hair & Makeup',
+  '/services/clinical': 'Clinical Esthetics',
+  '/services/destination': 'Destination Bridal',
+  '/services/south-asian-bridal': 'South Asian Bridal',
+}
 
+export default function SiteLink({ to = '/', children, className = '', onClick, arrow, ...props }) {
+  const { pathname } = useLocation()
+  const destination = to === '/inquire' && services[pathname]
+    ? `/inquire?service=${encodeURIComponent(services[pathname])}`
+    : to
+  const showArrow = arrow ?? /(^|\s)(editorial-link(?:-light)?|btn-dark|btn-light|btn-outline|floating-inquire)(\s|$)/.test(className)
   return (
-    <a href={href} className={className} onClick={onClick} {...props}>
-      {children}
-    </a>
+    <Link to={destination} className={className} onClick={onClick} {...props}>
+      {children}{showArrow && <Icon className="link-arrow" />}
+    </Link>
   )
 }

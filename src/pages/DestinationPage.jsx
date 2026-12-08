@@ -6,8 +6,8 @@ const Section=({title,children,dark=false})=><section data-editorial-section={ti
 
 export default function DestinationPage(){
   return <>
-    <LongFormChrome label="Destination Weddings" />
     <PageHero eyebrow="Destination Weddings" title="The Yasrah Destination Experience" body="Your destination may change. Your beauty experience doesn't have to." />
+    <LongFormChrome label="Destination Weddings" />
     <div className="editorial-longform">
     <Section title="Your wedding may take you somewhere extraordinary.">
       <p>When it does, your beauty experience should feel just as intentional, personalized, and unforgettable.</p>

@@ -6,8 +6,8 @@ const Section=({title,children,dark=false})=><section data-editorial-section={ti
 
 export default function SouthAsianBridalPage(){
   return <>
-    <LongFormChrome label="South Asian Bridal" />
     <PageHero eyebrow="South Asian Bridal" title="Where Heritage, artistry, and beauty are thoughtfully brought together." body="Your wedding is more than a single day." />
+    <LongFormChrome label="South Asian Bridal" />
     <div className="editorial-longform">
     <Section title="South Asian Bridal">
       <p>South Asian weddings are filled with tradition, celebration, family, colour, emotion, and countless meaningful moments. From intimate pre-wedding ceremonies to grand receptions, every event has its own atmosphere, attire, jewellery, photography, and beauty aesthetic.</p>

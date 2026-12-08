@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import Icon from '../components/Icon'
 import Link from '../components/SiteLink'
 import PlaceholderImage from '../components/PlaceholderImage'
 
@@ -18,11 +19,55 @@ function PriceLine({ price }) {
   )
 }
 
-const Card = ({title,price,children}) => <div className={`surface p-6 sm:p-8 ${price ? 'package-card' : ''}`}><h3 className="font-display text-3xl">{title}</h3>{price && <PriceLine price={price} />}<div className="body-copy mt-5 space-y-2">{children}</div></div>
+const packageGroups = {
+  Packages: [
+    ['The Yasrah Signature Package','Bride + 2 guests','$1900 + gst'],
+    ['The Muse Package','Bride + 3 guests','$2400'],
+    ['The Heirloom Package','Bride + 4 guests','$2850'],
+    ['The Amour Package','Bride + 5 guests','$3500'],
+  ],
+  'South Asian Bridal Packages': [
+    ['The Ayah Package','3 event days · Bride + minimum of 2+ guests','$3,949+'],
+    ['The Noor Package','4 event days · Bride + minimum of 2+ guests','$5,099+'],
+    ['The Rooh Package','5 event days · Bride + minimum of 2+ guests','$5,749+'],
+    ['The Yasrah Rani Package','7 event days · Bride + minimum of 2+ guests','$7,999+'],
+  ],
+}
+const inquiryPath = (name, group) => `/inquire?service=${encodeURIComponent(group === 'South Asian Bridal Packages' ? 'South Asian Bridal' : 'Bridal Hair & Makeup')}&package=${encodeURIComponent(name)}`
+
+function PackageComparison({ group }) {
+  const [expanded, setExpanded] = useState(false)
+  return <div className="comparison">
+    <button type="button" className="comparison-toggle" onClick={() => setExpanded(v => !v)} aria-expanded={expanded}>
+      <div><p className="eyebrow text-ink/65">At a glance</p><p className="mt-1 font-display text-2xl">Compare packages</p></div>
+      <Icon name="chevron-down" className={expanded ? 'rotate-180' : ''}/>
+    </button>
+    {expanded && <div className="comparison-grid">
+      {packageGroups[group].map(([name, scope, price]) => <div className="comparison-row" key={name}>
+        <div><p className="font-display text-xl leading-tight">{name}</p><p className="mt-1 text-xs leading-5 text-ink/65">{scope}</p></div>
+        <div className="text-right"><p className="font-display text-2xl leading-none">{price}</p><Link to={inquiryPath(name, group)} className="editorial-link mt-2">Inquire</Link></div>
+      </div>)}
+    </div>}
+  </div>
+}
+
+const Card = ({title,price,children}) => {
+  const group = Object.keys(packageGroups).find(key => packageGroups[key].some(([name]) => name === title))
+  return <div className={`surface p-6 sm:p-8 ${price ? 'package-card' : ''}`}><h3 className="font-display text-3xl">{title}</h3>{price && <PriceLine price={price} />}<div className="body-copy mt-5 space-y-2">{children}</div>{group && <Link to={inquiryPath(title, group)} className="editorial-link mt-6">Inquire about package</Link>}</div>
+}
 const Bullet = ({children}) => <p>• {children}</p>
 
 export default function BridalPage() {
   const [active,setActive]=useState('Brides to Be')
+  const strip = useRef(null)
+  useEffect(() => {
+    const container = strip.current
+    const selected = container?.querySelector('[aria-pressed="true"]')
+    if (container && selected) {
+      const left = selected.offsetLeft - container.offsetLeft - (container.clientWidth - selected.offsetWidth) / 2
+      container.scrollTo({ left, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    }
+  }, [active])
 
   return <>
     <section className="relative min-h-[70vh] overflow-hidden bg-ink text-bone">
@@ -44,10 +89,10 @@ export default function BridalPage() {
       <div className="flex items-end justify-between gap-6"><div><p className="eyebrow text-ink/45">Investment</p><h2 className="section-title mt-3">Bridal Services & Packages</h2></div></div>
       <p className="mt-6 text-xs uppercase tracking-[0.18em] text-ink/50">All prices are subject to a 5% gst fee.</p>
 
-      <div className="sticky top-[68px] z-30 -mx-5 mt-10 border-y border-ink/10 bg-bone/95 px-5 py-4 backdrop-blur-xl sm:mx-0 sm:px-0">
-        <div className="overflow-x-auto">
-          <div className="flex min-w-max gap-7">
-            {tabs.map(tab=><button key={tab} onClick={()=>setActive(tab)} aria-pressed={active===tab} className={`border-b-2 px-1 pb-3 text-xs uppercase tracking-[0.16em] transition ${active===tab ? 'border-ink text-ink' : 'border-transparent text-ink/45 hover:text-ink'}`}>{tab}</button>)}
+      <div className="bridal-tabs sticky z-30 -mx-5 mt-10 border-y border-ink/10 bg-bone/95 px-5 py-2 backdrop-blur-xl sm:mx-0 sm:px-0">
+        <div ref={strip} className="relative overflow-x-auto" aria-label="Bridal service categories">
+          <div className="flex min-w-max gap-2 sm:gap-3">
+            {tabs.map((tab,index)=><button key={tab} type="button" onClick={()=>setActive(tab)} aria-pressed={active===tab} className={`bridal-tab ${active===tab ? 'is-current' : ''}`}><span aria-hidden="true">{String(index+1).padStart(2,'0')}</span>{tab}</button>)}
           </div>
         </div>
       </div>
@@ -65,6 +110,7 @@ export default function BridalPage() {
         {active==='Non-Bridal Services' && <div><Card title="Non-Bridal Services"><p>For every celebration beyond the wedding day, Yasrah Beauty offers elevated hair and makeup artistry designed to make you feel effortlessly beautiful and completely yourself. From intimate celebrations and milestone moments to galas, photoshoots, cultural events, and special occasions, each look is thoughtfully tailored to your features, personal style, and the occasion.</p><p>Our approach is refined yet personal—enhancing what makes you uniquely you while creating polished, camera-ready beauty that lasts from the first moment to the final celebration.</p><Bullet>Hairstyling Services $185 + gst</Bullet><Bullet>Makeup services $185 +gst</Bullet><p>mobile services will require an additional travel fee</p></Card><Link to="/services/non-bridal" className="editorial-link mt-8">Non-Bridal Services</Link></div>}
 
         {active==='Packages' && <div className="space-y-6">
+          <PackageComparison key={active} group={active} />
           <p className="body-copy max-w-4xl">All Yasrah Beauty packages include Bridal Hair and Makeup, Bridal preview, local travel within the city only, fees for additional artists if necessary, extension installation, pinning, setting, dressing, non bridal services, touch up kits and lashes.</p>
           <p className="text-xs uppercase tracking-[0.18em] text-ink/50">All prices are subject to a 5% gst fee. Out of city travel will require an additional fee. Fees are per event.</p>
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -76,6 +122,7 @@ export default function BridalPage() {
         </div>}
 
         {active==='South Asian Bridal Packages' && <div className="space-y-6">
+          <PackageComparison key={active} group={active} />
           <p className="body-copy max-w-4xl">Extra Services, touch-ups, or additional services can be added if needed. If there are more than 6 services needed, an extra assistant/ artist will be required.</p>
           <p className="body-copy max-w-4xl">All Yasrah Beauty packages include Bridal Hair and Makeup, Bridal preview, local travel within the city ONLY, fees for additional artists if necessary, extension installation, pinning, setting, dressing, non bridal services hair and makeup, touch up kits and lashes.</p>
           <p className="text-xs uppercase tracking-[0.18em] text-ink/50">Prices are subject to increase as final number of services increase.</p>

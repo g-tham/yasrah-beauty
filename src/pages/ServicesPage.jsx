@@ -1,4 +1,5 @@
 import Link from '../components/SiteLink'
+import Icon from '../components/Icon'
 import PageHero from '../components/PageHero'
 import PlaceholderImage from '../components/PlaceholderImage'
 import Reveal from '../components/Reveal'
@@ -22,7 +23,7 @@ export default function ServicesPage() {
                     <h2 className="mt-2 font-display text-4xl sm:text-5xl">Bridal Makeup & Hair</h2>
                     <p className="body-copy mt-4 max-w-xl">A dedicated bridal experience with a structured inquiry, consultation, contract and final-timeline process.</p>
                   </div>
-                  <span className="pb-2 text-2xl transition group-hover:translate-x-1">→</span>
+                  <Icon className="card-arrow" />
                 </div>
               </Link>
             </article>
@@ -38,7 +39,7 @@ export default function ServicesPage() {
                     <h2 className="mt-2 font-display text-4xl sm:text-5xl">Where science meets holistic practice.</h2>
                     <p className="body-copy mt-4 max-w-xl">Treatment information, pricing, pre-care, post-care and contraindication guidance are organized into a dedicated clinical experience.</p>
                   </div>
-                  <span className="pb-2 text-2xl transition group-hover:translate-x-1">→</span>
+                  <Icon className="card-arrow" />
                 </div>
               </Link>
             </article>

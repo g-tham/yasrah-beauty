@@ -1,4 +1,5 @@
 import Link from '../components/SiteLink'
+import Icon from '../components/Icon'
 import PlaceholderImage from '../components/PlaceholderImage'
 import Reveal from '../components/Reveal'
 
@@ -66,7 +67,7 @@ export default function HomePage() {
                 <PlaceholderImage label="Elevated Bridal Makeup & Hair" className="aspect-[5/4] sm:aspect-[4/5]" />
                 <div className="mt-5 flex items-center justify-between gap-5">
                   <h3 className="font-display text-3xl sm:text-4xl">Elevated Bridal Makeup & Hair</h3>
-                  <span className="text-2xl transition group-hover:translate-x-1">→</span>
+                  <Icon className="card-arrow" />
                 </div>
               </Link>
             </Reveal>
@@ -75,7 +76,7 @@ export default function HomePage() {
                 <PlaceholderImage label="Clinical Esthetics" className="aspect-[5/4] sm:aspect-[4/5]" />
                 <div className="mt-5 flex items-center justify-between gap-5">
                   <h3 className="font-display text-3xl sm:text-4xl">Clinical Esthetics</h3>
-                  <span className="text-2xl transition group-hover:translate-x-1">→</span>
+                  <Icon className="card-arrow" />
                 </div>
               </Link>
             </Reveal>
