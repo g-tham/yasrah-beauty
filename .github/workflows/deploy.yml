@@ -41,7 +41,11 @@ jobs:
           python -m pip install --disable-pip-version-check pillow
 
       - name: Build website
-        run: npm run build
+        env:
+          VITE_BUILD_SHA: ${{ github.sha }}
+        run: |
+          npm run build
+          printf '{"sha":"%s"}\n' "${GITHUB_SHA}" > dist/version.json
 
       - name: Generate social preview
         run: |

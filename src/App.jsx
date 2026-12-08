@@ -21,6 +21,49 @@ import InquiryPage from './pages/InquiryPage'
 const R3SYNERGY_BUILD_CREDIT = 'Built by R3Synergy Inc.'
 void R3SYNERGY_BUILD_CREDIT
 
+function VersionRefresh() {
+  useEffect(() => {
+    const currentBuild = import.meta.env.VITE_BUILD_SHA
+    if (!currentBuild) return
+
+    let cancelled = false
+
+    const checkForUpdate = async () => {
+      try {
+        const response = await fetch(`/version.json?t=${Date.now()}`, { cache: 'no-store' })
+        if (!response.ok) return
+        const { sha } = await response.json()
+
+        if (!cancelled && sha && sha !== currentBuild) {
+          const url = new URL(window.location.href)
+          url.searchParams.set('v', sha.slice(0, 8))
+          window.location.replace(url.toString())
+        }
+      } catch {
+        // Ignore temporary network errors and try again later.
+      }
+    }
+
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') checkForUpdate()
+    }
+
+    checkForUpdate()
+    const interval = window.setInterval(checkForUpdate, 30000)
+    window.addEventListener('focus', checkForUpdate)
+    document.addEventListener('visibilitychange', onVisible)
+
+    return () => {
+      cancelled = true
+      window.clearInterval(interval)
+      window.removeEventListener('focus', checkForUpdate)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [])
+
+  return null
+}
+
 function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => window.scrollTo(0, 0), [pathname])
@@ -55,6 +98,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-bone text-ink">
       <ScrollToTop />
+      <VersionRefresh />
       <Header />
       <main key={location.pathname} className="page-transition">
         <Routes>
