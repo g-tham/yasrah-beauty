@@ -13,24 +13,31 @@ export default function Footer() {
       </div>
 
       <div className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[1.3fr_0.8fr_0.9fr_1fr]">
           <div className="col-span-2 md:col-span-1">
             <SiteLink to="/" className="font-display text-2xl tracking-[0.16em] sm:text-3xl">YASRAH BEAUTY</SiteLink>
-            <p className="mt-4 max-w-lg text-sm leading-6 text-bone/55">Bridal artistry and clinical aesthetics, shaped by authenticity, care and intentional beauty.</p>
+            <p className="mt-4 max-w-lg text-sm leading-6 text-bone/55">Luxury Bridal Styling, Makeup Artistry & Clinical Esthetics, with a focus on elevated intention & personalized attention to detail.</p>
           </div>
           <div className="space-y-3 text-sm text-bone/70">
             <div className="eyebrow !text-bone/45">Explore</div>
             <SiteLink className="block hover:text-bone" to="/about">About</SiteLink>
             <SiteLink className="block hover:text-bone" to="/services/bridal">Bridal</SiteLink>
-            <SiteLink className="block hover:text-bone" to="/services/clinical">Clinical Aesthetics</SiteLink>
+            <SiteLink className="block hover:text-bone" to="/services/clinical">Clinical Esthetics</SiteLink>
             <SiteLink className="block hover:text-bone" to="/portfolio">Portfolio</SiteLink>
-            <span className="block cursor-not-allowed text-bone/30" aria-disabled="true">Courses</span>
           </div>
           <div className="space-y-3 text-sm text-bone/70">
             <div className="eyebrow !text-bone/45">Client Care</div>
             <SiteLink className="block hover:text-bone" to="/inquire">Inquire Now</SiteLink>
             <SiteLink className="block hover:text-bone" to="/faq">FAQ</SiteLink>
             <SiteLink className="block hover:text-bone" to="/policies">Policies</SiteLink>
+            <SiteLink className="block hover:text-bone" to="/about/booking-process">Booking Process</SiteLink>
+          </div>
+          <div className="space-y-3 text-sm text-bone/70">
+            <div className="eyebrow !text-bone/45">Business Hours</div>
+            <p>Mondays — Closed</p>
+            <p>Tuesday to Friday — 9am–6pm</p>
+            <p>Weekends — 4pm–8pm</p>
+            <p className="pt-2">@yasrahbeauty</p>
           </div>
         </div>
         <div className="mt-10 flex flex-col gap-2 border-t border-bone/15 pt-6 text-[10px] uppercase tracking-[0.2em] text-bone/45 sm:flex-row sm:items-center sm:justify-between">

@@ -1,31 +1,18 @@
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
 import PlaceholderImage from '../components/PlaceholderImage'
-import Reveal from '../components/Reveal'
 
-const sizes = ['aspect-[4/5]','aspect-square','aspect-[3/4]','aspect-[5/6]','aspect-square','aspect-[4/5]','aspect-[3/4]','aspect-square','aspect-[5/6]']
+const groups = [
+  ['Bridal Makeup & Hair inspiration',[1,2,3]],
+  ['Non Bridal inspiration',[4,5,6]],
+  ['Hair Inspiration',[7,8,9]],
+]
 
-export default function PortfolioPage() {
-  return (
-    <>
-      <PageHero title="Portfolio" body="Coming soon." />
-
-      <section className="bg-smoke py-10 text-bone sm:py-16 lg:py-24">
-        <div className="mx-auto columns-1 max-w-7xl gap-3 px-5 sm:columns-2 md:columns-3 lg:px-8">
-          {Array.from({length:9}).map((_, i) => (
-            <Reveal key={i} className="mb-3 break-inside-avoid">
-              <PlaceholderImage label={`Portfolio placeholder ${i+1}`} className={sizes[i]} />
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-8 lg:py-20">
-        <div className="flex flex-col items-start justify-between gap-8 border-t border-ink/10 pt-10 sm:flex-row sm:items-center">
-          <div><h3 className="font-display text-3xl sm:text-4xl">Ready to book?</h3></div>
-          <Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link>
-        </div>
-      </section>
-    </>
-  )
+export default function PortfolioPage(){
+  return <>
+    <PageHero title="Our Work" />
+    <section className="mx-auto max-w-7xl px-5 py-8 text-right lg:px-8"><span className="text-[10px] uppercase tracking-[0.22em] text-ink/50">@yasrahbeauty</span></section>
+    {groups.map(([title,items],gi)=><section key={title} className={gi%2?'bg-smoke text-bone':''}><div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 lg:px-8"><h2 className="font-display text-4xl sm:text-5xl">{title}</h2><div className="mt-8 grid gap-4 md:grid-cols-3">{items.map(n=><PlaceholderImage key={n} label={`Portfolio ${n}`} className="aspect-[4/5]" />)}</div></div></section>)}
+    <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8"><div className="flex flex-col items-start justify-between gap-8 border-t border-ink/10 pt-10 sm:flex-row sm:items-center"><h3 className="font-display text-3xl sm:text-4xl">Ready to book?</h3><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div></section>
+  </>
 }

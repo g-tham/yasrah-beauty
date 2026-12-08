@@ -5,15 +5,19 @@ import Footer from './components/Footer'
 import SiteLink from './components/SiteLink'
 import HomePage from './pages/HomePage'
 import AboutPage from './pages/AboutPage'
+import MeetArtistPage from './pages/MeetArtistPage'
 import FAQPage from './pages/FAQPage'
 import PoliciesPage from './pages/PoliciesPage'
+import BookingProcessPage from './pages/BookingProcessPage'
 import BridalPage from './pages/BridalPage'
+import NonBridalPage from './pages/NonBridalPage'
 import ClinicalPage from './pages/ClinicalPage'
+import DestinationPage from './pages/DestinationPage'
+import SouthAsianBridalPage from './pages/SouthAsianBridalPage'
 import PortfolioPage from './pages/PortfolioPage'
 import CoursesPage from './pages/CoursesPage'
 import InquiryPage from './pages/InquiryPage'
 
-// Build credit retained in source by request.
 const R3SYNERGY_BUILD_CREDIT = 'Built by R3Synergy Inc.'
 void R3SYNERGY_BUILD_CREDIT
 
@@ -54,10 +58,15 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/about/artist" element={<MeetArtistPage />} />
+          <Route path="/about/booking-process" element={<BookingProcessPage />} />
           <Route path="/faq" element={<FAQPage />} />
           <Route path="/policies" element={<PoliciesPage />} />
           <Route path="/services/bridal" element={<BridalPage />} />
+          <Route path="/services/non-bridal" element={<NonBridalPage />} />
           <Route path="/services/clinical" element={<ClinicalPage />} />
+          <Route path="/services/destination" element={<DestinationPage />} />
+          <Route path="/services/south-asian-bridal" element={<SouthAsianBridalPage />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/courses" element={<CoursesPage />} />
           <Route path="/inquire" element={<InquiryPage />} />

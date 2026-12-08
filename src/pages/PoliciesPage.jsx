@@ -1,100 +1,46 @@
 import Link from '../components/SiteLink'
 import PageHero from '../components/PageHero'
 
-const policySections = [
-  {
-    number: '01',
-    title: 'Client Cancellation',
-    body: 'This booking arrangement cannot be changed once the contract has been signed. Appointments canceled up to 30 days before the occasion will not be eligible for a refund on full payment.',
-  },
-  {
-    number: '02',
-    title: 'Artist Cancellation',
-    body: 'If the Artist cancels this agreement for any purpose other than the stated breach of terms in the following contract or is unable to perform the Services for any reason and is unable to find a replacement Artist, the retainer paid will be fully refunded within two weeks.',
-  },
-  {
-    number: '03',
-    title: 'Liability',
-    body: 'Client agrees that the refund of 100% of the deposit is the only liability to the Artist, company, employees and agents and indemnifies for any kind of harm, claim, loss, costs, damage, injury or product reaction to any person or property arising, either directly or indirectly, from the Artist’s performance, or any other reason whatsoever.',
-  },
-  {
-    number: '04',
-    title: 'Client Conduct',
-    body: 'Clients shall not use social media or any other form of communication, whether physical or electronic, to cause harm to the Artist/Company. This includes, but is not limited to, online bullying, character assassination, defamation, or the spreading of hate. Should such conduct occur, the Client acknowledges and agrees that the Artist/Company reserves the right to pursue appropriate legal action.',
-  },
-  {
-    number: '05',
-    title: 'Written Notice',
-    body: 'All cancellations must be submitted in written form by email.',
-  },
-]
+const Section = ({title,children}) => <section className="border-t border-ink/15 py-8 sm:py-10"><h2 className="font-display text-4xl sm:text-5xl">{title}</h2><div className="mt-6 space-y-5">{children}</div></section>
+const P = ({children}) => <p className="body-copy max-w-4xl">{children}</p>
 
 export default function PoliciesPage() {
-  return (
-    <>
-      <PageHero
-        title="Policies"
-        body="A few key policies from the Yasrah Beauty bridal contract."
-      />
+  return <>
+    <PageHero title="Policies" body="These are a few policies that you will find in your Yasrah Beauty Bridal contract. These are in place to protect Yasrah beauty and our artists. If you have any questions or concerns please feel free to reach out." />
+    <div className="mx-auto max-w-6xl px-5 py-12 sm:py-16 lg:px-8 lg:py-20">
+      <Section title="Booking Policy">
+        <P>Your date is reserved exclusively for you once a 25% non-refundable retainer has been received. Until the retainer and signed agreement are completed, your date and requested services remain available to other clients. The Retainer fee is non-refundable and non- transferable. The Retainer amount will always be put towards the clients final total amount. The remaining total must be paid 14 days prior to the start date of your event.</P>
+        <P>If your Event is less than 3 months (90 days) away at time of booking, 100% of payment is due upon signing your final contract.</P>
+        <P>Your final service details, including the number of people receiving services and the wedding-day timeline, should be confirmed prior to your event. We ensure careful planning with each booking to ensure your morning feels calm, organized, and seamless.</P>
+        <P>Any additions or changes to services after booking are subject to availability and will result in additional fees. Last-minute services cannot be guaranteed and will only be accommodated when time and staffing allow</P>
+        <P>We reserve the right to decline additional services or changes that may affect the agreed-upon timeline or the quality of service provided.</P>
+        <div className="mt-8 border-l border-ink/20 pl-5"><h3 className="font-display text-3xl">Late Appointments</h3><P>If a client does not attend their scheduled appointment, the full agreed-upon service amount remains due. Yasrah Beauty reserves the right to decline or shorten a service when a client arrives late and the delay would interfere with appointments or services scheduled immediately afterward. This policy helps us respect the time reserved for each client and maintain a smooth experience throughout the day.</P></div>
+      </Section>
 
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:py-16 lg:px-8 lg:py-20">
-        <div className="surface p-6 sm:p-8">
-          <p className="body-copy max-w-4xl">
-            These are a few policies that you will find in your Yasrah Beauty Bridal contract.
-            These are in place to protect Yasrah Beauty and our artists. If you have any questions
-            or concerns, please feel free to reach out.
-          </p>
+      <Section title="Cancellation Policy">
+        <P>At Yasrah Beauty, we value our clients and the time dedicated to preparing for each appointment and event. To ensure availability and protect the time reserved exclusively for each client, the following cancellation and booking policies apply to all services.</P>
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="surface p-6"><h3 className="font-display text-3xl">Wedding Services</h3><P>Once a wedding service contract has been signed, the booking arrangement is considered final and cannot be changed.</P><P>Wedding service cancellations, for any reason whatsoever, must be made at least 90 days (3 months) prior to the client’s reserved date. If any wedding services are cancelled with less than 90 days’ notice, the client remains responsible for 100% of the total service amount stated in the signed contract, regardless of the reason for cancellation.</P></div>
+          <div className="surface p-6"><h3 className="font-display text-3xl">Individual Services</h3><P>Individual services must be cancelled or rescheduled at least 14 days prior to the scheduled appointment date. Cancellations or rescheduling requests made with less than 14 days’ notice will result in 100% of the service payment being due.</P></div>
+          <div className="surface p-6"><h3 className="font-display text-3xl">Short-Notice Bookings</h3><P>Bookings made with less than 90 days’ notice are considered short-notice bookings.</P><P>For short-notice wedding or contracted services, 100% of the total contracted service amount is due at the time the contract is signed. Once a short-notice booking has been confirmed and the contract has been signed, if any services are cancelled for any reason whatsoever, the client remains responsible for 100% of the total amount outlined in the contract.</P></div>
+        </div>
+        <P>Cancellations made within 89 days of a bridal book or within 14 days of a non-bridal event are subject to payment of the full agreed-upon amount, including any changes or reductions to the final number of services. Cancellations made outside of these notice periods will not incur additional fees or penalties. Any outstanding balance that remains unpaid may result in legal action through Small Claims Court.</P>
+      </Section>
+
+      <Section title="Incomplete Invoice">
+        <P>The final balance is due 14 days prior to your scheduled service date .The client(s) whose name(s) appear on the contract are responsible for the full balance and all payments associated with the booking. Any outstanding balance not paid by the time the stylist or artist departs the service location will be subject to a $100 late fee for each day past the service date. If payment has not been completed by the end of the wedding, event, or appointment day, a 7- day notice will be issued requiring the outstanding balance to be paid by the specified deadline; failure to do so may result in the account being sent to collections. For any last-minute services or additions verbally agreed upon on the day of the service, the contract holder (Bride/Client) is responsible for ensuring they understand and agree to all applicable Yasrah Beauty policies.</P>
+      </Section>
+
+      <section className="bg-smoke p-7 text-bone sm:p-10">
+        <div className="space-y-5">
+          <p className="text-sm leading-7 text-bone/75">When requesting or confirming a service, all verbal communication, email, text message, or direct message (DM) confirmations are considered valid forms of agreement to your booking and the applicable Yasrah Beauty policies.</p>
+          <p className="text-sm leading-7 text-bone/75">We kindly ask that every client take the time to read and understand our policies before requesting or confirming a service. By moving forward with a booking, you acknowledge that you have read, understood, and agreed to the policies outlined by Yasrah Beauty, including our cancellation, rescheduling, payment, and booking terms.</p>
+          <p className="text-sm leading-7 text-bone/75">Our policies are in place to protect the time, preparation, and care dedicated to each client and to ensure we can continue providing the elevated, personalized experience Yasrah Beauty is committed to.</p>
+          <p className="font-display text-2xl">We appreciate your understanding, trust, and respect for the time reserved especially for you.</p>
         </div>
       </section>
 
-      <section className="border-y border-ink/10 bg-white/25">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
-          <div className="grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
-            <div>
-              <h2 className="font-display text-4xl leading-none sm:text-5xl">Cancellation Policy</h2>
-
-            </div>
-
-            <div className="border-t border-ink/15 lg:border-t-0">
-              {policySections.map((section) => (
-                <div key={section.number} className="grid gap-3 border-b border-ink/10 py-6 sm:grid-cols-[64px_1fr] sm:gap-6 sm:py-7">
-                  <div className="text-[10px] uppercase tracking-[0.22em] text-ink/35">{section.number}</div>
-                  <div>
-                    <h3 className="font-display text-2xl sm:text-3xl">{section.title}</h3>
-                    <p className="body-copy mt-3">{section.body}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-6xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
-        <div>
-          <div className="surface flex flex-col justify-between p-6 sm:p-8">
-            <div>
-              <h3 className="font-display text-3xl">Full policies PDF</h3>
-              <p className="body-copy mt-4">The complete policy document will be available once finalized.</p>
-            </div>
-            <button
-              type="button"
-              disabled
-              aria-disabled="true"
-              className="mt-7 inline-flex cursor-not-allowed items-center justify-center border border-ink/10 bg-ink/5 px-6 py-3.5 text-xs uppercase tracking-[0.2em] text-ink/30"
-            >
-              Full Policies PDF — Coming Soon
-            </button>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-6 border-t border-ink/10 pt-9 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="font-display text-3xl sm:text-4xl">Questions about a policy?</h3>
-          </div>
-          <Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link>
-        </div>
-      </section>
-    </>
-  )
+      <div className="mt-10"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div>
+    </div>
+  </>
 }

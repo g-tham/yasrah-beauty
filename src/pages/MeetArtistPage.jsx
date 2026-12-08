@@ -1,0 +1,28 @@
+import Link from '../components/SiteLink'
+import PageHero from '../components/PageHero'
+
+const paragraphs = [
+  'My love for makeup began in childhood, growing up surrounded by hair, beauty, and aesthetics. I watched my mom pour her heart, hard work, and love into creating a better future for my sister and me. Her strength and dedication have shaped who I am, and Yasrah Beauty is, in many ways, a tribute to her and my sister.',
+  'Yasrah is a combination of their names, with a double meaning in Arabic: to be rich. To me, richness has never been about material wealth. It represents family, love, confidence, creativity, experiences, and the life we create for ourselves.',
+  'For me, makeup has always been about far more than beauty. I was drawn to the artistry and the process—the ability to create, transform, and express something through my own hands. But my relationship with makeup has evolved over the years. What once became a way of hiding and trying to fit in eventually became a way of finding myself.',
+  "As I grew into my own confidence, I began to see makeup differently. It wasn't about changing who I was or hiding the parts of myself I didn't love. It was about embracing my natural beauty, enhancing the features that make me uniquely me, and allowing makeup to become an expression of creativity rather than a mask.",
+  "My professional journey began at Sephora, where I had the privilege of working with hundreds of clients across different face shapes, features, complexions, and skin tones. Those experiences opened my eyes to something I couldn't ignore: there was still a significant gap in the beauty industry when it came to people of colour and true representation.",
+  'As a visible minority myself, it was heartbreaking to see how often people were left searching for products, services, and experiences that made them feel genuinely seen. I knew there was an opportunity to create something different.',
+  'Before Yasrah Beauty was born, I also returned to school to pursue hairstyling, building on an industry I had grown up around my entire life. As my passion for bridal artistry grew, I became especially drawn to the refinement and structure of European bridal hairstyling. I continued investing in my craft by learning from European bridal stylists and studying the techniques, foundations, and artistry that would eventually become an important part of the Yasrah Beauty experience.',
+  'From there, the vision for Yasrah Beauty began to take shape—bringing together personalized makeup and elevated bridal hairstyling with an approach rooted in artistry, education, and individuality.',
+  'As Yasrah Beauty continued to evolve, I decided to fully invest in my education and vision once again by pursuing clinical esthetics. This opened the door to a new passion for the science behind skin health and advanced treatments, and I fell in love with the way esthetics brings together science, education, and a holistic approach to beauty.',
+  'Today, Yasrah Beauty is a reflection of that journey. It is a space where artistry, education, beauty, and individuality come together to create an experience that feels personal and intentional.',
+  'Because I believe beauty is art. It is creativity. It is self-expression. But most importantly, you should never have to change who you are to feel beautiful. Beauty should enhance what is already there, celebrate what makes you uniquely you, and leave you feeling like the very best version of yourself.',
+]
+
+export default function MeetArtistPage() {
+  return (
+    <>
+      <PageHero eyebrow="Meet the Artist" title="Hi, I’m Nikeeta, the heart and soul behind Yasrah Beauty." />
+      <section className="mx-auto max-w-4xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
+        <div className="space-y-6">{paragraphs.map((p,i) => <p key={i} className="body-copy">{p}</p>)}</div>
+        <div className="mt-12 border-t border-ink/10 pt-8"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div>
+      </section>
+    </>
+  )
+}
