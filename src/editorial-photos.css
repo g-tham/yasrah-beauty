@@ -59,7 +59,7 @@
   .photo-story-secondary { margin-bottom:.2rem; }
   .photo-story-close { padding-top:0; }
   .photo-values > img { aspect-ratio:16/9; }
-  .photo-artist-image { aspect-ratio:4/3; object-position:center 35%; }
+  .photo-artist-image { aspect-ratio:4/3; object-position:center top; }
   .photo-faq-hero { text-align:center; padding-bottom:1rem; }
   .photo-faq-hero img { aspect-ratio:5/4; }
   .photo-faq-notice { margin-inline:1.25rem; text-align:center; }
