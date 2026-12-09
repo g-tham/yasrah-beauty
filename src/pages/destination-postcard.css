@@ -24,6 +24,8 @@
 .dp-address-lines{width:58%;height:40px;position:absolute;right:10%;bottom:12%;background:repeating-linear-gradient(to bottom,transparent 0,transparent 10px,#bba48f88 10px,#bba48f88 11px)}
 .dp-postmark{position:absolute;right:7px;top:9px;width:65px;height:65px;border:1px solid #927d66;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;transform:rotate(-13deg);font:7px/1.2 Arial,sans-serif;letter-spacing:1px;text-align:center}
 .dp-postmark b{font-size:14px;font-weight:400}
+.dp-postmark span:last-child{font-size:.8em;letter-spacing:.025em;line-height:1.15;white-space:nowrap}
+@media(max-width:359px){.dp-postmark b{font-size:11px}}
 .dp-polaroid{padding:6px 6px 12px;background:#fcf8f0;box-shadow:1px 7px 15px #2a201c35;min-width:0}
 .dp-castle{position:absolute;z-index:2;left:2%;top:3%;width:56%;transform:rotate(-7deg)}
 .dp-castle img,.dp-candid img{aspect-ratio:4/5}
