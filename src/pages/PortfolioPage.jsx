@@ -3,8 +3,8 @@ import PageHero from '../components/PageHero'
 import PlaceholderImage from '../components/PlaceholderImage'
 
 const groups = [
-  ['Bridal Makeup & Hair inspiration',[1,2,3]],
-  ['Non Bridal inspiration',[4,5,6]],
+  ['Bridal Makeup & Hair Inspiration',[1,2,3]],
+  ['Non-Bridal Inspiration',[4,5,6]],
   ['Hair Inspiration',[7,8,9]],
 ]
 

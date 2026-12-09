@@ -9,7 +9,7 @@ const clinicalTreatments = ['Laser Hair Removal','Laser Skin Rejuvenation','Micr
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Beauty, considered from every angle." body="Explore Yasrah Beauty’s current service categories: Bridal Makeup & Hair and Clinical Aesthetics." />
+      <PageHero eyebrow="Services" title="Beauty, considered from every angle." body="Explore Yasrah Beauty’s current service categories: Bridal Makeup & Hair and Clinical Esthetics." />
 
       <section className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
         <div className="grid gap-8 lg:grid-cols-2">
@@ -32,10 +32,10 @@ export default function ServicesPage() {
           <Reveal className="lg:mt-20">
             <article className="group">
               <Link to="/services/clinical" className="block">
-                <PlaceholderImage label="Clinical Aesthetics" className="aspect-[5/6]" />
+                <PlaceholderImage label="Clinical Esthetics" className="aspect-[5/6]" />
                 <div className="mt-6 flex items-end justify-between gap-6">
                   <div>
-                    <p className="eyebrow text-ink/40">02 · Clinical Aesthetics</p>
+                    <p className="eyebrow text-ink/40">02 · Clinical Esthetics</p>
                     <h2 className="mt-2 font-display text-4xl sm:text-5xl">Where science meets holistic practice.</h2>
                     <p className="body-copy mt-4 max-w-xl">Treatment information, pricing, pre-care, post-care and contraindication guidance are organized into a dedicated clinical experience.</p>
                   </div>

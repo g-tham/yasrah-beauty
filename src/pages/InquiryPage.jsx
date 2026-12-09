@@ -14,7 +14,7 @@ const steps = [
 const services = ['Bridal Hair & Makeup','Non-Bridal Hair & Makeup','Clinical Esthetics','Destination Bridal','South Asian Bridal','Other / Not sure yet']
 const fieldGroups = [
   [
-    ['name','First and Last name','text',true,'name'],
+    ['name','First and last name','text',true,'name'],
     ['phone','Phone number','tel',true,'tel'],
     ['email','Email','email',true,'email'],
   ],
@@ -22,18 +22,18 @@ const fieldGroups = [
     ['service','Service of interest','service'],
     ['event','Type of event(s)','text'],
     ['date','Date of event','date'],
-    ['days','If you have multiple event days please list them below','textarea'],
-    ['readyLocation','Getting ready location','text'],
+    ['days','If you have multiple event days, please list them below.','textarea'],
+    ['readyLocation','Getting-ready location','text'],
     ['eventLocation','Location of event','text'],
-    ['city','What city is your event taking place in','text'],
+    ['city','Which city is your event taking place in?','text'],
   ],
   [
-    ['nonBridal','Number of non bridal makeup and hair services','number'],
+    ['nonBridal','Number of non-bridal makeup and hair services','number'],
     ['bridal','Number of bridal makeup and hair services','number'],
     ['both','Are you receiving both hair and makeup services?','yesno'],
-    ['who','Who are you inquiring for','text'],
+    ['who','Who are you inquiring on behalf of?','text'],
     ['social','Social media','text'],
-    ['referral','How did you hear about us','text'],
+    ['referral','How did you hear about us?','text'],
     ['waitlist','Would you like to be added to our 2028 waitlist?','yesno'],
   ],
 ]

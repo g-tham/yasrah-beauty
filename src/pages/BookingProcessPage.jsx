@@ -11,8 +11,8 @@ const bridalSteps = [
 
 const clinicalSteps = [
   ['Discover','Discover our clinical esthetic services.'],
-  ['Consult','If you are a first time client with Yasrah beauty, please book a virtual consultation to help us recommend and customize the right treatment plan for you.'],
-  ['Book','Visit our booking site to find the services that fit you.'],
+  ['Consult','If you are a first-time client with Yasrah Beauty, please book a virtual consultation to help us recommend and customize the right treatment plan for you.'],
+  ['Book','Visit our booking site to find the services that suit your needs.'],
   ['Secure','Find an available date and time, fill out our online waiver and pay a 25% retainer fee to secure your appointment date.'],
 ]
 
@@ -22,7 +22,7 @@ export default function BookingProcessPage() {
   return <div className="cc-photo-page">
     <section className="cc-wrap cc-booking-title">
       <h1 className="cc-page-title font-display">Our Booking Process</h1>
-      <p className="body-copy mt-4">Luxury Bridal Booking Process and Clinical Esthetics Booking Process.</p>
+      <p className="body-copy mt-4">Discover our booking process for luxury bridal services and clinical esthetics.</p>
     </section>
     <section className="cc-wrap cc-split cc-booking-section">
       <div className="cc-booking-collage">

@@ -13,7 +13,7 @@ export default function HomePage() {
         <div className="relative z-10 mx-auto flex min-h-[72vh] max-w-7xl items-end px-5 pb-10 pt-20 sm:min-h-[78vh] sm:pb-14 lg:min-h-[84vh] lg:px-8 lg:pb-20">
           <div className="max-w-4xl">
             <h1 className="hero-title display-title">Luxury beauty, authentically yours.</h1>
-            <p className="hero-copy mt-6 max-w-2xl text-sm leading-7 text-bone/85 sm:text-base">Based in Calgary & Vancouver · Destination / Worldwide</p>
+            <p className="hero-copy mt-6 max-w-2xl text-sm leading-7 text-bone/85 sm:text-base">Based in Calgary & Vancouver · Available Worldwide</p>
             <p className="hero-copy mt-2 max-w-2xl font-display text-2xl text-bone sm:text-3xl">Enhanced Luxury, Accessible to You</p>
             <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Link to="/inquire" className="btn-light w-full sm:w-auto">Inquire Now</Link>
@@ -39,8 +39,8 @@ export default function HomePage() {
           <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <PlaceholderImage label="Home 2" className="aspect-[5/4]" />
             <div>
-              <h2 className="section-title">Where Bridal Artistry and Clinical Esthetics meets Elevated Luxury that Feels like Home</h2>
-              <p className="body-copy mt-7">Yasrah Beauty offers luxury bridal makeup and hair alongside clinical esthetic treatments, uniquely shaped around our client.</p>
+              <h2 className="section-title">Where bridal artistry and clinical esthetics meet elevated luxury that feels like home.</h2>
+              <p className="body-copy mt-7">Yasrah Beauty offers luxury bridal makeup and hair alongside clinical esthetic treatments, uniquely tailored to each client.</p>
             </div>
           </div>
         </section>
@@ -77,7 +77,7 @@ export default function HomePage() {
             <PlaceholderImage label="Home 4" className="aspect-[5/4] sm:aspect-[5/6]" />
             <div className="lg:pl-8 lg:pt-24">
               <h2 className="section-title">What matters to us.</h2>
-              <p className="body-copy mt-6">Trust, transparency, authenticity, respect and compassion guide how Yasrah Beauty works to recreate a vision specifically curated to you.</p>
+              <p className="body-copy mt-6">Trust, transparency, authenticity, respect and compassion guide how Yasrah Beauty brings your unique vision to life.</p>
               <Link to="/about" className="editorial-link mt-8">Discover Yasrah</Link>
             </div>
           </div>

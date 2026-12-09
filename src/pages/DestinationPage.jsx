@@ -20,16 +20,16 @@ export default function DestinationPage(){
       <h3 className="font-display text-3xl text-bone">The Uncertainty</h3>
       <p>Destination weddings naturally come with a lot of unknowns. Your beauty team should not be one of them.</p>
       <p>Rather than arriving at your destination and hoping to find artists who understand your aesthetic, your features, your cultural beauty traditions, your expectations, or the level of artistry you desire, you can bring the people who already know you.</p>
-      <EditorialList items={["We know what we created together at your Bridal Preview.", "We know what makes you feel beautiful.", "We understand weather changes and how that can affect overall function, finish and longevity", "We know your hair, texture, type and how it responds to styling.", "We understand your makeup preferences, skin needs, and desired finish.", "We understand the aesthetic you're creating for your wedding."]} />
+      <EditorialList items={["We know what we created together at your bridal preview.", "We know what makes you feel beautiful.", "We understand weather changes and how they can affect overall function, finish and longevity.", "We know your hair texture and type, and how your hair responds to styling.", "We understand your makeup preferences, skin needs, and desired finish.", "We understand the aesthetic you're creating for your wedding."]} />
       <p className="font-display text-2xl text-bone">And most importantly, we understand you.</p>
       <h3 className="pt-5 font-display text-3xl text-bone">Trust</h3>
       <p>You can settle into your wedding morning knowing the people helping you get ready are people you've already connected with, planned with, laughed with, and trusted with one of the most photographed days of your life.</p>
     </Section>
-    <Section title="We Are Beauty Rooted in Education">
+    <Section title="Beauty Rooted in Education">
       <p>At Yasrah Beauty, our artistry is built on more than trends or techniques. It is rooted in education, fundamentals, theory, and an understanding of why beauty works the way it does.</p>
       <p>Our approach draws from foundational knowledge in:</p>
       <EditorialList variant="education"  items={["Makeup fundamentals","Facial structure","Hair structure","Colour theory","Proportion","Hair texture","Skin preparation","Texture","Hair density","Skin analysis","Dimension","Volume","Undertones","Light","Support","Complexion matching","Photography","Movement","Product compatibility","Long-wear techniques","Longevity"]} />
-      <p>This foundation allows us to create beauty that is not only visually beautiful, but intentionally designed for you, your wedding, and your environment.</p>
+      <p>This foundation allows us to create looks that are not only beautiful, but also intentionally designed for you, your wedding, and your environment.</p>
       <p>And that becomes even more important when your wedding takes place somewhere different from home.</p>
     </Section>
     <Section title="Your Destination Changes the Way Beauty Performs" dark>
@@ -53,7 +53,7 @@ export default function DestinationPage(){
       <EditorialList variant="grid" items={["Facial structure", "Skin type and needs", "Natural features", "Hair texture and density", "Personal style", "Wedding aesthetic", "Dress and accessories", "Cultural traditions", "Photography and lighting", "Destination and climate", "Wedding-day timeline"]} />
       <p>Everything works together to create a cohesive beauty experience that feels intentional, personalized, and completely yours.</p>
     </Section>
-    <Section title="More Than the Beauty Its the Memories" dark>
+    <Section title="It’s About More Than Beauty. It’s About the Memories." dark>
       <p>We believe your wedding morning should feel just as beautiful as the finished result.</p>
       <p>There will be the excitement of your welcome celebration.</p><p>The laughter while everyone gets ready.</p><p>The quiet moments before you put on your dress.</p><p>The anticipation before you walk down the aisle.</p><p>The final touch-up before you leave.</p><p>The photographs.</p><p>The unexpected moments.</p><p>The memories you never could have planned.</p>
       <p>We get to share those moments with you.</p><p>And that is something we don't take lightly.</p>
@@ -64,18 +64,18 @@ export default function DestinationPage(){
       <div className="grid gap-5 md:grid-cols-2">
         <div className="surface p-6"><h3 className="font-display text-2xl text-ink">Bridal Hair & Makeup Preview</h3><p className="body-copy mt-3">Refine your vision, explore your options, and perfect the details before your destination wedding.</p></div>
         <div className="surface p-6"><h3 className="font-display text-2xl text-ink">Welcome Party or Pre-Wedding Celebration</h3><p className="body-copy mt-3">Begin your destination celebrations feeling polished, confident, and completely yourself.</p></div>
-        <div className="surface p-6"><h3 className="font-display text-2xl text-ink">Wedding Day Bridal Hair & Makeup & Reception Look Change</h3><p className="body-copy mt-3">A fully personalized bridal beauty experience created around your features, vision, timeline, environment, and photography.</p></div>
-        <div className="surface p-6"><h3 className="font-display text-2xl text-ink">Additional Wedding Services</h3><p className="body-copy mt-3">extension installation, pinning, setting, dressing, non bridal services hair and makeup, touch up kits and lashes, content creation for all days.</p></div>
+        <div className="surface p-6"><h3 className="font-display text-2xl text-ink">Wedding-Day Bridal Hair & Makeup and Reception Look Change</h3><p className="body-copy mt-3">A fully personalized bridal beauty experience created around your features, vision, timeline, environment, and photography.</p></div>
+        <div className="surface p-6"><h3 className="font-display text-2xl text-ink">Additional Wedding Services</h3><p className="body-copy mt-3">Extension installation, pinning, setting, dressing, non-bridal hair and makeup services, touch-up kits and lashes, and content creation for all days.</p></div>
       </div>
       <h3 className="pt-5 font-display text-3xl">Wedding Party & Guest Artistry</h3><p>Extend the Yasrah experience to the people closest to you. Additional hair and makeup services are available at $330 per person, allowing your bridal party and guests to experience the same elevated, personalized artistry throughout your celebration.</p>
       <h3 className="pt-5 font-display text-3xl">Pricing: The Yasrah Destination Experience</h3><p>Designed for the bride who wants to bring the artistry, expertise, and people she already trusts wherever her celebration takes her.</p><p className="font-display text-3xl">Destination experiences begin at $1,200 CAD.</p>
       <p>Throughout the experience, your beauty plan is thoughtfully considered around your destination, climate, skin, hair, wedding aesthetic, photography, timeline, and overall vision.</p>
     </Section>
-    <Section title="Traveling With Yasrah" dark>
+    <Section title="Travelling with Yasrah" dark>
       <p>Bringing your dedicated Yasrah Beauty team to your destination requires travel accommodations for each artist.</p>
-      <p className="font-display text-2xl text-bone">Did you know Yasrah Beauty works with an inhouse travel agent? Inquire for more info!</p>
+      <p className="font-display text-2xl text-bone">Did you know Yasrah Beauty works with an in-house travel agent? Inquire for more information!</p>
       <p>Destination travel accommodations include:</p>
-      <EditorialList items={["Round-trip flights for artist(s)", "Hotel accommodations for the duration of the event schedule", "Transportation between the airport, accommodations, and wedding venues", "Applicable professional kit and luggage fees required to transport professional beauty equipment (flights etc.)"]} />
+      <EditorialList items={["Round-trip flights for artist(s)", "Hotel accommodations for the duration of the event schedule", "Transportation between the airport, accommodations, and wedding venues", "Applicable professional kit and luggage fees required to transport professional beauty equipment (flights, etc.)"]} />
       <p>Travel requirements are customized according to your destination, event schedule, and number of artists required.</p>
     </Section>
     <Section title="Wherever Your Love Story Takes You">

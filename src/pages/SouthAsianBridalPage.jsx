@@ -7,7 +7,7 @@ const Section=({title,children,dark=false})=><section data-editorial-section={ti
 
 export default function SouthAsianBridalPage(){
   return <>
-    <PageHero eyebrow="South Asian Bridal" title="Where Heritage, artistry, and beauty are thoughtfully brought together." body="Your wedding is more than a single day." />
+    <PageHero eyebrow="South Asian Bridal" title="Where heritage, artistry, and beauty are thoughtfully brought together." body="Your wedding is more than a single day." />
     <LongFormChrome label="South Asian Bridal" />
     <div className="editorial-longform">
     <Section title="South Asian Bridal">
@@ -18,7 +18,7 @@ export default function SouthAsianBridalPage(){
     </Section>
     <Section title="More Than Glam" dark>
       <p>South Asian bridal beauty requires more than simply creating a glam makeup or hair look.</p>
-      <p>It requires an understanding of facial structure, skin, undertones, colour theory, complexion, texture, dimension, lighting, photography, hair structure, hair density, styling foundation, longevity, and proportion and how all of these elements work together with your cultural attire and overall wedding aesthetic.</p>
+      <p>It requires an understanding of facial structure, skin, undertones, colour theory, complexion, texture, dimension, lighting, photography, hair structure, hair density, styling foundation, longevity, and proportion, as well as how all of these elements work together with your cultural attire and overall wedding aesthetic.</p>
       <p>Your lehenga, saree, sharara, gharara, salwar suit, jewellery, dupatta, tikka, matha patti, nath, earrings, neckline, colour palette, venue, lighting, and photography all influence the final beauty look.</p>
       <p>Our role is to bring those elements together so your hair and makeup feel cohesive, elevated, intentional, and uniquely yours.</p>
     </Section>

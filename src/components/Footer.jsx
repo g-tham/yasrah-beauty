@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-brand">
             <SiteLink to="/" className="font-display text-2xl tracking-[0.16em] sm:text-3xl">YASRAH BEAUTY</SiteLink>
-            <p className="mt-3 max-w-lg text-sm leading-6 text-bone/70">Luxury Bridal Styling, Makeup Artistry & Clinical Esthetics, with a focus on elevated intention & personalized attention to detail.</p>
+            <p className="mt-3 max-w-lg text-sm leading-6 text-bone/70">Luxury bridal styling, makeup artistry and clinical esthetics, with a focus on elevated intention and personalized attention to detail.</p>
           </div>
           <div className="footer-links">
             <div className="eyebrow text-bone/70">Explore</div>
@@ -29,8 +29,8 @@ export default function Footer() {
               <div className="eyebrow text-bone/70">Business Hours</div>
               <dl className="mt-3 grid gap-2 text-sm leading-5 text-bone/75">
                 <div><dt>Mondays</dt><dd>Closed</dd></div>
-                <div><dt>Tuesday to Friday</dt><dd>9am–6pm</dd></div>
-                <div><dt>Weekends</dt><dd>4pm–8pm</dd></div>
+                <div><dt>Tuesday to Friday</dt><dd>9 am–6 pm</dd></div>
+                <div><dt>Weekends</dt><dd>4 pm–8 pm</dd></div>
               </dl>
             </div>
             <div className="footer-social min-w-0">

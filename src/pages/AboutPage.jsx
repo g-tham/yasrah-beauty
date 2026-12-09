@@ -6,8 +6,8 @@ const values = ['Trustworthy','Loyal','Client-centricity','Integrity','Innovatio
 const story = [
   "At Yasrah Beauty, we believe your wedding morning should feel just as beautiful as the day you’ve spent so much time dreaming about. Our approach to bridal beauty is rooted in luxury, intention, and genuine connection. From the very beginning, our goal is to create an experience that feels seamless, thoughtful, and completely personal to you.",
   "From your first inquiry and consultation to your bridal preview, beauty timeline, and wedding morning, every detail is thoughtfully considered. We take the time to understand your vision, your personal style, your features, and how you want to feel when you look in the mirror. We also consider the flow of your morning, your photography schedule, your comfort, and all those little details that can make such a difference. Our goal is simple: to take some of the weight off your shoulders so you can be present and truly enjoy your day.",
-  "We never believe in a one-size-fits-all approach to beauty. Your look should feel like you—just elevated. Through facial structure analysis, thoughtful foundation techniques, colour theory, and a meticulous attention to detail, we create a look that enhances your natural features and complements who you are. We’re not here to change you; we’re here to bring out the beauty that is already yours.",
-  "While we specialize in luxury bridal hair and makeup, Yasrah Beauty extends beyond the wedding day. We offer special event glam, photoshoots, private one-on-one and group education, as well as clinical esthetics including laser treatments, radio frequency, microneedling, and holistic facials.",
+  "We don’t believe in a one-size-fits-all approach to beauty. Your look should feel like you—just elevated. Through facial structure analysis, thoughtful foundation techniques, colour theory, and meticulous attention to detail, we create a look that enhances your natural features and complements who you are. We’re not here to change you; we’re here to bring out the beauty that is already yours.",
+  "While we specialize in luxury bridal hair and makeup, Yasrah Beauty extends beyond the wedding day. We offer special event glam, photo shoots, private one-on-one and group education, as well as clinical esthetics including laser treatments, radio frequency, microneedling, and holistic facials.",
   "At the heart of Yasrah Beauty is compassion, authenticity, and heart. We want you to feel seen, understood, and genuinely cared for throughout your experience. We’re not just here to create your hair and makeup—we’re here to be your wedding-day bestie, your calm in the room, and someone you can trust to help make the entire experience feel a little easier.",
   "Because to us, this is about so much more than beauty. You’re trusting us with one of the most meaningful days of your life, and it is an honour to be part of it. Our hope is that when you finally see yourself in the mirror, you don’t just see a beautiful bride—you see yourself, feeling confident, radiant, and completely at home in who you are."
 ]
@@ -19,7 +19,7 @@ export default function AboutPage() {
         <EditorialPhoto file="about-waterfront.webp" alt="Bride and groom walking beside the water at sunset" eager />
         <div className="photo-about-hero-content"><h1 className="font-display">About Yasrah Beauty.</h1></div>
       </section>
-      <div className="photo-intro"><p>Luxury Bridal Styling, Makeup Artistry &amp; Clinical Esthetics, with a focus on elevated intention &amp; personalized attention to detail.</p></div>
+      <div className="photo-intro"><p>Luxury bridal styling, makeup artistry and clinical esthetics, with a focus on elevated intention and personalized attention to detail.</p></div>
       <section className="photo-section photo-split">
         <EditorialPhoto file="about-portrait.webp" alt="Bridal beauty portrait" className="photo-mission" />
         <div className="photo-text">
@@ -32,7 +32,7 @@ export default function AboutPage() {
       <section className="photo-story">
         <div className="photo-section photo-split photo-story-lead">
           <div className="photo-text">
-            <p className="eyebrow text-ink/65">Our Back Story</p>
+            <p className="eyebrow text-ink/65">Our Backstory</p>
             <h2 className="section-title mt-3">How Yasrah Beauty Was Born</h2>
             {story.slice(0,2).map((p,n)=><p className="body-copy mt-5" key={n}>{p}</p>)}
           </div>
@@ -63,7 +63,7 @@ export default function AboutPage() {
             <h2 className="section-title">Meet the artist.</h2>
             <p className="body-copy mt-5">Hi, I’m Nikeeta, the heart and soul behind Yasrah Beauty.</p>
             <Link to="/about/artist" className="btn-dark mt-6 w-full sm:w-auto">About the Artist</Link>
-            <div className="photo-what-do"><h3 className="font-display text-3xl">What we do.</h3><p className="body-copy mt-3">Yasrah Beauty currently centres its website experience around Luxury Bridal Styling, Makeup Artistry &amp; Clinical Esthetics.</p></div>
+            <div className="photo-what-do"><h3 className="font-display text-3xl">What we do.</h3><p className="body-copy mt-3">Yasrah Beauty specializes in luxury bridal styling, makeup artistry and clinical esthetics.</p></div>
           </div>
         </div>
       </section>
