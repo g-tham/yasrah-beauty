@@ -98,7 +98,7 @@ export default function BridalPage() {
           <p className="font-display bridal-feature-quote">You should never have to change who you are to feel beautiful.</p>
         </div>
         <div className="bridal-feature-collage">
-          <EditorialPhoto file="bridal-extra-6.webp" alt="Bride preparing for her wedding" className="bridal-feature-portrait"/>
+          <EditorialPhoto file="bridal-feature-full-length.webp" alt="Bride in a white wedding gown with a full-length train" className="bridal-feature-portrait"/>
           <EditorialPhoto file="bridal-include-4.webp" alt="Bride with an elegant updo and groom" className="bridal-feature-moment"/>
           <EditorialPhoto file="bridal-extra-2.webp" alt="Bridal makeup and styling in progress" className="bridal-feature-detail"/>
         </div>

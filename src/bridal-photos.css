@@ -69,3 +69,6 @@
 /* Keep both subjects visible while cropping away excess architecture. */
 .bridal-gallery-couple-crop{position:relative;overflow:hidden;min-width:0;aspect-ratio:4/5}
 .bridal-photo-gallery .bridal-gallery-couple-crop img{display:block;width:100%;height:100%;object-fit:cover;object-position:center bottom;transform:scale(1.14);transform-origin:center bottom}
+
+/* Preserve the bride's full gown and train in the replacement portrait. */
+.bridal-feature-collage .bridal-feature-portrait{object-fit:contain;object-position:center;background:transparent;min-width:0;min-height:0}
