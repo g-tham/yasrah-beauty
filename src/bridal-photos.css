@@ -1,0 +1,66 @@
+/* Bridal editorial photography: cinematic hero, curated imagery and responsive gallery. */
+.bridal-photo-hero{position:relative;isolation:isolate;overflow:hidden;background:#282420;color:#f1eee8}
+.bridal-hero-photos{position:absolute;inset:0;display:grid;grid-template-columns:62% 38%;z-index:-2}
+.bridal-hero-photos img{height:100%;min-height:0;width:100%;object-fit:cover}
+.bridal-hero-main{object-position:center 43%}
+.bridal-hero-roses{object-position:center 54%}
+.bridal-photo-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(23,23,21,.89),rgba(23,23,21,.69) 32%,rgba(23,23,21,.29) 62%,rgba(23,23,21,.32)),linear-gradient(0deg,rgba(23,23,21,.34),transparent 60%);pointer-events:none}
+.bridal-hero-inner{max-width:1280px;margin:auto;min-height:clamp(510px,49vw,690px);display:flex;align-items:center;padding:clamp(30px,5vw,70px) clamp(20px,5vw,64px)}
+.bridal-hero-text{max-width:590px}
+.bridal-hero-title{font-size:clamp(3rem,6.4vw,6.4rem);line-height:.97;margin:14px 0 20px;font-weight:500}
+.bridal-hero-rule{height:1px;width:48px;background:#f1eee8aa}
+.bridal-hero-copy{max-width:500px;font-size:15px;line-height:1.8;color:#f1eee8; margin-top:22px}
+.bridal-hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:20px;margin-top:25px}
+.bridal-editorial-wrap{width:min(100%,1280px);margin-inline:auto;padding:clamp(28px,4vw,56px) clamp(20px,4vw,48px)}
+.bridal-editorial-feature{background:#ded9d2}
+.bridal-feature-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);align-items:center;gap:clamp(30px,5vw,70px)}
+.bridal-feature-quote{font-size:clamp(2.2rem,4.2vw,4rem);line-height:1.04;margin-top:18px}
+.bridal-feature-collage{position:relative;display:grid;grid-template-columns:1fr .85fr;grid-template-rows:1fr 1fr;gap:10px;align-items:stretch;max-height:440px}
+.bridal-feature-collage img{height:100%;min-height:0}
+.bridal-feature-portrait{grid-row:1 / 3;aspect-ratio:4/5;object-position:50% 36%}
+.bridal-feature-moment{aspect-ratio:4/3;object-position:center}
+.bridal-feature-detail{aspect-ratio:4/3;object-position:50% 35%;border:4px solid #f1eee8;transform:translate(-7%,6%);box-shadow:0 4px 16px #1717151f}
+.bridal-artistry-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,.8fr);align-items:center;gap:clamp(14px,3vw,36px)}
+.bridal-artistry-left{aspect-ratio:4/5;object-position:center}
+.bridal-artistry-right{aspect-ratio:4/5;object-position:center 35%}
+.bridal-artistry-copy{text-align:center;min-width:0}
+.bridal-artistry-copy p{font-size:clamp(2rem,3.4vw,3.5rem);line-height:1.08}
+.bridal-gallery-section{padding-top:10px}
+.bridal-gallery-heading{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 0 24px}
+.bridal-gallery-heading h2{font-size:clamp(1.8rem,3.7vw,3rem);line-height:1.1;text-align:center}
+.bridal-gallery-heading span{height:1px;background:#17171535;flex:1}
+.bridal-photo-gallery{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;align-items:stretch}
+.bridal-photo-gallery img{aspect-ratio:4/5;width:100%;height:100%;object-position:center 38%;min-width:0}
+.bridal-quote-banner{display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch;background:#35312e;color:#f1eee8}
+.bridal-quote-banner img{height:clamp(330px,36vw,480px);object-fit:cover;object-position:center 65%}
+.bridal-quote-content{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,5vw,70px)}
+.bridal-quote-content p{font-size:clamp(2.15rem,3.9vw,4.4rem);line-height:1.05;max-width:15ch}
+#bridal-investment{scroll-margin-top:calc(var(--header-height,70px) + 14px)}
+@media(max-width:767px){
+ .bridal-hero-inner{min-height:540px;align-items:flex-end;padding:32px 20px}
+ .bridal-hero-photos{grid-template-columns:76% 24%}
+ .bridal-hero-main{object-position:54% 32%}
+ .bridal-hero-roses{object-position:45% 50%}
+ .bridal-photo-hero::after{background:linear-gradient(0deg,rgba(23,23,21,.9),rgba(23,23,21,.57) 56%,rgba(23,23,21,.14)),linear-gradient(90deg,rgba(23,23,21,.16),transparent)}
+ .bridal-hero-title{font-size:clamp(2.6rem,11vw,4.1rem);max-width:12ch}
+ .bridal-hero-copy{font-size:14px;line-height:1.65;margin-top:16px}
+ .bridal-hero-actions{gap:15px;margin-top:20px}
+ .bridal-editorial-wrap{padding:30px 20px}
+ .bridal-feature-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .bridal-feature-copy{text-align:center}
+ .bridal-feature-quote{font-size:2.3rem;margin-top:10px}
+ .bridal-feature-collage{gap:6px;max-height:330px}
+ .bridal-feature-detail{transform:translate(-4%,3%);border-width:3px}
+ .bridal-artistry-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .bridal-artistry-copy{grid-column:1/-1;grid-row:1;padding-bottom:8px}
+ .bridal-artistry-copy p{font-size:2.15rem;max-width:18ch;margin:auto}
+ .bridal-artistry-left,.bridal-artistry-right{aspect-ratio:3/4}
+ .bridal-gallery-section{padding-top:4px}
+ .bridal-gallery-heading{margin-bottom:16px;gap:10px}
+ .bridal-photo-gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .bridal-quote-banner{grid-template-columns:minmax(0,1fr)}
+ .bridal-quote-banner img{height:auto;aspect-ratio:4/5;object-position:center}
+ .bridal-quote-content{padding:27px 20px 32px}
+ .bridal-quote-content p{max-width:20ch;font-size:2.4rem}
+}
+@media(max-width:359px){.bridal-photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.bridal-hero-title{font-size:2.65rem}.bridal-hero-inner{min-height:550px}}

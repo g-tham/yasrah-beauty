@@ -2,7 +2,9 @@ import EditorialList from '../components/EditorialList'
 import { useRef, useState } from 'react'
 import Icon from '../components/Icon'
 import Link from '../components/SiteLink'
-import PlaceholderImage from '../components/PlaceholderImage'
+import EditorialPhoto from '../components/EditorialPhoto'
+import '../editorial-photos.css'
+import '../bridal-photos.css'
 
 const tabs = ['Brides to Be','Non-Bridal Services','Packages','South Asian Bridal Packages','Travel','Destination Weddings','Additional Services']
 
@@ -74,22 +76,51 @@ export default function BridalPage() {
   }
 
   return <>
-    <section className="relative min-h-[70vh] overflow-hidden bg-ink text-bone">
-      <PlaceholderImage label="Luxury Bridal Artistry & Styling" className="mobile-hero-image absolute inset-0" />
-      <div className="absolute inset-0 z-[1] bg-black/50" />
-      <div className="relative z-10 mx-auto flex min-h-[70vh] max-w-7xl items-end px-5 pb-12 lg:px-8 lg:pb-20">
-        <div className="max-w-3xl">
-          <p className="eyebrow text-bone/55">Yasrah Beauty</p>
-          <h1 className="display-title mt-4">Luxury Bridal Artistry & Styling</h1>
-          <p className="mt-6 max-w-2xl text-sm leading-7 text-bone/80">Welcome to Yasrah Beauty. Where beauty meets art. It is creativity. It is self-expression. But most importantly, you should never have to change who you are to feel beautiful. Luxury at your finger tips, naturally enhanced & explicitly you</p>
-          <Link to="/inquire" className="btn-light mt-8 w-full sm:w-auto">Inquire Now</Link>
+    <section className="bridal-photo-hero">
+      <div className="bridal-hero-photos" aria-hidden="true">
+        <EditorialPhoto file="bridal-hero.webp" alt="" className="bridal-hero-main" eager />
+        <EditorialPhoto file="bridal-roses.webp" alt="" className="bridal-hero-roses" eager />
+      </div>
+      <div className="bridal-hero-inner">
+        <div className="bridal-hero-text">
+          <p className="eyebrow text-bone/75">Yasrah Beauty</p>
+          <h1 className="font-display bridal-hero-title">Luxury Bridal Artistry &amp; Styling</h1>
+          <div className="bridal-hero-rule" aria-hidden="true"/>
+          <p className="bridal-hero-copy">Welcome to Yasrah Beauty. Where beauty meets art. It is creativity. It is self-expression. But most importantly, you should never have to change who you are to feel beautiful. Luxury at your finger tips, naturally enhanced &amp; explicitly you</p>
+          <div className="bridal-hero-actions"><Link to="/inquire" className="btn-light">Inquire Now</Link><a href="#bridal-investment" className="editorial-link-light">View Investment<Icon className="link-arrow"/></a></div>
         </div>
       </div>
     </section>
+    <section className="bridal-editorial-feature">
+      <div className="bridal-editorial-wrap bridal-feature-grid">
+        <div className="bridal-feature-copy">
+          <p className="eyebrow text-ink/65">Bridal Artistry</p>
+          <p className="font-display bridal-feature-quote">You should never have to change who you are to feel beautiful.</p>
+        </div>
+        <div className="bridal-feature-collage">
+          <EditorialPhoto file="bridal-extra-6.webp" alt="Bride preparing for her wedding" className="bridal-feature-portrait"/>
+          <EditorialPhoto file="bridal-include-4.webp" alt="Bride with an elegant updo and groom" className="bridal-feature-moment"/>
+          <EditorialPhoto file="bridal-extra-2.webp" alt="Bridal makeup and styling in progress" className="bridal-feature-detail"/>
+        </div>
+      </div>
+    </section>
+    <section className="bridal-editorial-wrap bridal-artistry-grid">
+      <EditorialPhoto file="bridal-include-5.webp" alt="Bride and groom framed by an arch" className="bridal-artistry-left"/>
+      <div className="bridal-artistry-copy"><p className="font-display">Luxury at your finger tips, naturally enhanced &amp; explicitly you</p><Link to="/inquire" className="editorial-link mt-5">Inquire Now</Link></div>
+      <EditorialPhoto file="bridal-include-6.webp" alt="Bridal hair and makeup portrait" className="bridal-artistry-right"/>
+    </section>
+    <section className="bridal-editorial-wrap bridal-gallery-section" aria-labelledby="bridal-gallery-title">
+      <div className="bridal-gallery-heading"><span aria-hidden="true"/><h2 id="bridal-gallery-title" className="font-display">The Bridal Gallery</h2><span aria-hidden="true"/></div>
+      <div className="bridal-photo-gallery">
+        {[["include-7","Bride getting ready in a hotel room"],["include-8","Bride holding a bouquet outdoors"],["include-0","Bride receiving help with her wedding dress"],["include-3","Black-and-white wedding portrait"],["extra-0","Full-length bridal portrait"],["include-2","Bride standing in soft window light"],["include-1","Bridal portrait in dramatic light"],["extra-4","Black-and-white bridal portrait"],["extra-3","Wedding venue architecture"],["extra-7","Bride wearing a veil"],["extra-1","Bride seated in an elegant interior"],["extra-5","Bride and groom sharing a quiet moment"]].map(([file,alt])=><EditorialPhoto key={file} file={`bridal-${file}.webp`} alt={alt}/>)}
+      </div>
+    </section>
+    <section className="bridal-quote-banner">
+      <EditorialPhoto file="bridal-quote.webp" alt="Bride and groom beside a mountain lake" />
+      <div className="bridal-quote-content"><p className="font-display">“we know you want to book your bridal glam, keep scrolling”</p><a href="#bridal-investment" className="editorial-link-light mt-5">View Investment<Icon className="link-arrow"/></a></div>
+    </section>
 
-    <section className="border-b border-ink/10 bg-[#ded9d2]"><div className="mx-auto max-w-7xl px-5 py-8 text-right lg:px-8"><p className="font-display text-2xl">“we know you want to book your bridal glam, keep scrolling”</p></div></section>
-
-    <section className="mx-auto max-w-7xl px-5 py-10 sm:py-16 lg:px-8">
+    <section id="bridal-investment" className="mx-auto max-w-7xl px-5 py-10 sm:py-16 lg:px-8">
       <div className="flex items-end justify-between gap-6"><div><p className="eyebrow text-ink/45">Investment</p><h2 className="section-title mt-3">Bridal Services & Packages</h2></div></div>
       <p className="mt-6 text-xs uppercase tracking-[0.18em] text-ink/50">All prices are subject to a 5% gst fee.</p>
 
