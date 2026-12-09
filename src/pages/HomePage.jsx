@@ -89,7 +89,7 @@ export default function HomePage() {
           <p className="eyebrow text-bone/45">Beauty Rooted in Education</p>
           <h2 className="mt-5 max-w-4xl font-display text-4xl leading-tight sm:text-6xl">Our artistry is built on more than trends or techniques.</h2>
           <p className="mt-7 max-w-4xl text-sm leading-7 text-bone/70 sm:text-base">At Yasrah Beauty, our artistry is rooted in education, fundamentals, theory, and an understanding of why beauty works the way it does.</p>
-          <EditorialList variant="grid" className="mt-6 max-w-5xl text-sm text-bone/55" items={["Makeup fundamentals", "Colour theory", "Skin preparation", "Skin analysis", "Undertones", "Complexion matching", "Facial structure", "Proportion", "Texture", "Dimension", "Light", "Photography", "Product compatibility", "Long-wear techniques", "Hair structure", "Hair texture", "Hair density", "Styling foundation", "Volume", "Support", "Movement", "Longevity"]} />
+          <EditorialList variant="education" className="mt-6 max-w-5xl text-sm text-bone/55" items={["Makeup fundamentals","Facial structure","Hair structure","Colour theory","Proportion","Hair texture","Skin preparation","Texture","Hair density","Skin analysis","Dimension","Volume","Undertones","Light","Support","Complexion matching","Photography","Movement","Product compatibility","Long-wear techniques","Longevity"]} />
         </div>
       </section>
 

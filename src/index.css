@@ -557,3 +557,24 @@ header nav .dropdown-link::after { display: none; }
 @media (max-width: 359px) {
   .editorial-list--grid { column-gap: .85rem; }
 }
+
+
+/* Education lists: seven aligned rows, with a readable mobile fallback. */
+.editorial-list--education {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  column-gap: clamp(.5rem,2vw,2rem);
+}
+.editorial-list--education > li {
+  align-items: flex-start;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-size: inherit;
+}
+@media (max-width: 639px) {
+  .editorial-list--education { column-gap: .7rem; }
+  .editorial-list--education > li { font-size: .75rem; line-height: 1.45; padding: .65rem 0; }
+}
+@media (max-width: 374px) {
+  .editorial-list--education { grid-template-columns: minmax(0,1fr); }
+  .editorial-list--education > li { font-size: .875rem; }
+}

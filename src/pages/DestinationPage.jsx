@@ -28,7 +28,7 @@ export default function DestinationPage(){
     <Section title="We Are Beauty Rooted in Education">
       <p>At Yasrah Beauty, our artistry is built on more than trends or techniques. It is rooted in education, fundamentals, theory, and an understanding of why beauty works the way it does.</p>
       <p>Our approach draws from foundational knowledge in:</p>
-      <EditorialList variant="grid" items={["Makeup fundamentals", "Colour theory", "Skin preparation", "Skin analysis", "Undertones", "Complexion matching", "Facial structure", "Proportion", "Texture", "Dimension", "Light", "Photography", "Product compatibility", "Long-wear techniques", "Hair structure", "Hair texture", "Hair density", "Styling foundation", "Volume", "Support", "Movement", "Longevity"]} />
+      <EditorialList variant="education"  items={["Makeup fundamentals","Facial structure","Hair structure","Colour theory","Proportion","Hair texture","Skin preparation","Texture","Hair density","Skin analysis","Dimension","Volume","Undertones","Light","Support","Complexion matching","Photography","Movement","Product compatibility","Long-wear techniques","Longevity"]} />
       <p>This foundation allows us to create beauty that is not only visually beautiful, but intentionally designed for you, your wedding, and your environment.</p>
       <p>And that becomes even more important when your wedding takes place somewhere different from home.</p>
     </Section>
