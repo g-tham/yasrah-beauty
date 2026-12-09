@@ -77,18 +77,18 @@ export default function BridalPage() {
 
   return <>
     <section className="bridal-photo-hero">
-      <div className="bridal-hero-photos" aria-hidden="true">
-        <EditorialPhoto file="bridal-hero.webp" alt="" className="bridal-hero-main" eager />
-        <EditorialPhoto file="bridal-roses.webp" alt="" className="bridal-hero-roses" eager />
-      </div>
       <div className="bridal-hero-inner">
         <div className="bridal-hero-text">
-          <p className="eyebrow text-bone/75">Yasrah Beauty</p>
+          <p className="eyebrow text-ink/65">Yasrah Beauty</p>
           <h1 className="font-display bridal-hero-title">Luxury Bridal Artistry &amp; Styling</h1>
           <div className="bridal-hero-rule" aria-hidden="true"/>
           <p className="bridal-hero-copy">Welcome to Yasrah Beauty. Where beauty meets art. It is creativity. It is self-expression. But most importantly, you should never have to change who you are to feel beautiful. Luxury at your finger tips, naturally enhanced &amp; explicitly you</p>
-          <div className="bridal-hero-actions"><Link to="/inquire" className="btn-light">Inquire Now</Link><a href="#bridal-investment" className="editorial-link-light">View Investment<Icon className="link-arrow"/></a></div>
         </div>
+        <div className="bridal-hero-photos">
+          <EditorialPhoto file="bridal-hero.webp" alt="Soft-focus bridal portrait beside a window" className="bridal-hero-main" eager />
+          <EditorialPhoto file="bridal-roses.webp" alt="" className="bridal-hero-roses" eager />
+        </div>
+        <div className="bridal-hero-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><a href="#bridal-investment" className="editorial-link">View Investment<Icon className="link-arrow"/></a></div>
       </div>
     </section>
     <section className="bridal-editorial-feature">
@@ -112,11 +112,11 @@ export default function BridalPage() {
     <section className="bridal-editorial-wrap bridal-gallery-section" aria-labelledby="bridal-gallery-title">
       <div className="bridal-gallery-heading"><span aria-hidden="true"/><h2 id="bridal-gallery-title" className="font-display">The Bridal Gallery</h2><span aria-hidden="true"/></div>
       <div className="bridal-photo-gallery">
-        {[["include-7","Bride getting ready in a hotel room"],["include-8","Bride holding a bouquet outdoors"],["include-0","Bride receiving help with her wedding dress"],["include-3","Black-and-white wedding portrait"],["extra-0","Full-length bridal portrait"],["include-2","Bride standing in soft window light"],["include-1","Bridal portrait in dramatic light"],["extra-4","Black-and-white bridal portrait"],["extra-3","Wedding venue architecture"],["extra-7","Bride wearing a veil"],["extra-1","Bride seated in an elegant interior"],["extra-5","Bride and groom sharing a quiet moment"]].map(([file,alt])=><EditorialPhoto key={file} file={`bridal-${file}.webp`} alt={alt}/>)}
+        {[["include-7","Bride getting ready in a hotel room"],["include-8","Bride holding a bouquet outdoors"],["include-0","Bride receiving help with her wedding dress"],["include-3","Black-and-white wedding portrait"],["extra-0","Full-length bridal portrait"],["include-2","Bride standing in soft window light"],["include-1","Bridal portrait in dramatic light"],["quote","Bride and groom beside a mountain lake"],["extra-3","Wedding venue architecture"],["extra-7","Bride wearing a veil"],["extra-1","Bride seated in an elegant interior"],["extra-5","Bride and groom sharing a quiet moment"]].map(([file,alt])=><EditorialPhoto key={file} file={`bridal-${file}.webp`} alt={alt}/>)}
       </div>
     </section>
     <section className="bridal-quote-banner">
-      <EditorialPhoto file="bridal-quote.webp" alt="Bride and groom beside a mountain lake" />
+      <EditorialPhoto file="bridal-extra-4.webp" alt="Black-and-white bridal portrait" className="bridal-quote-portrait" />
       <div className="bridal-quote-content"><p className="font-display">“we know you want to book your bridal glam, keep scrolling”</p><a href="#bridal-investment" className="editorial-link-light mt-5">View Investment<Icon className="link-arrow"/></a></div>
     </section>
 
