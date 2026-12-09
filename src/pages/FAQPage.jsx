@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import Link from '../components/SiteLink'
-import PageHero from '../components/PageHero'
+import EditorialPhoto from '../components/EditorialPhoto'
+import '../editorial-photos.css'
 
 const faqs = [
   ['How far in advance do I book my wedding day?', <>We recommend booking as early as possible, with at least one year in advance being ideal. Our peak season runs from May through October, we strongly encourage securing your date even earlier during these months.<br/><br/>Bookings are secured on a first-come, first-served basis. Your date is officially reserved only once we have received a signed contract and paid deposit.</>],
@@ -35,10 +36,19 @@ function FAQItem({ item }) {
 }
 
 export default function FAQPage() {
-  return <>
-    <PageHero title="Frequently asked questions" />
-    <section className="bg-smoke text-bone"><div className="mx-auto max-w-5xl px-5 py-8 sm:py-10 lg:px-8"><p className="font-display text-2xl sm:text-3xl">Planning a May–October wedding?</p><p className="mt-3 max-w-3xl text-sm leading-7 text-bone/70">Our peak bridal season fills quickly. We recommend reaching out as soon as your wedding date is confirmed to give you the best opportunity to secure your preferred date and services.</p></div></section>
-    <section className="mx-auto max-w-5xl px-5 py-12 sm:py-16 lg:px-8 lg:py-20">{faqs.map((item) => <FAQItem key={item[0]} item={item} />)}</section>
-    <section className="mx-auto max-w-5xl px-5 pb-16 lg:px-8"><div className="border-t border-ink/10 pt-9"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div></section>
-  </>
+  return <div className="photo-faq">
+    <section className="photo-section photo-faq-hero">
+      <h1 className="section-title">Frequently asked questions</h1>
+      <EditorialPhoto file="faq-couple.webp" alt="Bride and groom cutting their wedding cake" eager />
+    </section>
+    <section className="photo-faq-notice"><div className="photo-section"><p className="font-display text-3xl sm:text-4xl">Planning a May–October wedding?</p><p className="mt-3 max-w-3xl text-sm leading-7 text-ink/70">Our peak bridal season fills quickly. We recommend reaching out as soon as your wedding date is confirmed to give you the best opportunity to secure your preferred date and services.</p></div></section>
+    <section className="photo-section photo-faq-grid">
+      <div className="photo-faq-questions">{faqs.map(item => <FAQItem key={item[0]} item={item} />)}</div>
+      <div className="photo-faq-pair">
+        <EditorialPhoto file="faq-dance.webp" alt="Wedding reception first dance" />
+        <EditorialPhoto file="faq-cake.webp" alt="Decorative wedding cake" />
+      </div>
+      <div className="photo-faq-cta"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div>
+    </section>
+  </div>
 }
