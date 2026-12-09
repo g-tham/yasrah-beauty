@@ -1,5 +1,6 @@
 import Link from '../components/SiteLink'
-import PageHero from '../components/PageHero'
+import EditorialPhoto from '../components/EditorialPhoto'
+import '../client-care-photos.css'
 
 const paragraphs = [
   'My love for makeup began in childhood, growing up surrounded by hair, beauty, and aesthetics. I watched my mom pour her heart, hard work, and love into creating a better future for my sister and me. Her strength and dedication have shaped who I am, and Yasrah Beauty is, in many ways, a tribute to her and my sister.',
@@ -17,12 +18,30 @@ const paragraphs = [
 
 export default function MeetArtistPage() {
   return (
-    <>
-      <PageHero eyebrow="Meet the Artist" title="Hi, I’m Nikeeta, the heart and soul behind Yasrah Beauty." />
-      <section className="mx-auto max-w-4xl px-5 py-10 sm:py-16 lg:px-8 lg:py-20">
-        <div className="space-y-5">{paragraphs.map((p,i) => <p key={i} className="body-copy">{p}</p>)}</div>
-        <div className="mt-12 border-t border-ink/10 pt-8"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div>
+    <div className="cc-photo-page">
+      <section className="cc-artist-hero">
+        <div className="cc-wrap cc-split">
+          <div className="cc-artist-headline">
+            <p className="eyebrow text-ink/70">Meet the Artist</p>
+            <h1 className="font-display cc-artist-title mt-4">Hi, I’m Nikeeta, the heart and soul behind Yasrah Beauty.</h1>
+          </div>
+          <EditorialPhoto file="artist-2.webp" alt="Portrait of Nikeeta" className="cc-artist-portrait" eager />
+        </div>
       </section>
-    </>
+      <section className="cc-wrap cc-reading">{paragraphs.slice(0,4).map((text,i)=><p key={i} className="body-copy">{text}</p>)}</section>
+      <section className="cc-artist-story">
+        <div className="cc-wrap cc-split">
+          <EditorialPhoto file="artist-1.webp" alt="Nikeeta styling a bride" className="cc-artist-work" />
+          <div className="cc-reading">{paragraphs.slice(4,8).map((text,i)=><p key={i} className="body-copy">{text}</p>)}</div>
+        </div>
+      </section>
+      <section className="cc-wrap cc-reading">{paragraphs.slice(8,10).map((text,i)=><p key={i} className="body-copy">{text}</p>)}</section>
+      <section className="cc-artist-end">
+        <div className="cc-wrap">
+          <p className="font-display">{paragraphs[10]}</p>
+          <Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link>
+        </div>
+      </section>
+    </div>
   )
 }

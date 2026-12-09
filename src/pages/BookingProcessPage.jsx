@@ -1,5 +1,6 @@
 import Link from '../components/SiteLink'
-import PageHero from '../components/PageHero'
+import EditorialPhoto from '../components/EditorialPhoto'
+import '../client-care-photos.css'
 
 const bridalSteps = [
   ['Inquire','Complete the online bridal intake form to share your date and service needs.'],
@@ -15,16 +16,24 @@ const clinicalSteps = [
   ['Secure','Find an available date and time, fill out our online waiver and pay a 25% retainer fee to secure your appointment date.'],
 ]
 
-const Steps = ({items}) => <div className="mt-8 grid gap-px bg-ink/10 md:grid-cols-2 lg:grid-cols-4">{items.map(([title,text],i)=><div key={title} className="bg-bone p-6 sm:p-8"><div className="text-[10px] uppercase tracking-[0.24em] text-ink/35">0{i+1}</div><h3 className="mt-5 font-display text-3xl">{title}</h3><p className="body-copy mt-4">{text}</p></div>)}</div>
+const Steps = ({items}) => <ol className="cc-steps">{items.map(([title,text],i)=><li key={title} className="cc-step"><span className="cc-step-index font-display" aria-hidden="true">{String(i+1).padStart(2,'0')}</span><div><h3 className="font-display">{title}</h3><p className="body-copy mt-2">{text}</p></div></li>)}</ol>
 
 export default function BookingProcessPage() {
-  return <>
-    <PageHero title="Our Booking Process" body="Luxury Bridal Booking Process and Clinical Esthetics Booking Process." />
-    <section className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8">
-      <h2 className="section-title">Luxury Bridal Booking Process</h2>
-      <Steps items={bridalSteps} />
-      <div className="mt-8"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Start an Inquiry</Link></div>
+  return <div className="cc-photo-page">
+    <section className="cc-wrap cc-booking-title">
+      <h1 className="cc-page-title font-display">Our Booking Process</h1>
+      <p className="body-copy mt-4">Luxury Bridal Booking Process and Clinical Esthetics Booking Process.</p>
     </section>
-    <section className="bg-white/30"><div className="mx-auto max-w-7xl px-5 py-10 sm:py-14 lg:px-8"><h2 className="section-title">Clinical Esthetics Booking Process</h2><Steps items={clinicalSteps} /><div className="mt-8 flex flex-col gap-3 sm:flex-row"><Link to="/services/clinical" className="btn-outline w-full sm:w-auto">Discover Clinical Esthetics</Link><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div></div></section>
-  </>
+    <section className="cc-wrap cc-split cc-booking-section">
+      <div className="cc-booking-collage">
+        <EditorialPhoto file="booking-4.webp" alt="Wedding couple and bouquet" className="cc-booking-main" eager />
+        <div className="cc-booking-side"><EditorialPhoto file="booking-3.webp" alt="Bride and groom celebrating" /><EditorialPhoto file="booking-1.webp" alt="Bridal shoes" /></div>
+      </div>
+      <div className="cc-booking-copy"><h2 className="cc-section-title font-display">Luxury Bridal Booking Process</h2><Steps items={bridalSteps}/><div className="cc-booking-actions"><Link to="/inquire" className="btn-dark w-full sm:w-auto">Start an Inquiry</Link></div></div>
+    </section>
+    <section className="cc-clinical-section"><div className="cc-wrap cc-split">
+      <div className="cc-booking-copy"><h2 className="cc-section-title font-display">Clinical Esthetics Booking Process</h2><Steps items={clinicalSteps}/><div className="cc-booking-actions"><Link to="/services/clinical" className="btn-outline w-full sm:w-auto">Discover Clinical Esthetics</Link><Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link></div></div>
+      <EditorialPhoto file="booking-2.webp" alt="Clinical esthetics treatment" className="cc-clinical-image" />
+    </div></section>
+  </div>
 }
