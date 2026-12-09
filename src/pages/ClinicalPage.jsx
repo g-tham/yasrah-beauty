@@ -1,7 +1,9 @@
 import EditorialList from '../components/EditorialList'
 import { useId, useState } from 'react'
 import Link from '../components/SiteLink'
-import PageHero from '../components/PageHero'
+import EditorialPhoto from '../components/EditorialPhoto'
+import '../editorial-photos.css'
+import '../clinical-photos.css'
 
 const treatments = [
   {name:'Laser Hair Removal',summary:'A cosmetic procedure using concentrated light energy to target unwanted hair at the follicle for progressive, long-lasting hair reduction.',pricing:['Small body part (2 zones) — $75','Large body part (2 zones) — $150','2 small body parts — $130','1 small & 1 large body part — $200','2 large body parts — $250','Full body — $450'],benefits:['Long-lasting hair reduction','Targeted precision','Less routine shaving or waxing','Smoother-feeling skin over time','Customizable treatment settings']},
@@ -34,10 +36,17 @@ function Treatment({t}) {
 
 export default function ClinicalPage() {
   return <>
-    <PageHero title="Clinical Esthetics" body="Where Science Meets Holistic Practices" />
-    <section className="mx-auto max-w-6xl px-5 pt-10 lg:px-8">
-      <p className="body-copy max-w-3xl">Yasrah Beauty Specialized in a range of clinical services from laser hair removal, laser skin rejuvenation, microneedling and more</p>
-      <Link to="/about/artist" className="editorial-link mt-7">About Your Clinical Esthetician</Link>
+    <section className="photo-section clinical-photo-hero">
+      <div className="clinical-photo-copy">
+        <h1 className="section-title">Clinical Esthetics</h1>
+        <p className="font-display mt-5 text-3xl sm:text-4xl leading-tight">Where Science Meets Holistic Practices</p>
+        <p className="body-copy mt-5 max-w-3xl">Yasrah Beauty Specialized in a range of clinical services from laser hair removal, laser skin rejuvenation, microneedling and more</p>
+        <Link to="/about/artist" className="editorial-link mt-7">About Your Clinical Esthetician</Link>
+      </div>
+      <div className="clinical-photo-stack">
+        <EditorialPhoto file="clinical-1.webp" alt="Clinical esthetics treatment in progress" className="clinical-photo-main" eager />
+        <EditorialPhoto file="clinical-2.webp" alt="Clinical esthetics treatment equipment" className="clinical-photo-inset" eager />
+      </div>
     </section>
     <section className="mx-auto max-w-6xl px-5 py-9 sm:py-14 lg:px-8 lg:py-16">
       {treatments.map(t=><Treatment key={t.name} t={t} />)}
