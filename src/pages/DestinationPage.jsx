@@ -81,7 +81,7 @@ export default function DestinationPage(){
       <EditorialList variant="education"  items={["Makeup fundamentals","Facial structure","Hair structure","Colour theory","Proportion","Hair texture","Skin preparation","Texture","Hair density","Skin analysis","Dimension","Volume","Undertones","Light","Support","Complexion matching","Photography","Movement","Product compatibility","Long-wear techniques","Longevity"]} />
       <p>This foundation allows us to create looks that are not only beautiful, but also intentionally designed for you, your wedding, and your environment.</p>
       <p>And that becomes even more important when your wedding takes place somewhere different from home.</p>
-    </Section><Photo n="05" alt="Wedding beside a mountain lake" className="dp-landscape"/>
+    </Section>
     <Section title="Your Destination Changes the Way Beauty Performs" className="dp-climate">
       <p>Every destination has its own environment.</p>
       <p>Humidity. Heat. Dryness. Moisture. Coastal air. Sun exposure. Temperature changes. Outdoor ceremonies. Long wedding days. Resort environments. Mountain climates. Tropical destinations.</p>
