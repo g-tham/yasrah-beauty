@@ -719,3 +719,10 @@ main .shared-inclusions + .btn-dark { margin-top: 1.5rem; }
 main .package-summary > .editorial-link { margin-top: .35rem; }
 main .dp-hero .btn-dark { margin-top: 1.5rem; }
 main .nb-intro .btn-dark { margin-top: 1.5rem; }
+
+/* Temporary flat CTA treatment for visual comparison. Keep box dimensions and focus rings. */
+:is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline, .floating-inquire),
+:is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline, .floating-inquire):active {
+  border-color: transparent;
+  box-shadow: none;
+}
