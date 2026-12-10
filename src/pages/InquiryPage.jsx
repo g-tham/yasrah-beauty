@@ -122,7 +122,7 @@ export default function InquiryPage() {
               {fieldGroups[step].map(field => <Field key={field[0]} field={field} value={values[field[0]]} update={update} />)}
             </div>
             <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-6">
-              {step > 0 ? <button type="button" className="btn-outline" onClick={() => goTo(step - 1)}>Back</button> : <span className="text-xs text-ink/60">* Required fields</span>}
+              {step > 0 ? <button type="button" className="btn-outline btn-back" onClick={() => goTo(step - 1)}>Back</button> : <span className="text-xs text-ink/60">* Required fields</span>}
               <button className="btn-dark" type="submit">{step === steps.length - 1 ? 'Submit Inquiry' : 'Continue'}</button>
             </div>
             <p className="mt-6 text-xs leading-5 text-ink/60">Your draft stays in this browser tab until submitted or cleared. Preview only — submissions are not being sent yet.</p>

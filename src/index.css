@@ -686,3 +686,24 @@ header nav .dropdown-link::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .editorial-link, .editorial-link-light { transition: none; }
 }
+
+/* Consistent, compact navigation cue across all labeled calls to action. */
+:is(.editorial-link,.editorial-link-light,.btn-dark,.btn-light,.btn-outline,.floating-inquire):not(.yh-service-cta)::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-right: 1.5px solid currentColor;
+  border-top: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  margin-right: 3px;
+}
+.btn-dark, .btn-light, .btn-outline { border-radius: 4px; box-shadow: 0 2px 0 #2a1c1640; font-weight: 600; cursor: pointer; }
+.btn-dark { border: 1px solid #2a1c16; }
+.btn-outline { border-color: #2a1c16; }
+.btn-light { box-shadow: 0 2px 0 #f5f0e74d; }
+.btn-outline.btn-back::after { transform: rotate(225deg); order: -1; margin-left: 3px; margin-right: 0; }
+@media(max-width:767px) {
+  .yh-actions .editorial-link { gap: .35rem; }
+}
