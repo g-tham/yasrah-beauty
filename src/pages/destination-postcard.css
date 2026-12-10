@@ -86,9 +86,12 @@
  .dp-postcard{grid-area:postcard;padding:30px 26px 40px}
  .dp-intro{grid-area:intro;padding:45px clamp(30px,5vw,70px)!important}
  .dp-intro h2{font-size:34px}
- .dp-composition{height:clamp(470px,46vw,690px);max-width:650px}
- .dp-video-card{top:43%;width:69%}
- .dp-candid{bottom:5%}
+ /* Scale the desktop composition by its own width, matching the mobile
+    portrait framing and allowing the couple to remain visible above the overlaps. */
+ .dp-composition{height:auto;aspect-ratio:5/6;max-width:650px}
+ .dp-castle img{aspect-ratio:4/5;object-position:center}
+ .dp-video-card{top:46%;width:73%}
+ .dp-candid{bottom:0}
  .dp-postcard blockquote{font-size:31px;margin-top:22px}
  .dp-section{padding:55px max(calc((100% - 1090px)/2),48px)}
  .dp-section h2{font-size:50px}
