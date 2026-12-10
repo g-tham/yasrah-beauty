@@ -707,3 +707,15 @@ header nav .dropdown-link::after { display: none; }
 @media(max-width:767px) {
   .yh-actions .editorial-link { gap: .35rem; }
 }
+
+/* Separate content CTAs from the preceding copy, rules and card titles.
+   Keep existing form/navigation controls and already-spaced CTA groups intact. */
+main :is(.yh-page, .yp-page) :is(p, ul, ol) + :is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline) {
+  margin-top: 1.5rem;
+}
+main .yh-hero-copy .yh-actions { margin-top: 1.75rem; }
+main .yh-service-card > h3 { margin-bottom: 1rem; }
+main .shared-inclusions + .btn-dark { margin-top: 1.5rem; }
+main .package-summary > .editorial-link { margin-top: .35rem; }
+main .dp-hero .btn-dark { margin-top: 1.5rem; }
+main .nb-intro .btn-dark { margin-top: 1.5rem; }
