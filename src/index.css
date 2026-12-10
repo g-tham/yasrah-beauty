@@ -720,9 +720,19 @@ main .package-summary > .editorial-link { margin-top: .35rem; }
 main .dp-hero .btn-dark { margin-top: 1.5rem; }
 main .nb-intro .btn-dark { margin-top: 1.5rem; }
 
-/* Temporary flat CTA treatment for visual comparison. Keep box dimensions and focus rings. */
-:is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline, .floating-inquire),
+/* Restore the approved outlined CTA treatment with a soft, understated lift. */
+:is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline, .floating-inquire) {
+  box-shadow: 0 2px 3px rgba(42,28,22,.16), 0 5px 10px rgba(42,28,22,.10);
+}
+:is(.editorial-link-light, .btn-light),
+.yh-dark :is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline) {
+  box-shadow: 0 2px 2px rgba(245,240,231,.18), 0 5px 10px rgba(0,0,0,.23);
+}
 :is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline, .floating-inquire):active {
-  border-color: transparent;
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(42,28,22,.18);
+}
+.yh-dark :is(.editorial-link, .editorial-link-light, .btn-dark, .btn-light, .btn-outline):active,
+.yh-service-card:active .yh-service-cta,
+:is(.editorial-link-light, .btn-light):active {
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
 }
