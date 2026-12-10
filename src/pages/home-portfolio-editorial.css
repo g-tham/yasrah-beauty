@@ -97,3 +97,38 @@
  .yp-destination img{aspect-ratio:4/3}
 }
 @media(prefers-reduced-motion:reduce){.yp-slide,.yp-progress i{transition:none}}
+
+/* Keep horizontal scrolling inside each portfolio rail, not the page. */
+.yp-page{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+.yp-group{box-sizing:border-box;width:100%;max-width:100%;min-width:0}
+.yp-head{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)}
+.yp-head>div:first-child{min-width:0}
+.yp-head h2{overflow-wrap:break-word}
+.yp-controls{flex-shrink:0}
+.yp-controls button{flex-shrink:0}
+.yp-rail{box-sizing:border-box;width:100%;max-width:100%;min-width:0;padding:12px 0;scroll-padding-inline:0;overflow-y:hidden;--yp-slide-size:37%;--yp-edge:31.5%}
+.yp-slide{box-sizing:border-box;flex:0 0 var(--yp-slide-size);width:var(--yp-slide-size);max-width:var(--yp-slide-size);min-width:0}
+.yp-slide:first-child{margin-inline-start:var(--yp-edge)}
+.yp-slide:last-child{margin-inline-end:var(--yp-edge)}
+.yp-slide img{max-width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.yp-moments{background:#f1eee8;padding:clamp(3rem,6vw,6rem) 5.5%}
+.yp-moments-intro{text-align:center;margin:0 auto 2rem;max-width:48rem}
+.yp-moments-intro p{margin-inline:auto}
+.yp-moments-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.65rem,1.6vw,1.5rem);max-width:1200px;margin:auto;align-items:center}
+.yp-moment{min-width:0;width:100%;display:block;cursor:zoom-in}
+.yp-moment img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center}
+.yp-moment:nth-child(2),.yp-moment:nth-child(4){transform:translateY(1rem)}
+@media(max-width:767px){
+ .yp-group{padding-inline:5%}
+ .yp-head{display:grid;grid-template-columns:minmax(0,1fr);gap:.85rem;text-align:left;align-items:start}
+ .yp-head>div:first-child{grid-column:1}
+ .yp-head h2{font-size:clamp(2rem,8vw,2.65rem);white-space:normal}
+ .yp-controls{justify-self:end;max-width:100%;gap:.5rem}
+ .yp-controls span{display:inline}
+ .yp-controls button{width:44px;height:44px}
+ .yp-rail{padding:6px 0;--yp-slide-size:76%;--yp-edge:12%;gap:.65rem}
+ .yp-tabs{gap:clamp(.7rem,4vw,1.5rem);flex-wrap:wrap}
+ .yp-destination{grid-template-columns:minmax(0,1fr)}
+ .yp-moments-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.2rem}
+ .yp-moment:nth-child(2),.yp-moment:nth-child(4){transform:none}
+}
