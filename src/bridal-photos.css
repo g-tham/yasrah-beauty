@@ -1,5 +1,5 @@
 /* Bridal editorial photography: light editorial hero, original images and responsive gallery. */
-.bridal-photo-hero{position:relative;isolation:isolate;background:#f1eee8;color:#171715;overflow:hidden}
+.bridal-photo-hero{position:relative;isolation:isolate;background-color:#f1eee8;background-image:linear-gradient(rgba(241,238,232,.16),rgba(241,238,232,.16)),url('/images/branding/pearl-background.webp');background-size:cover;background-position:center top;background-repeat:no-repeat;color:#171715;overflow:hidden}
 .bridal-photo-hero::before{content:'';position:absolute;inset:auto 0 0;height:34%;background:#ded9d2;z-index:-1}
 .bridal-hero-inner{width:min(100%,1280px);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text photos" "actions photos";grid-template-rows:1fr auto;gap:0 clamp(34px,6vw,92px);align-items:center;padding:clamp(40px,6vw,85px) clamp(20px,5vw,64px)}
 .bridal-hero-text{grid-area:text;align-self:end;max-width:530px;min-width:0}
