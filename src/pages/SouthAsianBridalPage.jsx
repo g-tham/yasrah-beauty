@@ -6,11 +6,11 @@ import './south-asian-bridal.css'
 const media = n => `${import.meta.env.BASE_URL}images/south-asian-bridal/${n}.webp`
 const descriptions = {
   1:'Wedding portrait framed by trees',2:'Black-and-white portrait of a bride in traditional attire',3:'Black-and-white couple portrait',
-  4:'Traditional bridal attire and jewellery detail',5:'Wedding celebration with family and friends',6:'Couple celebrating together outdoors',
+  4:'Traditional bridal attire and jewellery detail',5:'Indoor wedding celebration with family and friends',6:'Couple celebrating together outdoors',
   7:'Wedding couple among greenery',8:'Couple in traditional attire walking together',9:'Bride adjusting her jewellery',
   10:'Wedding ceremony with family',12:'Bride in a white gown',13:'Bridal bouquet and attire detail',14:'Henna and bridal adornments',
   15:'Black-and-white portrait of a wedding couple',16:'Colourful wedding celebration',17:'Pre-wedding celebration with family',
-  18:'Henna and jewellery detail during the celebration',19:'Black-and-white portrait of bride and groom',20:'Wedding couple in golden evening light',
+  18:'Henna and jewellery detail during the celebration',19:'Black-and-white portrait of a bride twirling in her gown',20:'Wedding celebration in golden evening light',
   21:'Bride in red traditional attire surrounded by greenery'
 }
 function Photo({ n, eager=false }) {
@@ -18,16 +18,16 @@ function Photo({ n, eager=false }) {
 }
 const layouts = {
   'South Asian Bridal': { images:[1,8], tone:'sab-olive', id:'story' },
-  'More Than Glam': { images:[4,9], reverse:true },
-  'Beauty Rooted in Education': { images:[2,20], tone:'sab-dark' },
+  'More Than Glam': { images:[2,9], reverse:true },
+  'Beauty Rooted in Education': { tone:'sab-dark' },
   'Your Features Come First': { images:[6,15], reverse:true },
   'Every Event Deserves Its Own Look': { images:[16,17,14], mode:'events' },
-  'The Science of Long-Wear Bridal Beauty': { images:[18,20], tone:'sab-dark' },
+  'The Science of Long-Wear Bridal Beauty': { images:[18,5], tone:'sab-dark' },
   'Jewellery, Dupattas & the Complete Bridal Look': { images:[4,13], reverse:true },
   'Hair Extensions & Bridal Structure': { images:[12,19], tone:'sab-olive' },
   'A Bridal Experience Built Around You': { images:[10] },
   'Why Yasrah?': { tone:'sab-dark' },
-  'Your Beauty. Your Heritage. Your Story.': { images:[2,3,5,6,7,8,9,15], mode:'gallery' },
+  'Your Beauty. Your Heritage. Your Story.': { images:[3,7,20], mode:'gallery' },
 }
 function Section({title,children}) {
   const {images=[],tone='',reverse=false,mode='',id}=layouts[title] || {}
