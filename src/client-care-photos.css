@@ -74,3 +74,11 @@
   .cc-policy-card { padding:18px; }
   .cc-policy-end { padding:23px 20px; }
 }
+
+/* The artist biography continues across these wrappers; avoid double section padding. */
+.cc-artist-story > .cc-wrap { padding-bottom: 16px; }
+.cc-artist-story + .cc-reading { padding-top: 16px; }
+@media (max-width: 767px) {
+  .cc-artist-story > .cc-wrap { padding-bottom: 0; }
+  .cc-artist-story + .cc-reading { padding-top: 17px; }
+}

@@ -75,3 +75,11 @@
   .photo-inquiry-title { grid-row:2; text-align:center; }
   .photo-inquiry .inquiry-shell { grid-row:3; }
 }
+
+/* Continue the backstory without treating the final paragraphs as a new section. */
+.photo-story-middle { padding-bottom: 20px; }
+.photo-story-close { padding-top: 8px; }
+@media (max-width: 767px) {
+  .photo-story-middle { padding-bottom: 16px; }
+  .photo-story-close { padding-top: 0; }
+}
