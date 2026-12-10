@@ -77,7 +77,8 @@
 }
 
 /* Continue the backstory without treating the final paragraphs as a new section. */
-.photo-story-middle { padding-bottom: 20px; }
+.photo-story-middle { padding-bottom: 8px; }
+.photo-story-middle > .photo-text { align-self: end; }
 .photo-story-close { padding-top: 8px; }
 @media (max-width: 767px) {
   .photo-story-middle { padding-bottom: 16px; }
