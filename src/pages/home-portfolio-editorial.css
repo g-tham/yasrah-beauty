@@ -19,7 +19,7 @@
 .yh-pair{display:grid;grid-template-columns:1fr .75fr;gap:.8rem;align-items:center;padding-bottom:1.5rem}
 .yh-pair img{aspect-ratio:3/4}
 .yh-pair img:nth-child(2){transform:translateY(1.5rem)}
-.yh-quote{background-color:#ded9d2;background-image:linear-gradient(rgba(241,238,232,.16),rgba(241,238,232,.16)),url('/images/branding/pearl-background.webp');background-size:cover;background-position:center;background-repeat:no-repeat;text-align:center;padding:clamp(1.8rem,3.5vw,3.5rem) 6%}
+.yh-quote{background:#ded9d2;text-align:center;padding:clamp(1.8rem,3.5vw,3.5rem) 6%}
 .yh-quote blockquote{max-width:950px;margin:auto;font-size:clamp(1.85rem,3.6vw,3.5rem)}
 .yh-dark,.yp-dark{background:#24211e;color:#f1eee8}
 .yh-sand,.yp-light{background:#e3ded5}
