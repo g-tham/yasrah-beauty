@@ -7,9 +7,9 @@ import Icon from '../components/Icon'
 const storageKey = 'yasrah-inquiry-v1'
 const inputClass = 'inquiry-input'
 const steps = [
-  { title: 'About you', subtitle: 'Let’s start with your contact details.' },
-  { title: 'Your event', subtitle: 'Tell us what you’re envisioning.' },
-  { title: 'The details', subtitle: 'A few final details to help us understand your inquiry.' },
+  { title: 'About You', subtitle: 'Let’s start with your contact details.' },
+  { title: 'Your Event', subtitle: 'Tell us what you’re envisioning.' },
+  { title: 'The Details', subtitle: 'A few final details to help us understand your inquiry.' },
 ]
 const services = ['Bridal Hair & Makeup','Non-Bridal Hair & Makeup','Clinical Esthetics','Destination Bridal','South Asian Bridal','Other / Not sure yet']
 const fieldGroups = [
@@ -102,8 +102,8 @@ export default function InquiryPage() {
       {!sent && <><div className="photo-inquiry-images">
         <EditorialPhoto file="inquiry-bride.webp" alt="Bride getting ready for her wedding" className="photo-inquiry-main" eager />
         <EditorialPhoto file="inquiry-shoes.webp" alt="Bridal shoes beneath a veil" className="photo-inquiry-inset" />
-      </div><div className="photo-inquiry-title"><h1 className="section-title">Start an inquiry</h1><p className="body-copy mt-4">Tell us a little about what you’re looking for.</p></div></>}
-      {sent ? <div className="surface p-7 text-center sm:p-10"><Icon name="check" className="mx-auto mb-5 h-9 w-9" /><h2 className="font-display text-4xl">Thank you.</h2><p className="body-copy mt-4">Demo submitted — this form does not send data anywhere yet.</p><button type="button" className="btn-outline mt-7" onClick={restart}>Start another inquiry</button></div> :
+      </div><div className="photo-inquiry-title"><h1 className="section-title">Start an Inquiry</h1><p className="body-copy mt-4">Tell us a little about what you’re looking for.</p></div></>}
+      {sent ? <div className="surface p-7 text-center sm:p-10"><Icon name="check" className="mx-auto mb-5 h-9 w-9" /><h2 className="font-display text-4xl">Thank you.</h2><p className="body-copy mt-4">Demo submitted — this form does not send data anywhere yet.</p><button type="button" className="btn-outline mt-7" onClick={restart}>Start Another Inquiry</button></div> :
       <div className="inquiry-shell">
         <ol aria-label="Inquiry progress" className="inquiry-steps">
           {steps.map((item, index) => <li key={item.title} className={`inquiry-step ${index <= step ? 'is-filled' : ''}`} aria-current={index === step ? 'step' : undefined}>

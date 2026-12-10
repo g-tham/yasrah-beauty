@@ -33,7 +33,7 @@ export default function AboutPage() {
         <div className="photo-section photo-split photo-story-lead">
           <div className="photo-text">
             <p className="eyebrow text-ink/65">Our Backstory</p>
-            <h2 className="section-title mt-3">How Yasrah Beauty Was Born</h2>
+            <h2 className="section-title mt-3">How Yasrah Beauty was born</h2>
             {story.slice(0,2).map((p,n)=><p className="body-copy mt-5" key={n}>{p}</p>)}
           </div>
           <div className="photo-story-collage">

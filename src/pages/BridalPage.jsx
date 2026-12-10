@@ -30,10 +30,10 @@ const packageGroups = {
     ['The Amour Package','Bride + 5 guests','$3,500'],
   ],
   'South Asian Bridal Packages': [
-    ['The Ayah Package','3 event days · Bride + at least 2 guests','$3,949+'],
-    ['The Noor Package','4 event days · Bride + at least 2 guests','$5,099+'],
-    ['The Rooh Package','5 event days · Bride + at least 2 guests','$5,749+'],
-    ['The Yasrah Rani Package','7 event days · Bride + at least 2 guests','$7,999+'],
+    ['The Ayah Package','3 event days · bride + at least 2 guests','$3,949+'],
+    ['The Noor Package','4 event days · bride + at least 2 guests','$5,099+'],
+    ['The Rooh Package','5 event days · bride + at least 2 guests','$5,749+'],
+    ['The Yasrah Rani Package','7 event days · bride + at least 2 guests','$7,999+'],
   ],
 }
 const inquiryPath = (name, group) => `/inquire?service=${encodeURIComponent(group === 'South Asian Bridal Packages' ? 'South Asian Bridal' : 'Bridal Hair & Makeup')}&package=${encodeURIComponent(name)}`

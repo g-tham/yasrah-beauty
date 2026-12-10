@@ -18,16 +18,16 @@ function Photo({ n, eager=false }) {
 }
 const layouts = {
   'South Asian Bridal': { images:[1,8], tone:'sab-olive', id:'story' },
-  'More Than Glam': { images:[2,9], reverse:true },
-  'Beauty Rooted in Education': { tone:'sab-dark' },
-  'Your Features Come First': { mode:'quote' },
-  'Every Event Deserves Its Own Look': { images:[16,17,14], mode:'events' },
+  'More than glam': { images:[2,9], reverse:true },
+  'Beauty rooted in education': { tone:'sab-dark' },
+  'Your features come first': { mode:'quote' },
+  'Every event deserves its own look': { images:[16,17,14], mode:'events' },
   'The Science of Long-Wear Bridal Beauty': { images:[18,5], tone:'sab-dark' },
   'Jewellery, Dupattas & the Complete Bridal Look': { images:[4,13], reverse:true },
   'Hair Extensions & Bridal Structure': { images:[12,19], tone:'sab-olive' },
-  'A Bridal Experience Built Around You': { images:[10] },
+  'A bridal experience built around you': { images:[10] },
   'Why Yasrah?': { images:[6,15], tone:'sab-dark' },
-  'Your Beauty. Your Heritage. Your Story.': { images:[3,7,20], mode:'gallery' },
+  'Your beauty. Your heritage. Your story.': { images:[3,7,20], mode:'gallery' },
 }
 function Section({title,children}) {
   const {images=[],tone='',reverse=false,mode='',id}=layouts[title] || {}
@@ -71,26 +71,26 @@ export default function SouthAsianBridalPage(){
       <p>At Yasrah Beauty, our approach to South Asian bridal artistry is rooted in education, technique, cultural awareness, and personalization.</p>
       <p>We don't believe in recreating the same bridal look for every bride.</p><p>We believe in understanding you first.</p>
     </Section>
-    <Section title="More Than Glam" dark>
+    <Section title="More than glam" dark>
       <p>South Asian bridal beauty requires more than simply creating a glam makeup or hair look.</p>
       <p>It requires an understanding of facial structure, skin, undertones, colour theory, complexion, texture, dimension, lighting, photography, hair structure, hair density, styling foundation, longevity, and proportion, as well as how all of these elements work together with your cultural attire and overall wedding aesthetic.</p>
       <p>Your lehenga, saree, sharara, gharara, salwar suit, jewellery, dupatta, tikka, matha patti, nath, earrings, neckline, colour palette, venue, lighting, and photography all influence the final beauty look.</p>
       <p>Our role is to bring those elements together so your hair and makeup feel cohesive, elevated, intentional, and uniquely yours.</p>
     </Section>
-    <Section title="Beauty Rooted in Education">
+    <Section title="Beauty rooted in education">
       <p>We believe the strongest artistry begins with understanding the fundamentals.</p>
       <p>Our makeup approach is grounded in:</p><EditorialList variant="grid" items={["Makeup fundamentals", "Colour theory", "Undertone analysis", "Skin preparation", "Complexion matching", "Facial structure", "Facial balancing", "Texture", "Dimension", "Highlight and contour", "Blending", "Product compatibility", "Long-wear techniques", "Photography", "Lighting", "Finishing"]} />
       <p>For hair, we focus on the foundations that allow a style to remain beautiful and supported throughout long celebrations:</p><EditorialList variant="grid" items={["Hair structure", "Hair texture", "Hair density", "Preparation", "Foundation techniques", "Volume", "Support", "Direction", "Pinning", "Extensions", "Veil placement", "Jewellery placement", "Styling longevity"]} />
       <p>This education allows us to make informed decisions rather than simply following a trend.</p>
     </Section>
-    <Section title="Your Features Come First" dark>
+    <Section title="Your features come first" dark>
       <p>South Asian bridal makeup does not have to mean looking completely different from yourself.</p>
       <p>We believe your features should remain recognizable, beautiful, and celebrated.</p>
       <p>Rather than applying a predetermined bridal formula, we consider your:</p>
       <EditorialList variant="grid" items={["Facial structure", "Eye shape", "Skin tone and undertone", "Skin texture and needs", "Natural features", "Hair texture and density", "Personal style", "Cultural background and traditions", "Outfit and jewellery", "Event aesthetic", "Photography and lighting"]} />
       <p>From there, we create a look that enhances your natural beauty while giving you the level of definition, dimension, and refinement appropriate for your celebration.</p>
     </Section>
-    <Section title="Every Event Deserves Its Own Look">
+    <Section title="Every event deserves its own look">
       <p>One of the most beautiful parts of South Asian weddings is the celebration itself.</p>
       <p>Your Mehndi may feel vibrant and playful.</p><p>Your Sangeet may call for something glamorous and expressive.</p><p>Your ceremony may honour tradition and cultural symbolism.</p><p>Your reception may feel sophisticated, romantic, dramatic, or editorial.</p><p>Your beauty should move with each moment.</p>
       <p>We thoughtfully consider how your hair and makeup can complement each event while still creating a cohesive bridal identity across your entire wedding experience.</p>
@@ -117,7 +117,7 @@ export default function SouthAsianBridalPage(){
       <p>For brides with fine, short, layered, or lower-density hair, extensions can also create the foundation needed for a fuller, more structured bridal hairstyle.</p>
       <p>Our goal is never to add extensions simply for the sake of it.</p><p>We recommend them when they will meaningfully improve the shape, proportion, volume, support, or longevity of your desired style.</p>
     </Section>
-    <Section title="A Bridal Experience Built Around You">
+    <Section title="A bridal experience built around you">
       <p>Your consultation is where everything begins.</p><p>We take the time to understand your:</p><EditorialList variant="grid" items={["Vision", "Features", "Wedding aesthetic", "Cultural traditions", "Events", "Outfits", "Jewellery", "Hair", "Skin", "Photography", "Timeline", "Personal preferences"]} />
       <p>Together, we can determine what makes sense for each celebration and how your looks can work together as a complete bridal experience.</p>
       <p>Because your wedding should not feel like a collection of appointments.</p><p className="font-display text-2xl">It should feel like a beautifully planned experience.</p>
@@ -131,7 +131,7 @@ export default function SouthAsianBridalPage(){
       <p><strong className="text-bone">Attention to detail</strong><br/>From complexion and hair structure to jewellery, dupatta placement, lighting, photography, and the smallest finishing touches.</p>
       <p><strong className="text-bone">A genuine connection</strong><br/>Because we want you to feel comfortable, cared for, understood, and completely yourself throughout the experience.</p>
     </Section>
-    <Section title="Your Beauty. Your Heritage. Your Story.">
+    <Section title="Your beauty. Your heritage. Your story.">
       <p>There is no single definition of a South Asian bride.</p><p>Your traditions may be deeply rooted in generations before you. Your style may be modern. Your wedding may blend cultures. Your beauty may be soft and understated or bold and dramatic.</p>
       <p>Whatever your vision looks like, our job is not to place you inside a formula.</p><p>It is to understand your story and create the beauty that belongs to you.</p><p>From your first event to your final celebration, Yasrah Beauty is here to create an experience that feels as beautiful, personal, and meaningful as the memories you're creating.</p>
     </Section>
