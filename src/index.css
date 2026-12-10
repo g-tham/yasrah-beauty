@@ -650,3 +650,35 @@ header nav .dropdown-link::after { display: none; }
     transform-origin: left; pointer-events: none;
   }
 }
+
+/* Approved sea-mist secondary button system. Primary espresso buttons are unchanged. */
+.editorial-link, .editorial-link-light {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 48px;
+  padding: .8rem 1.3rem;
+  border: 1px solid #9fa9a4;
+  background: #d6dad6;
+  color: #2a1c16;
+  font-weight: 600;
+  letter-spacing: .15em;
+  line-height: 1.4;
+  text-align: center;
+  white-space: normal;
+  transition: background-color .25s var(--motion), border-color .25s var(--motion), color .25s var(--motion);
+}
+.editorial-link-light { border-color: #d6dad6; }
+.editorial-link::before, .editorial-link-light::before { content: none; }
+@media (hover:hover) and (pointer:fine) {
+  .editorial-link:hover, .editorial-link-light:hover { background: #c6b7a6; border-color: #c6b7a6; color: #2a1c16; }
+}
+.editorial-link-light:focus-visible { outline-color: #f5f0e7; }
+.editorial-link:active, .editorial-link-light:active { background: #c6b7a6; }
+.package-summary .editorial-link { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) {
+  .editorial-link, .editorial-link-light { transition: none; }
+}

@@ -211,3 +211,8 @@
   .yp-lightbox[open]::backdrop { animation: yasrahMobileLightboxIn .24s ease-out both; }
   .yp-lightbox[open] img { animation: yasrahMobilePhotoExpand .43s var(--motion) both; }
 }
+
+/* Keep the two secondary hero buttons balanced on phones. */
+@media(max-width:767px) {
+  .yh-actions .editorial-link { flex:1 1 0; min-width:0; width:auto; padding:.75rem .45rem; font-size:.65rem; letter-spacing:.12em; }
+}
