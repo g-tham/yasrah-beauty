@@ -1,24 +1,46 @@
+import {useEffect,useRef,useState} from 'react'
 import Link from '../components/SiteLink'
-import PageHero from '../components/PageHero'
-import PlaceholderImage from '../components/PlaceholderImage'
+import './home-portfolio-editorial.css'
 
-const groups = [
-  ['Bridal Makeup & Hair Inspiration',[1,2,3]],
-  ['Non-Bridal Inspiration',[4,5,6]],
-  ['Hair Inspiration',[7,8,9]],
-]
-
+const media = id => `${import.meta.env.BASE_URL}images/portfolio/${id}.jpg`
+const groups=[
+ ['bridal','Bridal Makeup & Hair',[39,22,95,84,118,75,103,58,61,69,78,79,80,88,90,92,93,101,102,108,109,120]],
+ ['makeup','Makeup Inspiration',[35,31,41,72,45,76,11,1,2,3,5,6,8,9,12,14,17,21,23,25,32,33,36,38,47,54,60,62,66,83,86,91,96,97,98,99,105,107,114,119]],
+ ['hair','Hair Inspiration',[13,56,34,85,55,70,16,4,7,18,24,26,28,29,37,42,44,48,49,52,59,63,64,65,67,68,73,74,81,82,87,89,94,104,110,111,113,116,117]]
+].map(([key,title,nums])=>({key,title,ids:nums.map(n=>'P'+String(n).padStart(2,'0'))}))
+function Spotlight({group,number,onView}){
+ const [active,setActive]=useState(1)
+ const rail=useRef(null)
+ const preferred=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'
+ function move(index,behavior=preferred()){
+   const node=rail.current, slide=node?.children[index]
+   if(!slide)return
+   node.scrollTo({left:slide.offsetLeft+(slide.offsetWidth-node.clientWidth)/2,behavior})
+   setActive(index)
+ }
+ useEffect(()=>{move(1,'instant')},[])
+ function onScroll(){
+   const node=rail.current;if(!node)return
+   const center=node.scrollLeft+node.clientWidth/2
+   let nearest=0,distance=Infinity
+   Array.from(node.children).forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-center);if(d<distance){distance=d;nearest=i}})
+   setActive(nearest)
+ }
+ return <section id={group.key} className={`yp-group ${number%2?'yp-dark':'yp-light'}`} aria-label={group.title}>
+  <div className="yp-head"><div><p className="eyebrow">{String(number).padStart(2,'0')} / The portfolio</p><h2>{group.title}</h2></div><div className="yp-controls"><span>{String(active+1).padStart(2,'0')} / {String(group.ids.length).padStart(2,'0')}</span><button type="button" disabled={active===0} aria-label="Previous photograph" onClick={()=>move(active-1)}>←</button><button type="button" disabled={active===group.ids.length-1} aria-label="Next photograph" onClick={()=>move(active+1)}>→</button></div></div>
+  <div className="yp-rail" ref={rail} onScroll={onScroll} tabIndex={0} aria-label={group.title+' carousel'} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(Math.max(0,Math.min(group.ids.length-1,active+(e.key==='ArrowRight'?1:-1))))}}}>
+  {group.ids.map((id,i)=><button key={id} type="button" className={`yp-slide ${i===active?'is-active':''}`} aria-label={`View ${group.title} photograph ${i+1}`} onClick={()=>i===active?onView(id,group.title):move(i)}><img src={media(id)} alt={`${group.title} photograph ${i+1}`} loading={i<3?'eager':'lazy'} decoding="async"/></button>)}
+  </div><div className="yp-progress" aria-hidden="true"><i style={{width:`${100*(active+1)/group.ids.length}%`}}/></div>
+ </section>
+}
 export default function PortfolioPage(){
-  return <>
-    <PageHero title="Our Work" />
-    {groups.map(([title,items],gi)=><section key={title} className={gi%2?'bg-smoke text-bone':''}><div className="mx-auto max-w-7xl px-5 py-12 sm:py-16 lg:px-8"><h2 className="font-display text-4xl sm:text-5xl">{title}</h2><div className="mt-8 grid gap-4 md:grid-cols-3">{items.map(n=><PlaceholderImage key={n} label={`Portfolio ${n}`} className="aspect-[4/5]" />)}</div></div></section>)}
-    <section className="mx-auto max-w-7xl px-5 py-14 lg:px-8">
-      <div className="border-t border-ink/10 pt-10">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-          <h3 className="font-display text-3xl sm:text-4xl">Ready to book?</h3>
-          <Link to="/inquire" className="btn-dark w-full sm:w-auto">Inquire Now</Link>
-        </div>
-      </div>
-    </section>
-  </>
+ const dialog=useRef(null);const [view,setView]=useState(null)
+ function onView(id,title){setView({id,title});dialog.current.showModal()}
+ return <div className="yp-page"><section className="yp-intro"><p className="eyebrow">The Yasrah portfolio</p><h1>Our Work</h1><p>A celebration of beauty, individuality and artistry.</p></section>
+ <nav className="yp-tabs" aria-label="Portfolio categories"><a href="#bridal">Bridal</a><a href="#makeup">Makeup</a><a href="#hair">Hair</a></nav>
+ <Spotlight group={groups[0]} number={1} onView={onView}/>
+ <section className="yp-destination"><img src={media('P100')} alt="Destination wedding photography" loading="lazy" decoding="async"/><div><p className="eyebrow">Destination Weddings</p><h2>Love, wherever it takes you.</h2><p>Explore the Yasrah destination experience.</p><Link to="/services/destination" className="editorial-link">Explore Destination</Link></div></section>
+ <Spotlight group={groups[1]} number={2} onView={onView}/><Spotlight group={groups[2]} number={3} onView={onView}/>
+ <section className="yh-cta"><h2>Ready to get started?</h2><Link to="/inquire" className="btn-dark">Inquire Now</Link></section>
+ <dialog className="yp-lightbox" ref={dialog} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}} onClose={()=>setView(null)}><button type="button" aria-label="Close enlarged photograph" onClick={()=>dialog.current.close()}>×</button>{view&&<img src={media(view.id)} alt={view.title+' enlarged photograph'}/>}</dialog></div>
 }
