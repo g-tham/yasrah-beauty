@@ -59,3 +59,12 @@
  .sab-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
  .sab-copy .editorial-list--grid{gap:0 .85rem}
 }
+
+/* The closing gallery uses three distinct photographs, without repeating earlier images. */
+.sab-gallery{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;margin:2rem auto;align-items:center}
+.sab-gallery img:nth-child(2){object-position:center}
+@media(max-width:767px){
+ .sab-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem}
+ .sab-gallery img{grid-column:span 2}
+ .sab-gallery img:last-child{grid-column:2 / span 2}
+}
