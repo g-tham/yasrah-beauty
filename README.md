@@ -6,7 +6,7 @@ Live site: https://yasrahbeauty.com/
 
 ## Attribution
 
-**Developed by Gautham Menon.**
+**Developed by [Gautham Menon](https://github.com/g-tham).**
 
 Original website design and development by **R3Synergy Inc.**
 
