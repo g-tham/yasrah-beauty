@@ -151,3 +151,7 @@
 
 /* Full-width floral paper background for the inclusive beauty section. */
 .yh-inclusive{background:#f5f0e7 url('/images/branding/floral-paper-horizontal.webp') center/cover no-repeat}
+
+/* Keep decorative films free from visible controls; leave the pause action available for keyboard accessibility. */
+.yh-motion-button:not(:focus-visible){opacity:0;pointer-events:none}
+.yh-motion-button:focus-visible{outline:2px solid currentColor;outline-offset:2px}

@@ -112,3 +112,7 @@
  .dp-last{text-align:center}
  .dp-last p{max-width:750px;margin-inline:auto}
 }
+
+/* Keep decorative films free from visible controls; leave the pause action available for keyboard accessibility. */
+.dp-motion-toggle:not(:focus-visible){opacity:0;pointer-events:none}
+
