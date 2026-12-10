@@ -736,3 +736,17 @@ main .nb-intro .btn-dark { margin-top: 1.5rem; }
 :is(.editorial-link-light, .btn-light):active {
   box-shadow: 0 1px 3px rgba(0,0,0,.25);
 }
+
+/* Clearly defined button boxes on both light and dark brand surfaces. */
+:is(.editorial-link, .btn-outline) {
+  border: 2px solid #2a1c16;
+}
+:is(.editorial-link-light, .btn-light) {
+  border: 2px solid #f5f0e7;
+}
+:is(.btn-dark, .floating-inquire) {
+  border: 2px solid #c6b7a6;
+}
+.yh-dark :is(.editorial-link, .btn-outline) {
+  border-color: #f5f0e7;
+}
