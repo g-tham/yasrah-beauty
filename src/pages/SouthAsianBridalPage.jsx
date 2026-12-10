@@ -137,7 +137,7 @@ export default function SouthAsianBridalPage(){
     <section className="sab-closing">
       <p className="eyebrow">Yasrah Beauty</p>
       <h2>Your heritage deserves artistry as thoughtful as your love story.</h2>
-      <Link to="/inquire" className="btn-light">Inquire Now <span aria-hidden="true">→</span></Link>
+      <Link to="/inquire" className="btn-light">Inquire Now</Link>
     </section>
   </div>
 }
