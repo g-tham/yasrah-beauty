@@ -149,5 +149,5 @@
 .yh-discover{border-top:1px solid #c6b7a670}
 @media(min-width:768px){.yh-discover>div:first-child{grid-column:2;grid-row:1}.yh-discover>.yh-pair{grid-column:1;grid-row:1}}
 
-/* Pearl branding behind the inclusive beauty section, full bleed on all screens. */
-.yh-inclusive{background-color:#f5f0e7;background-image:linear-gradient(rgba(245,240,231,.16),rgba(245,240,231,.16)),url('/images/branding/pearl-background.webp');background-size:cover;background-position:center;background-repeat:no-repeat}
+/* Keep the inclusive beauty section on the approved cream background. */
+.yh-inclusive{background:#f5f0e7}
