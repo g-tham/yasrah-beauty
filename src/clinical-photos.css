@@ -10,3 +10,8 @@
   .clinical-photo-main { aspect-ratio:5/4; }
   .clinical-photo-inset { width:41%; aspect-ratio:3/4; border-width:3px; }
 }
+
+/* Single equipment photograph after relocating the treatment image to Home. */
+.clinical-photo-stack.clinical-photo-single{padding:0;max-width:400px}
+.clinical-photo-single .clinical-photo-main{aspect-ratio:2/3;object-position:center}
+@media(max-width:767px){.clinical-photo-stack.clinical-photo-single{max-width:300px;padding:0}.clinical-photo-single .clinical-photo-main{aspect-ratio:2/3}}

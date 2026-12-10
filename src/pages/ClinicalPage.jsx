@@ -43,9 +43,8 @@ export default function ClinicalPage() {
         <p className="body-copy mt-5 max-w-3xl">Yasrah Beauty specializes in a range of clinical services, including laser hair removal, laser skin rejuvenation, microneedling and more.</p>
         <Link to="/about/artist" className="editorial-link mt-7">About Your Clinical Esthetician</Link>
       </div>
-      <div className="clinical-photo-stack">
-        <EditorialPhoto file="clinical-1.webp" alt="Clinical esthetics treatment in progress" className="clinical-photo-main" eager />
-        <EditorialPhoto file="clinical-2.webp" alt="Clinical esthetics treatment equipment" className="clinical-photo-inset" eager />
+      <div className="clinical-photo-stack clinical-photo-single">
+        <EditorialPhoto file="clinical-2.webp" alt="Clinical esthetics treatment equipment" className="clinical-photo-main" eager />
       </div>
     </section>
     <section className="mx-auto max-w-6xl px-5 py-9 sm:py-14 lg:px-8 lg:py-16">
