@@ -3,7 +3,7 @@
 .clinical-photo-copy { min-width:0; }
 .clinical-photo-stack { position:relative; width:100%; max-width:460px; justify-self:end; padding:0 25% 16% 0; }
 .clinical-photo-main { aspect-ratio:4/5; object-position:center; }
-.clinical-photo-inset { position:absolute; right:0; bottom:0; width:49%; aspect-ratio:3/4; object-position:center; border:4px solid #f1eee8; box-shadow:0 4px 15px #17171525; }
+.clinical-photo-inset { position:absolute; right:0; bottom:0; width:49%; aspect-ratio:3/4; object-position:center; border:4px solid #f5f0e7; box-shadow:0 4px 15px #2a1c1625; }
 @media(max-width:767px) {
   .clinical-photo-hero { grid-template-columns:minmax(0,1fr); gap:1.75rem; padding-bottom:0; }
   .clinical-photo-stack { max-width:420px; justify-self:center; padding:0 24% 8% 0; }

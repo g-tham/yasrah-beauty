@@ -8,12 +8,13 @@ export default {
         sans: ['Inter', 'sans-serif'],
       },
       colors: {
-        ink: '#171715',
-        bone: '#f1eee8',
-        ash: '#c8c2b8',
-        taupe: '#8c8378',
-        smoke: '#54514d',
-        champagne: '#b4a087'
+        ink: '#2a1c16',
+        bone: '#f5f0e7',
+        ash: '#e8e0d5',
+        taupe: '#806d5c',
+        smoke: '#49362b',
+        champagne: '#c6b7a6',
+        'sea-mist': '#d6dad6'
       },
       letterSpacing: {
         luxury: '0.18em',

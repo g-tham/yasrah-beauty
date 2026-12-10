@@ -1,4 +1,4 @@
-.nonbridal-page { background:#f1eee8; color:#171715; overflow:hidden; }
+.nonbridal-page { background:#f5f0e7; color:#2a1c16; overflow:hidden; }
 .nb-hero { max-width:1440px; margin:auto; padding:clamp(2rem,4vw,4rem) clamp(1.1rem,5vw,5rem) clamp(3rem,7vw,6rem); }
 .nb-intro { text-align:center; max-width:37rem; margin:auto; }
 .nb-title { font-family:'Cormorant Garamond',serif; font-size:clamp(3.15rem,6.4vw,6rem); font-weight:500; line-height:.96; letter-spacing:-.03em; margin:.65rem 0 1.25rem; }
@@ -10,13 +10,13 @@
 .nb-collage figure:nth-child(3) { transform:rotate(3deg); }
 .nb-collage img { display:block; width:100%; aspect-ratio:.84; object-fit:cover; object-position:50% 38%; }
 .nb-collage figure:nth-child(2) img { aspect-ratio:.9; object-position:50% 43%; }
-.nb-story { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(2rem,6vw,6rem); max-width:1280px; padding:clamp(3rem,6vw,6rem) clamp(1.25rem,5vw,5rem); margin:auto; border-top:1px solid #17171520; }
+.nb-story { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:clamp(2rem,6vw,6rem); max-width:1280px; padding:clamp(3rem,6vw,6rem) clamp(1.25rem,5vw,5rem); margin:auto; border-top:1px solid #2a1c1620; }
 .nb-story-images { display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:.8rem; }
 .nb-story-images img { width:100%; aspect-ratio:.76; object-fit:cover; }
 .nb-story-images img:nth-child(2) { margin-top:2rem; }
-.nb-investment { background:#e6e1d8; text-align:center; padding:clamp(3rem,7vw,6rem) clamp(1.25rem,5vw,5rem); scroll-margin-top:calc(var(--header-height,69px) + 12px); }
+.nb-investment { background:#e8e0d5; text-align:center; padding:clamp(3rem,7vw,6rem) clamp(1.25rem,5vw,5rem); scroll-margin-top:calc(var(--header-height,69px) + 12px); }
 .nb-prices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; max-width:50rem; margin:2rem auto 0; }
-.nb-prices > div { border:1px solid #17171525; padding:2rem 1rem; background:#f1eee855; }
+.nb-prices > div { border:1px solid #2a1c1625; padding:2rem 1rem; background:#f5f0e755; }
 .nb-gallery { max-width:1320px; margin:auto; padding:clamp(3rem,7vw,6rem) clamp(1.25rem,5vw,5rem); text-align:center; }
 .nb-gallery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:2rem; align-items:start; }
 .nb-gallery-grid figure { min-width:0; margin:0; }
