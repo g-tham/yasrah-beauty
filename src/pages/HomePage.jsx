@@ -25,6 +25,26 @@ const services=[
  ['H09','03 / Celebrations','Non-Bridal Services','/services/non-bridal',`${import.meta.env.BASE_URL}images/non-bridal/hero-right.webp`]
 ]
 function Pair({ids,labels}){return <div className="yh-pair">{ids.map((id,i)=><Photo key={id} id={id} alt={labels[i]}/>)}</div>}
+const weddingMoments=[
+ ['P88','Bride and groom sharing a kiss beneath a stone arch'],
+ ['P92','Wedding couple photographed from above beside the water'],
+ ['P120','Behind the scenes of a bridal portrait session'],
+ ['P33','Black-and-white portrait of a couple beside a luggage trolley'],
+ ['P117','Black-and-white wedding morning photograph of a bride being helped with her shoe'],
+ ['P52','Seated bride being helped with her shoes before the wedding']
+]
+const weddingMedia = id => `${import.meta.env.BASE_URL}images/portfolio/${id}.jpg`
+function WeddingMoments(){
+ const dialog=useRef(null);const [view,setView]=useState(null)
+ function onView(id,alt){setView({id,alt});dialog.current.showModal()}
+ return <>
+ <section className="yp-moments" id="wedding-moments">
+  <div className="yp-moments-intro"><p className="eyebrow">Beyond the beauty</p><h2>Wedding Moments</h2><p>A glimpse into the celebrations and quiet moments surrounding the artistry.</p></div>
+  <div className="yp-moments-grid">{weddingMoments.map(([id,alt])=><button type="button" key={id} className="yp-moment" onClick={()=>onView(id,alt)} aria-label={'Enlarge: '+alt}><img src={weddingMedia(id)} alt={alt} loading="lazy" decoding="async"/></button>)}</div>
+ </section>
+ <dialog className="yp-lightbox" ref={dialog} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}} onClose={()=>setView(null)}><button type="button" aria-label="Close enlarged photograph" onClick={()=>dialog.current.close()}>×</button>{view&&<img src={weddingMedia(view.id)} alt={view.alt}/>}</dialog>
+ </>
+}
 export default function HomePage(){
  return <div className="yh-page">
   <section className="yh-hero">
@@ -37,6 +57,7 @@ export default function HomePage(){
   <section className="yh-clinical yh-wrap yh-split"><img src={`${import.meta.env.BASE_URL}editorial/clinical-1.webp`} alt="Clinical esthetics laser treatment in progress" loading="lazy" decoding="async"/><div><p className="eyebrow">Clinical Esthetics</p><h2>Where Science Meets Holistic Practices</h2><p>Personalized clinical treatments designed around your skin. Explore laser hair removal, laser skin rejuvenation, microneedling and more.</p><Link to="/services/clinical" className="btn-dark">Explore Esthetics</Link></div></section>
   <section className="yh-wrap yh-split"><Pair ids={['H07','H25']} labels={['Inclusive beauty artistry','Yasrah makeup portrait']}/><div><p className="eyebrow">Beauty for everyone</p><h2>Authentically yours.</h2><p>Your features, your heritage, your individuality. Our artistry begins with understanding what makes you feel like yourself.</p><Link to="/about" className="editorial-link">Discover our approach</Link></div></section>
   <section className="yh-destination yh-sand"><Photo id="H05" alt="Destination wedding portrait"/><div><p className="eyebrow">Destination Weddings</p><h2>Wherever your love story takes you.</h2><p>Your destination may change. Your beauty experience doesn't have to.</p><Link to="/services/destination" className="btn-dark">Explore Destination</Link></div></section>
+  <WeddingMoments/>
   <section className="yh-wrap yh-split"><Pair ids={['H08','H14']} labels={['Yasrah branding photograph','Black and white Discover Yasrah portrait']}/><div><p className="eyebrow">Discover Yasrah</p><h2>What matters to us.</h2><p>Trust, transparency, authenticity, respect and compassion guide how Yasrah Beauty brings your unique vision to life.</p><Link to="/about" className="editorial-link">Discover Yasrah</Link></div></section>
   <section className="yh-dark"><div className="yh-wrap yh-split yh-education"><Motion id="H27" label="Yasrah artistry film"/><div><p className="eyebrow">Beauty Rooted in Education</p><h2>Our artistry is built on more than trends or techniques.</h2><p>At Yasrah Beauty, our artistry is rooted in education, fundamentals, theory, and an understanding of why beauty works the way it does.</p><EditorialList variant="education" className="mt-6 text-sm text-bone/55" items={["Makeup fundamentals","Facial structure","Hair structure","Colour theory","Proportion","Hair texture","Skin preparation","Texture","Hair density","Skin analysis","Dimension","Volume","Undertones","Light","Support","Complexion matching","Photography","Movement","Product compatibility","Long-wear techniques","Longevity"]}/><Link to="/about" className="editorial-link-light">Explore our artistry</Link></div></div></section>
   <section className="yh-wrap yh-split yh-artist yh-sand"><Photo id="H20" alt="Meet the Yasrah Beauty artist"/><div><p className="eyebrow">Meet the artist</p><h2>The person behind the artistry.</h2><p>Get to know Yasrah and the approach behind your beauty experience.</p><Link to="/about/artist" className="editorial-link">Meet the Artist</Link></div></section>

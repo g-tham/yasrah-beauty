@@ -8,14 +8,6 @@ const groups=[
  ['makeup','Makeup Inspiration',[35,31,41,72,45,76,11,1,2,3,5,6,8,12,14,17,21,23,25,32,36,38,47,54,60,62,66,83,86,91,96,97,98,99,105,107,114,119]],
  ['hair','Hair Inspiration',[13,56,34,85,55,70,9,16,4,7,24,26,28,29,37,42,44,48,49,59,63,64,65,67,68,73,74,81,82,87,89,94,104,110,111,113,116]]
 ].map(([key,title,nums])=>({key,title,ids:nums.map(n=>'P'+String(n).padStart(2,'0'))}))
-const weddingMoments=[
- ['P88','Bride and groom sharing a kiss beneath a stone arch'],
- ['P92','Wedding couple photographed from above beside the water'],
- ['P120','Behind the scenes of a bridal portrait session'],
- ['P33','Black-and-white portrait of a couple beside a luggage trolley'],
- ['P117','Black-and-white wedding morning photograph of a bride being helped with her shoe'],
- ['P52','Seated bride being helped with her shoes before the wedding']
-]
 function Spotlight({group,number,onView}){
  const [active,setActive]=useState(1)
  const rail=useRef(null)
@@ -49,10 +41,6 @@ export default function PortfolioPage(){
  <Spotlight group={groups[0]} number={1} onView={onView}/>
  <section className="yp-destination"><img src={media('P100')} alt="Destination wedding photography" loading="lazy" decoding="async"/><div><p className="eyebrow">Destination Weddings</p><h2>Love, wherever it takes you.</h2><p>Explore the Yasrah destination experience.</p><Link to="/services/destination" className="editorial-link">Explore Destination</Link></div></section>
  <Spotlight group={groups[1]} number={2} onView={onView}/><Spotlight group={groups[2]} number={3} onView={onView}/>
- <section className="yp-moments" id="wedding-moments">
-  <div className="yp-moments-intro"><p className="eyebrow">Beyond the beauty</p><h2>Wedding Moments</h2><p>A glimpse into the celebrations and quiet moments surrounding the artistry.</p></div>
-  <div className="yp-moments-grid">{weddingMoments.map(([id,alt])=><button type="button" key={id} className="yp-moment" onClick={()=>onView(id,'Wedding Moments')} aria-label={'Enlarge: '+alt}><img src={media(id)} alt={alt} loading="lazy" decoding="async"/></button>)}</div>
- </section>
  <section className="yh-cta"><h2>Ready to get started?</h2><Link to="/inquire" className="btn-dark">Inquire Now</Link></section>
  <dialog className="yp-lightbox" ref={dialog} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}} onClose={()=>setView(null)}><button type="button" aria-label="Close enlarged photograph" onClick={()=>dialog.current.close()}>×</button>{view&&<img src={media(view.id)} alt={view.title+' enlarged photograph'}/>}</dialog></div>
 }
