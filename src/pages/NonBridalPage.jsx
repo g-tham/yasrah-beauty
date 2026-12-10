@@ -53,7 +53,7 @@ export default function NonBridalPage() {
         <div><p className="eyebrow">Makeup Services</p><p className="mt-3 font-display text-4xl">$185 + GST</p></div>
       </div>
       <p className="mt-6 text-xs uppercase tracking-[0.18em] text-ink/50">Mobile services require an additional travel fee.</p>
-      <Link to="/inquire" className="btn-dark mt-8 w-full sm:w-auto">Inquire Now <span aria-hidden="true">→</span></Link>
+      <Link to="/inquire" className="btn-dark mt-8 w-full sm:w-auto">Inquire Now</Link>
     </section>
     <section className="nb-gallery">
       <p className="eyebrow">The artistry</p>
@@ -61,7 +61,7 @@ export default function NonBridalPage() {
       <div className="nb-gallery-grid">
         {gallery.map(([name, alt]) => <figure key={name}><Portrait name={name} alt={alt} /></figure>)}
       </div>
-      <Link to="/inquire" className="btn-dark mt-10 w-full sm:w-auto">Inquire Now <span aria-hidden="true">→</span></Link>
+      <Link to="/inquire" className="btn-dark mt-10 w-full sm:w-auto">Inquire Now</Link>
     </section>
   </div>
 }
