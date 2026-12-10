@@ -1,5 +1,4 @@
 import SiteLink from './SiteLink'
-import Icon from './Icon'
 
 export default function Footer() {
   return (
@@ -48,7 +47,7 @@ export default function Footer() {
             <span>© {new Date().getFullYear()} Yasrah Beauty. All rights reserved.</span>
             <span>Original website designed &amp; developed by R3Synergy Inc.</span>
           </div>
-          <button type="button" className="footer-back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Back to top<Icon name="arrow-up" /></button>
+          <button type="button" className="footer-back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Back to top</button>
         </div>
       </div>
     </footer>

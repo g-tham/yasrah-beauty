@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import EditorialList from '../components/EditorialList'
 import Link from '../components/SiteLink'
-import Icon from '../components/Icon'
 import './destination-postcard.css'
 
 const media = name => `${import.meta.env.BASE_URL}editorial/destination-${name}`
@@ -58,7 +57,7 @@ export default function DestinationPage(){
   return <div className="destination-postcard">
     <section className="dp-hero">
       <div className="dp-hero-visual"><Photo n="21" alt="Couple walking by the water beneath a bridge" eager/></div>
-      <div className="dp-hero-type"><p className="dp-eyebrow">Destination Weddings</p><h1>The Yasrah<br/><em>Destination</em><br/>Experience</h1><p className="dp-sub">Your destination may change.<br/>Your beauty experience doesn't have to.</p><a className="btn-dark" href="#destination-experience">Explore the Experience<Icon className="link-arrow"/></a></div>
+      <div className="dp-hero-type"><p className="dp-eyebrow">Destination Weddings</p><h1>The Yasrah<br/><em>Destination</em><br/>Experience</h1><p className="dp-sub">Your destination may change.<br/>Your beauty experience doesn't have to.</p><a className="btn-dark" href="#destination-experience">Explore the Experience</a></div>
     </section>
     <div className="dp-opening-spread"><Postcard/><Section className="dp-intro" title="Your wedding may take you somewhere extraordinary.">
       <p>When it does, your beauty experience should feel just as intentional, personalized, and unforgettable.</p>

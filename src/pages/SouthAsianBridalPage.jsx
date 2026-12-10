@@ -61,7 +61,7 @@ export default function SouthAsianBridalPage(){
         <p className="eyebrow hero-kicker">South Asian Bridal</p>
         <h1 className="hero-title">Where heritage, artistry, and beauty are thoughtfully brought together.</h1>
         <p className="hero-copy">Your wedding is more than a single day.</p>
-        <a className="btn-light hero-actions" href="#story">Explore the experience <span aria-hidden="true">→</span></a>
+        <a className="btn-light hero-actions" href="#story">Explore the experience</a>
       </div>
     </section>
     <LongFormChrome label="South Asian Bridal" />
@@ -99,7 +99,7 @@ export default function SouthAsianBridalPage(){
     </Section>
     <Section title="The Science of Long-Wear Bridal Beauty" dark>
       <p>South Asian wedding celebrations can be long, energetic, emotional, and often span multiple events.</p>
-      <p>Your beauty may need to transition through:</p><p>Getting ready → ceremony → portraits → family photographs → reception → dancing → celebrations</p>
+      <p>Your beauty may need to transition through:</p><p>Getting ready, ceremony, portraits, family photographs, reception, dancing and celebrations</p>
       <p>That requires more than simply applying more product.</p>
       <p>Long-wear bridal makeup begins with proper skin preparation, product compatibility, strategic layering, texture management, complexion balance, setting techniques, and understanding how the skin is likely to behave throughout the day.</p>
       <p>The same applies to hair.</p><p>A beautiful hairstyle requires a strong foundation.</p>

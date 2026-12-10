@@ -75,7 +75,7 @@ export default function Header() {
     }
   }, [open])
 
-  const mobileLink = ([path, label]) => <SiteLink key={path} to={path} onClick={closeMobile} className={`mobile-sub-link ${active(path) ? 'is-current' : ''}`} aria-current={active(path) ? 'page' : undefined}>{label}<Icon /></SiteLink>
+  const mobileLink = ([path, label]) => <SiteLink key={path} to={path} onClick={closeMobile} className={`mobile-sub-link ${active(path) ? 'is-current' : ''}`} aria-current={active(path) ? 'page' : undefined}>{label}</SiteLink>
 
   const desktopDropdown = (id, label, links, current, path) => (
     <div className="relative" onMouseEnter={() => setDropdown(id)} onMouseLeave={() => setDropdown(v => v === id ? null : v)} onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setDropdown(null) }} onKeyDown={e => { if (e.key === 'Escape') setDropdown(null) }}>
@@ -86,7 +86,7 @@ export default function Header() {
         </button>
       </div>
       {dropdown === id && <div id={`desktop-${id}`} className="absolute left-1/2 top-full w-72 -translate-x-1/2 pt-5"><div className="desktop-dropdown">
-        {links.map(([to, name]) => <SiteLink key={to} to={to} onClick={() => setDropdown(null)} className={`dropdown-link ${active(to) ? 'is-current' : ''}`} aria-current={active(to) ? 'page' : undefined}>{name}<Icon /></SiteLink>)}
+        {links.map(([to, name]) => <SiteLink key={to} to={to} onClick={() => setDropdown(null)} className={`dropdown-link ${active(to) ? 'is-current' : ''}`} aria-current={active(to) ? 'page' : undefined}>{name}</SiteLink>)}
       </div></div>}
     </div>
   )
@@ -120,7 +120,7 @@ export default function Header() {
           </div>
           <nav aria-label="Mobile navigation" className="mobile-menu-content">
             <div className="mobile-menu-item" style={{ '--menu-order': 0 }}>
-              <SiteLink to="/" onClick={closeMobile} className={`mobile-main-link ${active('/') ? 'is-current' : ''}`} aria-current={active('/') ? 'page' : undefined}><span>01</span>Home<Icon /></SiteLink>
+              <SiteLink to="/" onClick={closeMobile} className={`mobile-main-link ${active('/') ? 'is-current' : ''}`} aria-current={active('/') ? 'page' : undefined}><span>01</span>Home</SiteLink>
             </div>
             <div className="mobile-menu-item" style={{ '--menu-order': 1 }}>
               <button type="button" className={`mobile-main-link mobile-group-toggle ${aboutActive ? 'is-current' : ''}`} aria-expanded={mobileGroup === 'about'} aria-controls="mobile-about" onClick={() => setMobileGroup(v => v === 'about' ? null : 'about')}><span aria-hidden="true">02</span>About<Icon name="chevron-down" className={mobileGroup === 'about' ? 'rotate-180' : ''} /></button>
@@ -131,7 +131,7 @@ export default function Header() {
               {mobileGroup === 'services' && <div id="mobile-services" className="mobile-sub-links">{serviceLinks.map(mobileLink)}</div>}
             </div>
             <div className="mobile-menu-item" style={{ '--menu-order': 3 }}>
-              <SiteLink to="/portfolio" onClick={closeMobile} className={`mobile-main-link ${active('/portfolio') ? 'is-current' : ''}`} aria-current={active('/portfolio') ? 'page' : undefined}><span>04</span>Portfolio<Icon /></SiteLink>
+              <SiteLink to="/portfolio" onClick={closeMobile} className={`mobile-main-link ${active('/portfolio') ? 'is-current' : ''}`} aria-current={active('/portfolio') ? 'page' : undefined}><span>04</span>Portfolio</SiteLink>
             </div>
             <SiteLink to="/inquire" onClick={closeMobile} className="btn-light w-full">Inquire Now</SiteLink>
             <div className="flex justify-between gap-6 pt-3 text-xs text-bone/75">

@@ -88,7 +88,7 @@ export default function BridalPage() {
           <EditorialPhoto file="bridal-hero.webp" alt="Soft-focus bridal portrait beside a window" className="bridal-hero-main" eager />
           <EditorialPhoto file="bridal-roses.webp" alt="" className="bridal-hero-roses" eager />
         </div>
-        <div className="bridal-hero-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><a href="#bridal-investment" className="editorial-link">View Investment<Icon className="link-arrow"/></a></div>
+        <div className="bridal-hero-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><a href="#bridal-investment" className="editorial-link">View Investment</a></div>
       </div>
     </section>
     <section className="bridal-editorial-feature">
@@ -117,7 +117,7 @@ export default function BridalPage() {
     </section>
     <section className="bridal-quote-banner">
       <EditorialPhoto file="bridal-extra-4.webp" alt="Black-and-white bridal portrait" className="bridal-quote-portrait" />
-      <div className="bridal-quote-content"><p className="font-display">“We know you want to book your bridal glam. Keep scrolling.”</p><a href="#bridal-investment" className="editorial-link-light mt-5">View Investment<Icon className="link-arrow"/></a></div>
+      <div className="bridal-quote-content"><p className="font-display">“We know you want to book your bridal glam. Keep scrolling.”</p><a href="#bridal-investment" className="editorial-link-light mt-5">View Investment</a></div>
     </section>
 
     <section id="bridal-investment" className="mx-auto max-w-7xl px-5 py-10 sm:py-16 lg:px-8">

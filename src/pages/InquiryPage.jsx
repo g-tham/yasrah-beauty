@@ -103,7 +103,7 @@ export default function InquiryPage() {
         <EditorialPhoto file="inquiry-bride.webp" alt="Bride getting ready for her wedding" className="photo-inquiry-main" eager />
         <EditorialPhoto file="inquiry-shoes.webp" alt="Bridal shoes beneath a veil" className="photo-inquiry-inset" />
       </div><div className="photo-inquiry-title"><h1 className="section-title">Start an inquiry</h1><p className="body-copy mt-4">Tell us a little about what you’re looking for.</p></div></>}
-      {sent ? <div className="surface p-7 text-center sm:p-10"><Icon name="check" className="mx-auto mb-5 h-9 w-9" /><h2 className="font-display text-4xl">Thank you.</h2><p className="body-copy mt-4">Demo submitted — this form does not send data anywhere yet.</p><button type="button" className="btn-outline mt-7" onClick={restart}>Start another inquiry<Icon className="link-arrow" /></button></div> :
+      {sent ? <div className="surface p-7 text-center sm:p-10"><Icon name="check" className="mx-auto mb-5 h-9 w-9" /><h2 className="font-display text-4xl">Thank you.</h2><p className="body-copy mt-4">Demo submitted — this form does not send data anywhere yet.</p><button type="button" className="btn-outline mt-7" onClick={restart}>Start another inquiry</button></div> :
       <div className="inquiry-shell">
         <ol aria-label="Inquiry progress" className="inquiry-steps">
           {steps.map((item, index) => <li key={item.title} className={`inquiry-step ${index <= step ? 'is-filled' : ''}`} aria-current={index === step ? 'step' : undefined}>
@@ -122,8 +122,8 @@ export default function InquiryPage() {
               {fieldGroups[step].map(field => <Field key={field[0]} field={field} value={values[field[0]]} update={update} />)}
             </div>
             <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-ink/15 pt-6">
-              {step > 0 ? <button type="button" className="btn-outline" onClick={() => goTo(step - 1)}><Icon name="arrow-left"/>Back</button> : <span className="text-xs text-ink/60">* Required fields</span>}
-              <button className="btn-dark" type="submit">{step === steps.length - 1 ? 'Submit Inquiry' : 'Continue'}<Icon className="link-arrow" /></button>
+              {step > 0 ? <button type="button" className="btn-outline" onClick={() => goTo(step - 1)}>Back</button> : <span className="text-xs text-ink/60">* Required fields</span>}
+              <button className="btn-dark" type="submit">{step === steps.length - 1 ? 'Submit Inquiry' : 'Continue'}</button>
             </div>
             <p className="mt-6 text-xs leading-5 text-ink/60">Your draft stays in this browser tab until submitted or cleared. Preview only — submissions are not being sent yet.</p>
             <button type="button" className="mt-3 text-xs text-ink/65 underline underline-offset-4" onClick={restart}>Clear draft</button>

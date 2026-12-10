@@ -25,7 +25,7 @@ export default function NonBridalPage() {
         <p className="eyebrow hero-kicker">Yasrah Beauty</p>
         <h1 className="nb-title hero-title">Non-Bridal<br />Services</h1>
         <p className="body-copy hero-copy">For every celebration beyond the wedding day, Yasrah Beauty offers elevated hair and makeup artistry designed to make you feel effortlessly beautiful and completely yourself.</p>
-        <a className="btn-dark hero-actions" href="#nonbridal-investment">View Investment <span aria-hidden="true">→</span></a>
+        <a className="btn-dark hero-actions" href="#nonbridal-investment">View Investment</a>
       </div>
       <div className="nb-collage">
         <figure><Portrait name="hero-left" alt="Soft waves and evening makeup with a black dress" eager /></figure>
