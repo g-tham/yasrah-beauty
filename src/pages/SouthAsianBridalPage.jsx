@@ -1,21 +1,75 @@
 import EditorialList from '../components/EditorialList'
 import Link from '../components/SiteLink'
-import PageHero from '../components/PageHero'
 import LongFormChrome from '../components/LongFormChrome'
+import './south-asian-bridal.css'
 
-const Section=({title,children,dark=false})=><section data-editorial-section={title} className={`editorial-section relative overflow-hidden ${dark?'editorial-dark grain bg-smoke text-bone':''}`}><div className="relative z-10 mx-auto max-w-5xl px-5 py-10 sm:py-14 lg:px-8 lg:py-16"><div className="editorial-section-number" aria-hidden="true"/><h2 className="mt-3 font-display text-4xl sm:text-6xl">{title}</h2><div className={`mt-5 space-y-4 text-sm leading-7 sm:text-base ${dark?'text-bone/70':'text-ink/70'}`}>{children}</div></div></section>
-
+const media = n => `${import.meta.env.BASE_URL}images/south-asian-bridal/${n}.webp`
+const descriptions = {
+  1:'Wedding portrait framed by trees',2:'Black-and-white portrait of a bride in traditional attire',3:'Black-and-white couple portrait',
+  4:'Traditional bridal attire and jewellery detail',5:'Wedding celebration with family and friends',6:'Couple celebrating together outdoors',
+  7:'Wedding couple among greenery',8:'Couple in traditional attire walking together',9:'Bride adjusting her jewellery',
+  10:'Wedding ceremony with family',12:'Bride in a white gown',13:'Bridal bouquet and attire detail',14:'Henna and bridal adornments',
+  15:'Black-and-white portrait of a wedding couple',16:'Colourful wedding celebration',17:'Pre-wedding celebration with family',
+  18:'Henna and jewellery detail during the celebration',19:'Black-and-white portrait of bride and groom',20:'Wedding couple in golden evening light',
+  21:'Bride in red traditional attire surrounded by greenery'
+}
+function Photo({ n, eager=false }) {
+  return <img src={media(n)} alt={descriptions[n] || ''} loading={eager?'eager':'lazy'} decoding="async"/>
+}
+const layouts = {
+  'South Asian Bridal': { images:[1,8], tone:'sab-olive', id:'story' },
+  'More Than Glam': { images:[4,9], reverse:true },
+  'Beauty Rooted in Education': { images:[2,20], tone:'sab-dark' },
+  'Your Features Come First': { images:[6,15], reverse:true },
+  'Every Event Deserves Its Own Look': { images:[16,17,14], mode:'events' },
+  'The Science of Long-Wear Bridal Beauty': { images:[18,20], tone:'sab-dark' },
+  'Jewellery, Dupattas & the Complete Bridal Look': { images:[4,13], reverse:true },
+  'Hair Extensions & Bridal Structure': { images:[12,19], tone:'sab-olive' },
+  'A Bridal Experience Built Around You': { images:[10] },
+  'Why Yasrah?': { tone:'sab-dark' },
+  'Your Beauty. Your Heritage. Your Story.': { images:[2,3,5,6,7,8,9,15], mode:'gallery' },
+}
+function Section({title,children}) {
+  const {images=[],tone='',reverse=false,mode='',id}=layouts[title] || {}
+  const special=mode==='events'||mode==='gallery'
+  const visual=images.length>0 && <div className={mode==='events'?'sab-events-images':mode==='gallery'?'sab-gallery':`sab-visual ${images.length===1?'sab-visual--single':''}`}>{images.map(n=><Photo key={n} n={n}/>)}</div>
+  const fullWidth=images.length===0
+  return <section id={id} data-editorial-section={title} className={`sab-band ${tone} ${reverse?'sab-reverse':''} ${mode==='events'?'sab-events':mode==='gallery'||fullWidth?'sab-gallery-section':''}`}>
+    <div className="sab-band-inner">
+      {!special && visual}
+      <div className="sab-text">
+        <p className="eyebrow">{mode==='events'?'One beautifully considered bridal story':mode==='gallery'?'Your bridal experience':'The Yasrah experience'}</p>
+        <h2>{title}</h2>
+        {special && visual}
+        <div className="sab-copy">{children}</div>
+      </div>
+    </div>
+  </section>
+}
+function HeritageQuote() {
+  return <section className="sab-quote" style={{backgroundImage:`url("${media(11)}")`}}>
+    <blockquote>The goal is not to cover you.<br/>The goal is to reveal you beautifully.</blockquote>
+  </section>
+}
 export default function SouthAsianBridalPage(){
-  return <>
-    <PageHero eyebrow="South Asian Bridal" title="Where heritage, artistry, and beauty are thoughtfully brought together." body="Your wedding is more than a single day." />
+  return <div className="sab-page">
+    <section className="sab-hero">
+      <Photo n={21} eager/>
+      <div className="sab-hero-copy">
+        <p className="eyebrow hero-kicker">South Asian Bridal</p>
+        <h1 className="hero-title">Where heritage, artistry, and beauty are thoughtfully brought together.</h1>
+        <p className="hero-copy">Your wedding is more than a single day.</p>
+        <a className="btn-light hero-actions" href="#story">Explore the experience <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
     <LongFormChrome label="South Asian Bridal" />
-    <div className="editorial-longform">
     <Section title="South Asian Bridal">
       <p>South Asian weddings are filled with tradition, celebration, family, colour, emotion, and countless meaningful moments. From intimate pre-wedding ceremonies to grand receptions, every event has its own atmosphere, attire, jewellery, photography, and beauty aesthetic.</p>
       <p>Your hair and makeup should evolve with you throughout each one.</p>
       <p>At Yasrah Beauty, our approach to South Asian bridal artistry is rooted in education, technique, cultural awareness, and personalization.</p>
       <p>We don't believe in recreating the same bridal look for every bride.</p><p>We believe in understanding you first.</p>
     </Section>
+    <HeritageQuote/>
     <Section title="More Than Glam" dark>
       <p>South Asian bridal beauty requires more than simply creating a glam makeup or hair look.</p>
       <p>It requires an understanding of facial structure, skin, undertones, colour theory, complexion, texture, dimension, lighting, photography, hair structure, hair density, styling foundation, longevity, and proportion, as well as how all of these elements work together with your cultural attire and overall wedding aesthetic.</p>
@@ -34,7 +88,6 @@ export default function SouthAsianBridalPage(){
       <p>Rather than applying a predetermined bridal formula, we consider your:</p>
       <EditorialList variant="grid" items={["Facial structure", "Eye shape", "Skin tone and undertone", "Skin texture and needs", "Natural features", "Hair texture and density", "Personal style", "Cultural background and traditions", "Outfit and jewellery", "Event aesthetic", "Photography and lighting"]} />
       <p>From there, we create a look that enhances your natural beauty while giving you the level of definition, dimension, and refinement appropriate for your celebration.</p>
-      <div className="editorial-pullquote editorial-pullquote-dark"><p>The goal is not to cover you.<br/>The goal is to reveal you beautifully.</p></div>
     </Section>
     <Section title="Every Event Deserves Its Own Look">
       <p>One of the most beautiful parts of South Asian weddings is the celebration itself.</p>
@@ -80,11 +133,11 @@ export default function SouthAsianBridalPage(){
     <Section title="Your Beauty. Your Heritage. Your Story.">
       <p>There is no single definition of a South Asian bride.</p><p>Your traditions may be deeply rooted in generations before you. Your style may be modern. Your wedding may blend cultures. Your beauty may be soft and understated or bold and dramatic.</p>
       <p>Whatever your vision looks like, our job is not to place you inside a formula.</p><p>It is to understand your story and create the beauty that belongs to you.</p><p>From your first event to your final celebration, Yasrah Beauty is here to create an experience that feels as beautiful, personal, and meaningful as the memories you're creating.</p>
-      <div className="editorial-quote mt-10 border-y border-ink/15 py-10 text-center">
-        <p className="mx-auto max-w-4xl font-display text-4xl leading-tight sm:text-6xl">Your heritage deserves artistry as thoughtful as your love story.</p>
-      </div>
-      <Link to="/inquire" className="btn-dark mt-6 w-full sm:w-auto">Inquire Now</Link>
     </Section>
-    </div>
-  </>
+    <section className="sab-closing">
+      <p className="eyebrow">Yasrah Beauty</p>
+      <h2>Your heritage deserves artistry as thoughtful as your love story.</h2>
+      <Link to="/inquire" className="btn-light">Inquire Now <span aria-hidden="true">→</span></Link>
+    </section>
+  </div>
 }
