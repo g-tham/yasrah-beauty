@@ -6,13 +6,15 @@ const media = id => `${import.meta.env.BASE_URL}images/portfolio/${id}.jpg`
 const groups=[
  ['bridal','Bridal Makeup & Hair',[39,22,95,84,118,75,103,58,61,69,78,79,80,90,93,101,102,108,109]],
  ['makeup','Makeup Inspiration',[35,31,41,72,45,76,11,1,2,3,5,6,8,12,14,17,21,23,25,32,36,38,47,54,60,62,66,83,86,91,96,97,98,99,105,107,114,119]],
- ['hair','Hair Inspiration',[13,56,34,85,55,70,9,16,4,7,18,24,26,28,29,37,42,44,48,49,52,59,63,64,65,67,68,73,74,81,82,87,89,94,104,110,111,113,116,117]]
+ ['hair','Hair Inspiration',[13,56,34,85,55,70,9,16,4,7,24,26,28,29,37,42,44,48,49,59,63,64,65,67,68,73,74,81,82,87,89,94,104,110,111,113,116]]
 ].map(([key,title,nums])=>({key,title,ids:nums.map(n=>'P'+String(n).padStart(2,'0'))}))
 const weddingMoments=[
  ['P88','Bride and groom sharing a kiss beneath a stone arch'],
  ['P92','Wedding couple photographed from above beside the water'],
  ['P120','Behind the scenes of a bridal portrait session'],
- ['P33','Black-and-white portrait of a couple beside a luggage trolley']
+ ['P33','Black-and-white portrait of a couple beside a luggage trolley'],
+ ['P117','Black-and-white wedding morning photograph of a bride being helped with her shoe'],
+ ['P52','Seated bride being helped with her shoes before the wedding']
 ]
 function Spotlight({group,number,onView}){
  const [active,setActive]=useState(1)
