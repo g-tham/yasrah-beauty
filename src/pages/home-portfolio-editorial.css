@@ -38,7 +38,7 @@
 .yh-destination h2{font-size:clamp(2.5rem,4vw,4.4rem)}
 .yh-education .yh-motion{aspect-ratio:16/9}
 .yh-artist{grid-template-columns:.7fr 1fr}
-.yh-artist>img{aspect-ratio:3/4;max-height:430px;object-position:center 40%}
+.yh-artist>img{aspect-ratio:1.02;max-width:430px;max-height:430px;object-position:center 50%}
 .yh-heritage{text-align:center}
 .yh-heritage p:not(.eyebrow),.yh-heritage h2{margin-inline:auto;max-width:850px}
 .yh-details{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem;margin:1.8rem 0}
