@@ -196,3 +196,18 @@
 @media(max-width:767px) and (prefers-reduced-motion:no-preference) {
   .yh-hero h1.hero-title { animation-duration: .68s; }
 }
+
+/* Smooth mobile photo enlargement; only animate opened dialogs. */
+@keyframes yasrahMobileLightboxIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes yasrahMobilePhotoExpand {
+  from { opacity: .2; scale: .94; }
+  to { opacity: 1; scale: 1; }
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+  .yp-lightbox[open] { animation: yasrahMobileLightboxIn .24s ease-out both; }
+  .yp-lightbox[open]::backdrop { animation: yasrahMobileLightboxIn .24s ease-out both; }
+  .yp-lightbox[open] img { animation: yasrahMobilePhotoExpand .43s var(--motion) both; }
+}

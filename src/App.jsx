@@ -165,6 +165,47 @@ function EditorialMotion() {
   return null
 }
 
+function MobileScrollProgress() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const enabled = window.matchMedia('(max-width: 767px) and (prefers-reduced-motion: no-preference)')
+    const root = document.documentElement
+    let frame = 0
+    const update = () => {
+      frame = 0
+      if (!enabled.matches) { root.style.removeProperty('--yasrah-scroll-progress'); return }
+      const distance = root.scrollHeight - window.innerHeight
+      const progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0
+      root.style.setProperty('--yasrah-scroll-progress', String(progress))
+    }
+    const schedule = () => { if (enabled.matches && !frame) frame = window.requestAnimationFrame(update) }
+    const onMedia = () => {
+      if (enabled.matches) schedule()
+      else {
+        if (frame) window.cancelAnimationFrame(frame)
+        frame = 0
+        root.style.removeProperty('--yasrah-scroll-progress')
+      }
+    }
+    window.addEventListener('scroll', schedule, { passive: true })
+    window.addEventListener('resize', schedule)
+    enabled.addEventListener?.('change', onMedia)
+    const main = document.querySelector('main')
+    const resize = 'ResizeObserver' in window ? new ResizeObserver(schedule) : null
+    if (main) resize?.observe(main)
+    schedule()
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
+      window.removeEventListener('resize', schedule)
+      enabled.removeEventListener?.('change', onMedia)
+      resize?.disconnect()
+      root.style.removeProperty('--yasrah-scroll-progress')
+    }
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   const location = useLocation()
 
@@ -175,6 +216,7 @@ export default function App() {
       <Header />
       <SectionDetails />
       <EditorialMotion />
+      <MobileScrollProgress />
       <main key={location.pathname} className="page-transition">
         <Routes>
           <Route path="/" element={<HomePage />} />

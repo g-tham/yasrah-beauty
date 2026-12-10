@@ -614,3 +614,39 @@ header nav .dropdown-link::after { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .editorial-motion, .editorial-motion.editorial-await { opacity: 1; translate: none; clip-path: none; transition: none; }
 }
+
+/* Mobile-only editorial motion. Keep tap targets and layout stationary. */
+@keyframes yasrahMobileMenuIn {
+  from { opacity: .08; translate: 18px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes yasrahMobileActionsIn {
+  from { opacity: 0; translate: 0 12px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes yasrahMobilePageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width:767px) and (prefers-reduced-motion:no-preference) {
+  .editorial-photo-motion {
+    scale: 1; translate: 0 0; clip-path: inset(0);
+    transition: opacity .5s var(--motion), clip-path .65s var(--motion), scale .7s var(--motion), translate .55s var(--motion);
+    transition-delay: var(--editorial-delay);
+  }
+  .editorial-photo-motion.editorial-await {
+    opacity: .12; clip-path: inset(18% 0 0 0); scale: 1.025; translate: 0 7px;
+  }
+  .yh-pair img.editorial-await:first-child { translate: -8px 4px; }
+  .yh-pair img.editorial-await:last-child { translate: 8px 4px; }
+  button:focus-visible .editorial-await, a:focus-visible .editorial-await { scale: 1; translate: 0 0; clip-path: none; opacity: 1; transition-delay: 0ms; }
+  .mobile-menu { animation: yasrahMobileMenuIn .38s var(--motion) both; }
+  .mobile-menu-item { animation-duration: .46s; animation-delay: calc(var(--menu-order) * 55ms + 70ms); }
+  .floating-actions > * { animation: yasrahMobileActionsIn .36s var(--motion) both; }
+  .page-transition { animation: yasrahMobilePageIn .3s ease-out both; }
+  header::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px;
+    height: 2px; background: #c6b7a6; transform: scaleX(var(--yasrah-scroll-progress, 0));
+    transform-origin: left; pointer-events: none;
+  }
+}
