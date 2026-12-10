@@ -19,7 +19,7 @@
 .yh-pair{display:grid;grid-template-columns:1fr .75fr;gap:.8rem;align-items:center;padding-bottom:1.5rem}
 .yh-pair img{aspect-ratio:3/4}
 .yh-pair img:nth-child(2){transform:translateY(1.5rem)}
-.yh-quote{background:#d6dad6 url('/images/branding/sea-mist-paper.webp') repeat;text-align:center;padding:clamp(1.8rem,3.5vw,3.5rem) 6%}
+.yh-quote{background:#d6dad6 url('/images/branding/sea-mist-paper-v2.webp') center/cover no-repeat;text-align:center;padding:clamp(1.8rem,3.5vw,3.5rem) 6%}
 .yh-quote blockquote{max-width:950px;margin:auto;font-size:clamp(1.85rem,3.6vw,3.5rem)}
 .yh-dark,.yp-dark{background:#2a1c16;color:#f5f0e7}
 .yh-sand,.yp-light{background:#e8e0d5}
