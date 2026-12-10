@@ -4,7 +4,7 @@ import Link from '../components/SiteLink'
 import './home-portfolio-editorial.css'
 
 const media = f => `${import.meta.env.BASE_URL}images/home/${f}`
-function Photo({id,alt,eager=false}){return <img src={media(id+'.jpg')} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/>}
+function Photo({id,alt,eager=false,src}){return <img src={src || media(id+'.jpg')} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/>}
 function Motion({id,label}){
   const ref=useRef(null), manual=useRef(false)
   const [playing,setPlaying]=useState(false)
@@ -22,7 +22,7 @@ function Motion({id,label}){
 const services=[
  ['H15','01 / Bridal','Elevated Bridal Makeup & Hair','/services/bridal'],
  ['H04','02 / Heritage','South Asian Bridal','/services/south-asian-bridal'],
- ['H09','03 / Celebrations','Non-Bridal Services','/services/non-bridal']
+ ['H09','03 / Celebrations','Non-Bridal Services','/services/non-bridal',`${import.meta.env.BASE_URL}images/non-bridal/hero-right.webp`]
 ]
 function Pair({ids,labels}){return <div className="yh-pair">{ids.map((id,i)=><Photo key={id} id={id} alt={labels[i]}/>)}</div>}
 export default function HomePage(){
@@ -33,7 +33,7 @@ export default function HomePage(){
   </section>
   <section className="yh-quote"><blockquote>“YOU ARE LOVE, TO FEEL LOVE, TO SEE LOVE, TO BE LOVE”</blockquote></section>
   <section className="yh-wrap yh-split"><Pair ids={['H01','H03']} labels={['Yasrah bridal artistry','Wedding beauty detail']}/><div><p className="eyebrow">The Yasrah experience</p><h2>Where bridal artistry and clinical esthetics meet elevated luxury that feels like home.</h2><p>Yasrah Beauty offers luxury bridal makeup and hair alongside clinical esthetic treatments, uniquely tailored to each client.</p></div></section>
-  <section className="yh-dark"><div className="yh-wrap"><div className="yh-service-head"><div><p className="eyebrow">Explore our services</p><h2>Beauty for every chapter.</h2></div><p>Thoughtful artistry designed around your features, your traditions and your vision.</p></div><div className="yh-tiles">{services.map(([id,kicker,title,to])=><article key={id}><Photo id={id} alt={title}/><p className="eyebrow">{kicker}</p><h3>{title}</h3><Link to={to} className="editorial-link-light">Explore</Link></article>)}</div></div></section>
+  <section className="yh-dark"><div className="yh-wrap"><div className="yh-service-head"><div><p className="eyebrow">Explore our services</p><h2>Beauty for every chapter.</h2></div><p>Thoughtful artistry designed around your features, your traditions and your vision.</p></div><div className="yh-tiles">{services.map(([id,kicker,title,to,src])=><article key={id}><Photo id={id} alt={title} src={src}/><p className="eyebrow">{kicker}</p><h3>{title}</h3><Link to={to} className="editorial-link-light">Explore</Link></article>)}</div></div></section>
   <section className="yh-clinical yh-wrap yh-split"><img src={`${import.meta.env.BASE_URL}editorial/clinical-1.webp`} alt="Clinical esthetics laser treatment in progress" loading="lazy" decoding="async"/><div><p className="eyebrow">Clinical Esthetics</p><h2>Where Science Meets Holistic Practices</h2><p>Personalized clinical treatments designed around your skin. Explore laser hair removal, laser skin rejuvenation, microneedling and more.</p><Link to="/services/clinical" className="btn-dark">Explore Esthetics</Link></div></section>
   <section className="yh-wrap yh-split"><Pair ids={['H07','H25']} labels={['Inclusive beauty artistry','Yasrah makeup portrait']}/><div><p className="eyebrow">Beauty for everyone</p><h2>Authentically yours.</h2><p>Your features, your heritage, your individuality. Our artistry begins with understanding what makes you feel like yourself.</p><Link to="/about" className="editorial-link">Discover our approach</Link></div></section>
   <section className="yh-destination yh-sand"><Photo id="H05" alt="Destination wedding portrait"/><div><p className="eyebrow">Destination Weddings</p><h2>Wherever your love story takes you.</h2><p>Your destination may change. Your beauty experience doesn't have to.</p><Link to="/services/destination" className="btn-dark">Explore Destination</Link></div></section>
