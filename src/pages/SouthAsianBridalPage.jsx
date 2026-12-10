@@ -20,23 +20,24 @@ const layouts = {
   'South Asian Bridal': { images:[1,8], tone:'sab-olive', id:'story' },
   'More Than Glam': { images:[2,9], reverse:true },
   'Beauty Rooted in Education': { tone:'sab-dark' },
-  'Your Features Come First': { images:[6,15], reverse:true },
+  'Your Features Come First': { mode:'quote' },
   'Every Event Deserves Its Own Look': { images:[16,17,14], mode:'events' },
   'The Science of Long-Wear Bridal Beauty': { images:[18,5], tone:'sab-dark' },
   'Jewellery, Dupattas & the Complete Bridal Look': { images:[4,13], reverse:true },
   'Hair Extensions & Bridal Structure': { images:[12,19], tone:'sab-olive' },
   'A Bridal Experience Built Around You': { images:[10] },
-  'Why Yasrah?': { tone:'sab-dark' },
+  'Why Yasrah?': { images:[6,15], tone:'sab-dark' },
   'Your Beauty. Your Heritage. Your Story.': { images:[3,7,20], mode:'gallery' },
 }
 function Section({title,children}) {
   const {images=[],tone='',reverse=false,mode='',id}=layouts[title] || {}
   const special=mode==='events'||mode==='gallery'
   const visual=images.length>0 && <div className={mode==='events'?'sab-events-images':mode==='gallery'?'sab-gallery':`sab-visual ${images.length===1?'sab-visual--single':''}`}>{images.map(n=><Photo key={n} n={n}/>)}</div>
-  const fullWidth=images.length===0
-  return <section id={id} data-editorial-section={title} className={`sab-band ${tone} ${reverse?'sab-reverse':''} ${mode==='events'?'sab-events':mode==='gallery'||fullWidth?'sab-gallery-section':''}`}>
+  const fullWidth=images.length===0 && mode!=='quote'
+  return <section id={id} data-editorial-section={title} className={`sab-band ${mode==='quote'?'sab-features':''} ${tone} ${reverse?'sab-reverse':''} ${mode==='events'?'sab-events':mode==='gallery'||fullWidth?'sab-gallery-section':''}`}>
     <div className="sab-band-inner">
       {!special && visual}
+      {mode==='quote' && <HeritageQuote/>}
       <div className="sab-text">
         <p className="eyebrow">{mode==='events'?'One beautifully considered bridal story':mode==='gallery'?'Your bridal experience':'The Yasrah experience'}</p>
         <h2>{title}</h2>
@@ -47,9 +48,10 @@ function Section({title,children}) {
   </section>
 }
 function HeritageQuote() {
-  return <section className="sab-quote" style={{backgroundImage:`url("${media(11)}")`}}>
+  return <figure className="sab-quote">
+    <img src={media(11)} alt="" width="678" height="1124" loading="lazy" decoding="async"/>
     <blockquote>The goal is not to cover you.<br/>The goal is to reveal you beautifully.</blockquote>
-  </section>
+  </figure>
 }
 export default function SouthAsianBridalPage(){
   return <div className="sab-page">
@@ -69,7 +71,6 @@ export default function SouthAsianBridalPage(){
       <p>At Yasrah Beauty, our approach to South Asian bridal artistry is rooted in education, technique, cultural awareness, and personalization.</p>
       <p>We don't believe in recreating the same bridal look for every bride.</p><p>We believe in understanding you first.</p>
     </Section>
-    <HeritageQuote/>
     <Section title="More Than Glam" dark>
       <p>South Asian bridal beauty requires more than simply creating a glam makeup or hair look.</p>
       <p>It requires an understanding of facial structure, skin, undertones, colour theory, complexion, texture, dimension, lighting, photography, hair structure, hair density, styling foundation, longevity, and proportion, as well as how all of these elements work together with your cultural attire and overall wedding aesthetic.</p>
