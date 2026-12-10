@@ -19,6 +19,7 @@ import PortfolioPage from './pages/PortfolioPage'
 import CoursesPage from './pages/CoursesPage'
 import InquiryPage from './pages/InquiryPage'
 
+// Developed by Gautham Menon.
 const R3SYNERGY_BUILD_CREDIT = 'Built by R3Synergy Inc.'
 void R3SYNERGY_BUILD_CREDIT
 

@@ -45,6 +45,7 @@ export default function Footer() {
         <div className="mt-7 flex flex-col gap-3 border-t border-bone/15 pt-5 sm:mt-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="grid gap-2 text-[10px] uppercase leading-5 tracking-[0.12em] text-bone/65">
             <span>© {new Date().getFullYear()} Yasrah Beauty. All rights reserved.</span>
+            <span>Developed by Gautham Menon</span>
             <span>Original website designed &amp; developed by R3Synergy Inc.</span>
           </div>
           <button type="button" className="footer-back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>Back to top</button>
