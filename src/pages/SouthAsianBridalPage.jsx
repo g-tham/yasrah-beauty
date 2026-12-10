@@ -61,7 +61,7 @@ export default function SouthAsianBridalPage(){
         <p className="eyebrow hero-kicker">South Asian Bridal</p>
         <h1 className="hero-title">Where heritage, artistry, and beauty are thoughtfully brought together.</h1>
         <p className="hero-copy">Your wedding is more than a single day.</p>
-        <a className="btn-light hero-actions" href="#story">Explore the experience</a>
+        <a className="btn-light hero-actions" href="#story">The Experience</a>
       </div>
     </section>
     <LongFormChrome label="South Asian Bridal" />
