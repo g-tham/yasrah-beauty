@@ -155,3 +155,44 @@
 /* Keep decorative films free from visible controls; leave the pause action available for keyboard accessibility. */
 .yh-motion-button:not(:focus-visible){opacity:0;pointer-events:none}
 .yh-motion-button:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Homepage editorial reveals and responsive photo-gallery movement. */
+@media (prefers-reduced-motion: no-preference) {
+  .yh-pair img:nth-child(2) { --editorial-delay: 90ms; }
+  .yh-tiles article:nth-child(2) img, .yp-moment:nth-child(3n+2) img, .yh-details img:nth-child(5n+2) { --editorial-delay: 70ms; }
+  .yh-tiles article:nth-child(3) img, .yp-moment:nth-child(3n) img, .yh-details img:nth-child(5n+3) { --editorial-delay: 140ms; }
+  .yh-details img:nth-child(5n+4) { --editorial-delay: 175ms; }
+  .yh-details img:nth-child(5n) { --editorial-delay: 210ms; }
+  .yh-hero .yh-sub { animation: luxeRise .75s .18s var(--motion) both; }
+  .yh-hero .yh-hero-copy > p:not(.eyebrow):not(.yh-sub) { animation: luxeRise .7s .25s var(--motion) both; }
+  .yh-hero .yh-actions { animation: luxeRise .75s .35s var(--motion) both; }
+}
+@media (max-width:767px) and (prefers-reduced-motion: no-preference) {
+  .yp-moment:nth-child(n) img, .yh-details img:nth-child(n) { --editorial-delay: 0ms; }
+  .yp-moment:nth-child(2n) img, .yh-details img:nth-child(2n) { --editorial-delay: 65ms; }
+  .yh-tiles article:nth-child(3) img { --editorial-delay: 70ms; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .yp-moment { overflow:hidden; }
+  .yp-moment img { scale: 1; transition: opacity .75s var(--motion), clip-path .85s var(--motion), scale .65s var(--motion); transition-delay: var(--editorial-delay, 0ms), var(--editorial-delay, 0ms), 0ms; }
+  .yp-moment:hover img { scale: 1.035; }
+}
+@supports (animation-timeline: view()) {
+  @media (min-width:768px) and (prefers-reduced-motion:no-preference) {
+    @keyframes yasrahDestinationDrift { from { translate: 0 5px; scale: 1.025; } to { translate: 0 -5px; scale: 1.025; } }
+    .yh-destination > img { animation: yasrahDestinationDrift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+    @keyframes yasrahFloralDrift { from { background-position: 47% 50%; } to { background-position: 53% 50%; } }
+    .yh-inclusive { animation: yasrahFloralDrift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  }
+}
+
+@keyframes yasrahHeadlineReveal {
+  from { opacity: .15; clip-path: inset(0 0 100% 0); translate: 0 12px; }
+  to { opacity: 1; clip-path: inset(0); translate: 0 0; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .yh-hero h1.hero-title { animation: yasrahHeadlineReveal .98s .08s var(--motion) both; }
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference) {
+  .yh-hero h1.hero-title { animation-duration: .68s; }
+}

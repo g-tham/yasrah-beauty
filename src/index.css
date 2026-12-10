@@ -581,3 +581,36 @@ header nav .dropdown-link::after { display: none; }
   .editorial-list--education { grid-template-columns: minmax(0,1fr); }
   .editorial-list--education > li { font-size: .875rem; }
 }
+
+/* Editorial motion: one-time, viewport-triggered reveals; contents are visible without JS. */
+@keyframes yasrahWordmarkReveal {
+  from { opacity: .2; clip-path: inset(0 14% 0 14%); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-motion { --editorial-delay: 0ms; opacity: 1; }
+  .editorial-text-motion {
+    translate: 0 0;
+    transition: opacity .65s var(--motion), translate .65s var(--motion);
+  }
+  .editorial-text-motion.editorial-await { opacity: 0; translate: 0 18px; }
+  .editorial-photo-motion {
+    clip-path: inset(0);
+    transition: opacity .75s var(--motion), clip-path .85s var(--motion);
+    transition-delay: var(--editorial-delay);
+  }
+  .editorial-photo-motion.editorial-await { opacity: .12; clip-path: inset(0 0 14% 0); }
+  button:focus-visible .editorial-await, a:focus-visible .editorial-await { opacity: 1; clip-path: none; transition-delay: 0ms; }
+  header a.mobile-wordmark, header a.shrink-0.font-display {
+    animation: yasrahWordmarkReveal .72s var(--motion) both;
+  }
+}
+@media (max-width:767px) and (prefers-reduced-motion: no-preference) {
+  .editorial-text-motion { transition-duration: .44s; }
+  .editorial-text-motion.editorial-await { translate: 0 10px; }
+  .editorial-photo-motion { transition-duration: .47s, .58s; }
+  .editorial-photo-motion.editorial-await { clip-path: inset(0 0 9% 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-motion, .editorial-motion.editorial-await { opacity: 1; translate: none; clip-path: none; transition: none; }
+}

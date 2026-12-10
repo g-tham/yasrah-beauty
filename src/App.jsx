@@ -128,6 +128,43 @@ function SectionDetails() {
   return null
 }
 
+function EditorialMotion() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    if (pathname === '/inquire' || !('IntersectionObserver' in window)) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reduced.matches) return
+    const main = document.querySelector('main')
+    if (!main) return
+    const candidates = Array.from(main.querySelectorAll('h2, .yh-page h3, img'))
+      .filter(el => !el.closest('dialog, .yp-rail, .yh-destination, .dp-hero-visual, .sab-hero, .bridal-tabs, .longform-nav'))
+      .filter(el => {
+        const rect = el.getBoundingClientRect()
+        return rect.width > 0 && rect.height > 0 && rect.top > window.innerHeight + 28
+      })
+    if (!candidates.length) return
+    const reveal = el => {
+      el.classList.remove('editorial-await')
+      observer.unobserve(el)
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) reveal(entry.target) })
+    }, { threshold: .04, rootMargin: '0px 0px 45px 0px' })
+    candidates.forEach(el => {
+      el.classList.add('editorial-motion', el.tagName === 'IMG' ? 'editorial-photo-motion' : 'editorial-text-motion', 'editorial-await')
+      observer.observe(el)
+    })
+    const onReduced = () => { if (reduced.matches) candidates.forEach(reveal) }
+    reduced.addEventListener?.('change', onReduced)
+    return () => {
+      observer.disconnect()
+      reduced.removeEventListener?.('change', onReduced)
+      candidates.forEach(el => el.classList.remove('editorial-motion', 'editorial-photo-motion', 'editorial-text-motion', 'editorial-await'))
+    }
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   const location = useLocation()
 
@@ -137,6 +174,7 @@ export default function App() {
       <VersionRefresh />
       <Header />
       <SectionDetails />
+      <EditorialMotion />
       <main key={location.pathname} className="page-transition">
         <Routes>
           <Route path="/" element={<HomePage />} />
