@@ -1,113 +1,47 @@
+import {useEffect,useRef,useState} from 'react'
 import EditorialList from '../components/EditorialList'
 import Link from '../components/SiteLink'
-import Icon from '../components/Icon'
-import PlaceholderImage from '../components/PlaceholderImage'
-import Reveal from '../components/Reveal'
+import './home-portfolio-editorial.css'
 
-export default function HomePage() {
-  return (
-    <>
-      <section className="relative min-h-[72vh] overflow-hidden bg-smoke text-bone sm:min-h-[78vh] lg:min-h-[84vh]">
-        <PlaceholderImage label="Home 1" className="mobile-hero-image absolute inset-0" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-black/60 via-black/30 to-black/10" />
-        <div className="relative z-10 mx-auto flex min-h-[72vh] max-w-7xl items-end px-5 pb-10 pt-20 sm:min-h-[78vh] sm:pb-14 lg:min-h-[84vh] lg:px-8 lg:pb-20">
-          <div className="max-w-4xl">
-            <h1 className="hero-title display-title">Luxury beauty, authentically yours.</h1>
-            <p className="hero-copy mt-6 max-w-2xl text-sm leading-7 text-bone/85 sm:text-base">Based in Calgary & Vancouver · Available Worldwide</p>
-            <p className="hero-copy mt-2 max-w-2xl font-display text-2xl text-bone sm:text-3xl">Enhanced Luxury, Accessible to You</p>
-            <div className="hero-actions mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Link to="/inquire" className="btn-light w-full sm:w-auto">Inquire Now</Link>
-              <Link to="/services/bridal" className="editorial-link-light">Explore Bridal</Link>
-              <Link to="/services/clinical" className="editorial-link-light">Explore Esthetics</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Reveal>
-        <section className="border-b border-ink/10 bg-[#ded9d2]">
-          <div className="mx-auto max-w-6xl px-5 py-12 text-center sm:py-16 lg:px-8 lg:py-24">
-            <blockquote className="mx-auto max-w-5xl font-display text-3xl leading-[1.08] text-ink sm:text-5xl lg:text-6xl">
-              “YOU ARE LOVE, TO FEEL LOVE, TO SEE LOVE, TO BE LOVE”
-            </blockquote>
-          </div>
-        </section>
-      </Reveal>
-
-      <Reveal>
-        <section className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-8 lg:py-28">
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-            <PlaceholderImage label="Home 2" className="aspect-[5/4]" />
-            <div>
-              <h2 className="section-title">Where bridal artistry and clinical esthetics meet elevated luxury that feels like home.</h2>
-              <p className="body-copy mt-7">Yasrah Beauty offers luxury bridal makeup and hair alongside clinical esthetic treatments, uniquely tailored to each client.</p>
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      <section className="bg-smoke text-bone">
-        <div className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-8 lg:py-28">
-          <div className="grid gap-6 md:grid-cols-2">
-            <Reveal>
-              <Link to="/services/bridal" className="luxury-card group block">
-                <PlaceholderImage label="Elevated Bridal Makeup & Hair" className="aspect-[5/4] sm:aspect-[4/5]" />
-                <div className="mt-5 flex items-center justify-between gap-5">
-                  <h3 className="font-display text-3xl sm:text-4xl">Elevated Bridal Makeup & Hair</h3>
-                  <Icon className="card-arrow" />
-                </div>
-              </Link>
-            </Reveal>
-            <Reveal>
-              <Link to="/services/clinical" className="luxury-card group block md:mt-16">
-                <PlaceholderImage label="Clinical Esthetics" className="aspect-[5/4] sm:aspect-[4/5]" />
-                <div className="mt-5 flex items-center justify-between gap-5">
-                  <h3 className="font-display text-3xl sm:text-4xl">Clinical Esthetics</h3>
-                  <Icon className="card-arrow" />
-                </div>
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <Reveal>
-        <section className="mx-auto max-w-7xl px-5 py-14 sm:py-16 lg:px-8 lg:py-28">
-          <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-            <PlaceholderImage label="Home 4" className="aspect-[5/4] sm:aspect-[5/6]" />
-            <div className="lg:pl-8 lg:pt-24">
-              <h2 className="section-title">What matters to us.</h2>
-              <p className="body-copy mt-6">Trust, transparency, authenticity, respect and compassion guide how Yasrah Beauty brings your unique vision to life.</p>
-              <Link to="/about" className="editorial-link mt-8">Discover Yasrah</Link>
-            </div>
-          </div>
-        </section>
-      </Reveal>
-
-      <section className="grain bg-ink text-bone">
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
-          <p className="eyebrow text-bone/45">Beauty Rooted in Education</p>
-          <h2 className="mt-5 max-w-4xl font-display text-4xl leading-tight sm:text-6xl">Our artistry is built on more than trends or techniques.</h2>
-          <p className="mt-7 max-w-4xl text-sm leading-7 text-bone/70 sm:text-base">At Yasrah Beauty, our artistry is rooted in education, fundamentals, theory, and an understanding of why beauty works the way it does.</p>
-          <EditorialList variant="education" className="mt-6 max-w-5xl text-sm text-bone/55" items={["Makeup fundamentals","Facial structure","Hair structure","Colour theory","Proportion","Hair texture","Skin preparation","Texture","Hair density","Skin analysis","Dimension","Volume","Undertones","Light","Support","Complexion matching","Photography","Movement","Product compatibility","Long-wear techniques","Longevity"]} />
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-5 py-14 sm:py-20 lg:px-8 lg:py-24">
-        <div className="border-y border-ink/10 py-12 text-center">
-          <p className="eyebrow text-ink/45">South Asian Bridal</p>
-          <h2 className="mx-auto mt-4 max-w-4xl font-display text-4xl sm:text-6xl">Your heritage deserves artistry as thoughtful as your love story.</h2>
-          <p className="body-copy mx-auto mt-6 max-w-2xl">Where heritage, artistry, and beauty are thoughtfully brought together.</p>
-          <Link to="/services/south-asian-bridal" className="editorial-link mt-8">Explore South Asian Bridal</Link>
-        </div>
-      </section>
-
-      <section className="border-t border-ink/10 bg-white/30">
-        <div className="mx-auto max-w-7xl px-5 py-14 text-center lg:px-8 lg:py-20">
-          <h2 className="font-display text-4xl sm:text-6xl">Ready to get started?</h2>
-          <Link to="/inquire" className="btn-dark mt-8 w-full sm:w-auto">Inquire Now</Link>
-        </div>
-      </section>
-    </>
-  )
+const media = f => `${import.meta.env.BASE_URL}images/home/${f}`
+function Photo({id,alt,eager=false}){return <img src={media(id+'.jpg')} alt={alt} loading={eager?'eager':'lazy'} decoding="async"/>}
+function Motion({id,label}){
+  const ref=useRef(null), manual=useRef(false)
+  const [playing,setPlaying]=useState(false)
+  useEffect(()=>{
+    const v=ref.current, reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+    let visible=false
+    const sync=()=>{if(visible&&!manual.current&&!reduced.matches&&!document.hidden)v.play().catch(()=>{});else v.pause()}
+    let observer
+    if('IntersectionObserver' in window){observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.15});observer.observe(v)}else{visible=true;sync()}
+    reduced.addEventListener?.('change',sync);document.addEventListener('visibilitychange',sync)
+    return ()=>{observer?.disconnect();reduced.removeEventListener?.('change',sync);document.removeEventListener('visibilitychange',sync);v.pause()}
+  },[])
+  return <div className="yh-motion"><video ref={ref} muted loop playsInline preload="metadata" poster={media(id+'.jpg')} src={media(id+'.mp4')} aria-label={label} onPlay={()=>setPlaying(true)} onPause={()=>setPlaying(false)}/><button type="button" className="yh-motion-button" aria-label={playing?'Pause video':'Play video'} onClick={()=>{const v=ref.current;if(v.paused){manual.current=false;v.play().catch(()=>{})}else{manual.current=true;v.pause()}}}>{playing?'Ⅱ':'▶'}</button></div>
+}
+const services=[
+ ['H15','01 / Bridal','Elevated Bridal Makeup & Hair','/services/bridal'],
+ ['H04','02 / Heritage','South Asian Bridal','/services/south-asian-bridal'],
+ ['H09','03 / Celebrations','Non-Bridal Services','/services/non-bridal']
+]
+function Pair({ids,labels}){return <div className="yh-pair">{ids.map((id,i)=><Photo key={id} id={id} alt={labels[i]}/>)}</div>}
+export default function HomePage(){
+ return <div className="yh-page">
+  <section className="yh-hero">
+   <div className="yh-hero-copy"><p className="eyebrow hero-kicker">Yasrah Beauty · Calgary & Vancouver</p><h1 className="hero-title">Luxury beauty, authentically yours.</h1><p className="yh-sub">Enhanced Luxury, Accessible to You</p><p>Based in Calgary & Vancouver · Available Worldwide</p><div className="yh-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><Link to="/services/bridal" className="editorial-link">Explore Bridal</Link><Link to="/services/clinical" className="editorial-link">Explore Esthetics</Link></div></div>
+   <Motion id="H29" label="Yasrah Beauty cover film"/>
+  </section>
+  <section className="yh-quote"><blockquote>“YOU ARE LOVE, TO FEEL LOVE, TO SEE LOVE, TO BE LOVE”</blockquote></section>
+  <section className="yh-wrap yh-split"><Pair ids={['H01','H03']} labels={['Yasrah bridal artistry','Wedding beauty detail']}/><div><p className="eyebrow">The Yasrah experience</p><h2>Where bridal artistry and clinical esthetics meet elevated luxury that feels like home.</h2><p>Yasrah Beauty offers luxury bridal makeup and hair alongside clinical esthetic treatments, uniquely tailored to each client.</p></div></section>
+  <section className="yh-dark"><div className="yh-wrap"><div className="yh-service-head"><div><p className="eyebrow">Explore our services</p><h2>Beauty for every chapter.</h2></div><p>Thoughtful artistry designed around your features, your traditions and your vision.</p></div><div className="yh-tiles">{services.map(([id,kicker,title,to])=><article key={id}><Photo id={id} alt={title}/><p className="eyebrow">{kicker}</p><h3>{title}</h3><Link to={to} className="editorial-link-light">Explore</Link></article>)}</div></div></section>
+  <section className="yh-clinical yh-wrap yh-split"><img src={`${import.meta.env.BASE_URL}editorial/clinical-1.webp`} alt="Clinical esthetics laser treatment in progress" loading="lazy" decoding="async"/><div><p className="eyebrow">Clinical Esthetics</p><h2>Where Science Meets Holistic Practices</h2><p>Personalized clinical treatments designed around your skin. Explore laser hair removal, laser skin rejuvenation, microneedling and more.</p><Link to="/services/clinical" className="btn-dark">Explore Esthetics</Link></div></section>
+  <section className="yh-wrap yh-split"><Pair ids={['H07','H25']} labels={['Inclusive beauty artistry','Yasrah makeup portrait']}/><div><p className="eyebrow">Beauty for everyone</p><h2>Authentically yours.</h2><p>Your features, your heritage, your individuality. Our artistry begins with understanding what makes you feel like yourself.</p><Link to="/about" className="editorial-link">Discover our approach</Link></div></section>
+  <section className="yh-destination yh-sand"><Photo id="H05" alt="Destination wedding portrait"/><div><p className="eyebrow">Destination Weddings</p><h2>Wherever your love story takes you.</h2><p>Your destination may change. Your beauty experience doesn't have to.</p><Link to="/services/destination" className="btn-dark">Explore Destination</Link></div></section>
+  <section className="yh-wrap yh-split"><Pair ids={['H08','H14']} labels={['Yasrah branding photograph','Black and white Discover Yasrah portrait']}/><div><p className="eyebrow">Discover Yasrah</p><h2>What matters to us.</h2><p>Trust, transparency, authenticity, respect and compassion guide how Yasrah Beauty brings your unique vision to life.</p><Link to="/about" className="editorial-link">Discover Yasrah</Link></div></section>
+  <section className="yh-dark"><div className="yh-wrap yh-split yh-education"><Motion id="H27" label="Yasrah artistry film"/><div><p className="eyebrow">Beauty Rooted in Education</p><h2>Our artistry is built on more than trends or techniques.</h2><p>At Yasrah Beauty, our artistry is rooted in education, fundamentals, theory, and an understanding of why beauty works the way it does.</p><EditorialList variant="education" className="mt-6 text-sm text-bone/55" items={["Makeup fundamentals","Facial structure","Hair structure","Colour theory","Proportion","Hair texture","Skin preparation","Texture","Hair density","Skin analysis","Dimension","Volume","Undertones","Light","Support","Complexion matching","Photography","Movement","Product compatibility","Long-wear techniques","Longevity"]}/><Link to="/about" className="editorial-link-light">Explore our artistry</Link></div></div></section>
+  <section className="yh-wrap yh-split yh-artist yh-sand"><Photo id="H20" alt="Meet the Yasrah Beauty artist"/><div><p className="eyebrow">Meet the artist</p><h2>The person behind the artistry.</h2><p>Get to know Yasrah and the approach behind your beauty experience.</p><Link to="/about/artist" className="editorial-link">Meet the Artist</Link></div></section>
+  <section className="yh-wrap yh-heritage"><p className="eyebrow">South Asian Bridal</p><h2>Your heritage deserves artistry as thoughtful as your love story.</h2><p>Where heritage, artistry, and beauty are thoughtfully brought together.</p><Link to="/services/south-asian-bridal" className="editorial-link">Explore South Asian Bridal</Link></section>
+  <section className="yh-wrap"><p className="eyebrow">The moments in between</p><h2>A little more of our world.</h2><div className="yh-details">{['H06','H10','H13','H16','H17','H18','H21','H30','H12','H26'].map((id,i)=><Photo key={id} id={id} alt={'Yasrah Beauty editorial photograph '+(i+1)}/>)}</div><Link to="/portfolio" className="editorial-link">Explore the Portfolio</Link></section>
+  <section className="yh-cta"><p className="eyebrow">Let’s create something beautiful</p><h2>Ready to get started?</h2><Link to="/inquire" className="btn-dark">Inquire Now</Link></section>
+ </div>
 }
