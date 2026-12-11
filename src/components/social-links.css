@@ -23,3 +23,13 @@
 .yp-page .yp-social-edit .ys-social-handle{font-size:.76rem;letter-spacing:.09em;color:#e3d7ca}
 @media(max-width:767px){.yp-social-edit{width:92%;margin-bottom:1.5rem}.yp-social-edit .ys-social--feature{gap:.5rem;flex-wrap:wrap}.ys-social--feature .ys-social-link{flex:1 1 135px;min-height:44px;padding:.55rem .5rem;font-size:.72rem}.ys-social--feature .ys-social-link svg{width:16px;height:16px}}
 @media(prefers-reduced-motion:reduce){.ys-social-link{transition:none}}
+
+/* Stronger social affordance inside the espresso mobile menu only. */
+.ys-menu-social{padding-top:.55rem;color:#f5f0e7}
+.ys-menu-social-title{margin:0 0 .75rem;font-size:.78rem;line-height:1.4;font-weight:600;letter-spacing:.18em;text-transform:uppercase}
+.ys-social--menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.ys-social--menu .ys-social-link{min-height:48px;padding:.65rem .45rem;border:1.5px solid #f5f0e7;border-radius:4px;color:#f5f0e7;font-size:clamp(.82rem,3.6vw,1rem);font-weight:600;letter-spacing:.02em;box-shadow:0 3px 8px #0002;transition:background .2s,color .2s}
+.ys-social--menu .ys-social-link svg{width:21px;height:21px}
+@media(hover:hover){.ys-social--menu .ys-social-link:hover{background:#f5f0e7;color:#2a1c16}}
+.ys-social--menu .ys-social-link:active{background:#f5f0e7;color:#2a1c16}
+@media(prefers-reduced-motion:reduce){.ys-social--menu .ys-social-link{transition:none}}
