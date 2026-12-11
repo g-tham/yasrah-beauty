@@ -9,6 +9,22 @@ const groups=[
  ['makeup','Makeup Inspiration',[35,31,41,72,45,76,11,1,2,3,5,6,8,12,14,17,21,23,25,32,36,38,47,54,60,62,66,83,86,91,96,97,98,99,105,107,114,119]],
  ['hair','Hair Inspiration',[13,56,34,85,55,70,9,16,4,7,24,26,28,29,37,42,44,48,49,59,63,64,65,67,68,73,74,81,82,87,89,94,104,110,111,113,116]]
 ].map(([key,title,nums])=>({key,title,ids:nums.map(n=>'P'+String(n).padStart(2,'0'))}))
+function DestinationBackground(){
+ const ref=useRef(null)
+ useEffect(()=>{
+   const video=ref.current
+   if(!video)return
+   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)')
+   let visible=false
+   const sync=()=>{if(visible&&!reduced.matches&&!document.hidden){video.muted=true;video.play().catch(()=>{})}else video.pause()}
+   let observer
+   if('IntersectionObserver' in window){observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()},{threshold:.15});observer.observe(video)}else{visible=true;sync()}
+   reduced.addEventListener?.('change',sync)
+   document.addEventListener('visibilitychange',sync)
+   return ()=>{observer?.disconnect();reduced.removeEventListener?.('change',sync);document.removeEventListener('visibilitychange',sync);video.pause()}
+ },[])
+ return <video ref={ref} className="yp-destination-water" muted loop playsInline preload="none" poster={`${import.meta.env.BASE_URL}editorial/destination-beach.jpg`} src={`${import.meta.env.BASE_URL}editorial/destination-beach.mp4`} aria-hidden="true" tabIndex={-1}/>
+}
 function Spotlight({group,number,onView}){
  const [active,setActive]=useState(1)
  const rail=useRef(null)
@@ -41,7 +57,7 @@ export default function PortfolioPage(){
  <section className="yp-social-edit" aria-labelledby="ys-social-title"><div className="yp-social-inner"><p className="eyebrow">Beyond the Portfolio</p><h2 id="ys-social-title">The Social Edit</h2><p>Behind the scenes, bridal artistry and more.</p><SocialLinks variant="feature"/><p className="ys-social-handle">@yasrahbeauty</p></div></section>
  <nav className="yp-tabs" aria-label="Portfolio categories"><a href="#bridal">Bridal</a><a href="#makeup">Makeup</a><a href="#hair">Hair</a></nav>
  <Spotlight group={groups[0]} number={1} onView={onView}/>
- <section className="yp-destination"><img src={media('P100')} alt="Destination wedding photography" loading="lazy" decoding="async"/><div><p className="eyebrow">Destination Weddings</p><h2>Love, wherever it takes you.</h2><p>Explore the Yasrah destination experience.</p><Link to="/services/destination" className="editorial-link">Destination Weddings</Link></div></section>
+ <section className="yp-destination yp-destination-cinematic"><DestinationBackground/><img src={media('P100')} alt="Destination wedding photography" loading="lazy" decoding="async"/><div><p className="eyebrow">Destination Weddings</p><h2>Love, wherever it takes you.</h2><p>Explore the Yasrah destination experience.</p><Link to="/services/destination" className="editorial-link">Destination Weddings</Link></div></section>
  <Spotlight group={groups[1]} number={2} onView={onView}/><Spotlight group={groups[2]} number={3} onView={onView}/>
  <section className="yh-cta"><h2>Ready to get started?</h2><Link to="/inquire" className="btn-dark">Inquire Now</Link></section>
  <dialog className="yp-lightbox" ref={dialog} onClick={e=>{if(e.target===e.currentTarget)e.currentTarget.close()}} onClose={()=>setView(null)}><button type="button" aria-label="Close enlarged photograph" onClick={()=>dialog.current.close()}>×</button>{view&&<img src={media(view.id)} alt={view.title+' enlarged photograph'}/>}</dialog></div>
