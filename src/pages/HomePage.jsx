@@ -48,8 +48,8 @@ function WeddingMoments(){
 export default function HomePage(){
  return <div className="yh-page">
   <section className="yh-hero">
-   <div className="yh-hero-copy"><p className="eyebrow hero-kicker">Yasrah Beauty · Calgary & Vancouver</p><h1 className="hero-title">Luxury beauty, authentically yours.</h1><p className="yh-sub">Enhanced luxury, accessible to you</p><p>Based in Calgary & Vancouver · Available worldwide</p><div className="yh-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><Link to="/services/bridal" className="editorial-link">Bridal Services</Link><Link to="/services/clinical" className="editorial-link">Clinical Esthetics</Link></div></div>
-   <div className="yh-hero-portrait"><img src={media("hero-bridal-portrait.webp")} alt="Bride in a white gown seated on a velvet sofa" width={1007} height={1460} loading="eager" fetchPriority="high" decoding="async"/></div>
+   <div className="yh-hero-copy" style={{"--yh-hero-portrait":`url("${media("hero-bridal-portrait.webp")}")`}}><p className="eyebrow hero-kicker">Yasrah Beauty · Calgary & Vancouver</p><h1 className="hero-title">Luxury beauty, authentically yours.</h1><p className="yh-sub">Enhanced luxury, accessible to you</p><p>Based in Calgary & Vancouver · Available worldwide</p><div className="yh-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><Link to="/services/bridal" className="editorial-link">Bridal Services</Link><Link to="/services/clinical" className="editorial-link">Clinical Esthetics</Link></div></div>
+   <Motion id="H29" label="Yasrah Beauty cover film"/>
   </section>
   <section className="yh-quote"><blockquote>“YOU ARE LOVE, TO FEEL LOVE, TO SEE LOVE, TO BE LOVE”</blockquote></section>
   <section className="yh-wrap yh-split"><Pair ids={['H01','H03']} labels={['Yasrah bridal artistry','Wedding beauty detail']}/><div><p className="eyebrow">The Yasrah experience</p><h2>Where bridal artistry and clinical esthetics meet elevated luxury that feels like home.</h2><p>Yasrah Beauty offers luxury bridal makeup and hair alongside clinical esthetic treatments, uniquely tailored to each client.</p></div></section>

@@ -227,29 +227,23 @@
 @media(max-width:767px){.yh-service-card .yh-service-cta{padding-inline:.62rem;font-size:clamp(.62rem,2.65vw,.75rem);letter-spacing:.11em}}
 @media(prefers-reduced-motion:reduce){.yh-service-card:active .yh-service-cta{transform:none}}
 
-/* Portrait cover: show the complete photograph without stretching or cropping. */
-.yh-hero-portrait {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  padding: clamp(1rem, 2.4vw, 2.5rem);
+/* The bridal photograph is the backdrop of the introductory copy only.
+   The original cover film retains its independent grid cell. */
+.yh-hero-copy {
+  color: #f5f0e7;
+  background-color: #2a1c16;
+  background-image: linear-gradient(90deg, rgba(42,28,22,.79), rgba(42,28,22,.62)), var(--yh-hero-portrait);
+  background-size: cover;
+  background-position: center, center 40%;
+  background-repeat: no-repeat;
 }
-.yh-page .yh-hero-portrait img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: clamp(530px, 48vw, 730px);
-  aspect-ratio: 1007 / 1460;
-  object-fit: contain;
-  object-position: center;
+.yh-hero-copy > :is(h1,p) {
+  text-shadow: 0 1px 9px rgba(42,28,22,.45);
 }
+.yh-hero-copy :is(a,button):focus-visible { outline-color: #f5f0e7; }
 @media (max-width: 767px) {
-  .yh-hero-portrait { padding: 0; }
-  .yh-page .yh-hero-portrait img {
-    width: 100%;
-    height: auto;
-    max-height: none;
+  .yh-hero-copy {
+    background-image: linear-gradient(180deg, rgba(42,28,22,.73), rgba(42,28,22,.64) 48%, rgba(42,28,22,.81)), var(--yh-hero-portrait);
+    background-position: center, center 40%;
   }
 }
