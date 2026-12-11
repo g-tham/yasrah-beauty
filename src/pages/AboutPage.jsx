@@ -58,7 +58,7 @@ export default function AboutPage() {
       </section>
       <section className="photo-section photo-artist">
         <div className="photo-split">
-          <EditorialPhoto file="about-meet-artist.webp" alt="Nikeeta, the artist behind Yasrah Beauty" className="photo-artist-image" />
+          <div className="photo-artist-crop"><EditorialPhoto file="about-meet-artist.webp" alt="Nikeeta, the artist behind Yasrah Beauty" className="photo-artist-image" /></div>
           <div className="photo-text">
             <h2 className="section-title">Meet the artist.</h2>
             <p className="body-copy mt-5">Hi, I’m Nikeeta, the heart and soul behind Yasrah Beauty.</p>
