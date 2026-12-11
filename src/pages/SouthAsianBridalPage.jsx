@@ -14,7 +14,8 @@ const descriptions = {
   21:'Bride in red traditional attire surrounded by greenery'
 }
 function Photo({ n, eager=false }) {
-  return <img src={media(n)} alt={descriptions[n] || ''} loading={eager?'eager':'lazy'} decoding="async"/>
+  const photo = <img src={media(n)} alt={descriptions[n] || ''} loading={eager?'eager':'lazy'} decoding="async"/>
+  return [1,12,20].includes(n) ? <div className={`sab-approved-crop sab-crop-${n}`}>{photo}</div> : photo
 }
 const layouts = {
   'South Asian Bridal': { images:[1,8], tone:'sab-olive', id:'story' },
