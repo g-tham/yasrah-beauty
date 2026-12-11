@@ -5,8 +5,8 @@ import '../client-care-photos.css'
 const bridalSteps = [
   ['Inquire','Complete the online bridal intake form to share your date and service needs.'],
   ['Consult','Yasrah Beauty will reach out by email to arrange a virtual consultation, finalize your quote and review contract details.'],
-  ['Secure Your Date','Receive and complete your Yasrah Beauty contract. Your date is secured once the signed contract and retainer are received.'],
-  ['Final Details','Receive the final invoice, timeline and calendar information, and pay the non-refundable 25% retainer.'],
+  ['Secure Your Date','Receive and sign your Yasrah Beauty contract and pay the non-refundable 25% retainer at the time of signing. Your date is secured once both have been received.'],
+  ['Final Details','Receive the final invoice, timeline and calendar information.'],
 ]
 
 const clinicalSteps = [
