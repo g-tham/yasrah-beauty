@@ -86,9 +86,9 @@
 }
 
 /* About page only: keep the artist's face and upper body prominent. */
-.photo-artist-crop{width:100%;min-width:0;aspect-ratio:4/5;max-height:640px;overflow:hidden}
-.photo-artist-crop>.photo-artist-image{width:100%;height:100%;max-height:none;object-position:left top;transform:scale(1.35);transform-origin:left top}
+.photo-artist-crop{width: min(100%, 340px);min-width:0;aspect-ratio:3/5;max-height:none;overflow:hidden;justify-self:center}
+.photo-artist-crop>.photo-artist-image{width:100%;height:100%;max-height:none;object-position:left top;transform:scale(1.2);transform-origin:left top}
 @media(max-width:767px){
- .photo-artist-crop{aspect-ratio:4/3}
- .photo-artist-crop>.photo-artist-image{transform:scale(1.25)}
+ .photo-artist-crop{width:min(72%,245px);aspect-ratio:3/5}
+ .photo-artist-crop>.photo-artist-image{transform:scale(1.15)}
 }
