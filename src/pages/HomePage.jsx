@@ -48,7 +48,7 @@ function WeddingMoments(){
 export default function HomePage(){
  return <div className="yh-page">
   <section className="yh-hero">
-   <div className="yh-hero-copy" style={{"--yh-hero-portrait":`url("${media("hero-bridal-portrait.webp")}")`}}><p className="eyebrow hero-kicker">Yasrah Beauty · Calgary & Vancouver</p><h1 className="hero-title">Luxury beauty, authentically yours.</h1><p className="yh-sub">Enhanced luxury, accessible to you</p><p>Based in Calgary & Vancouver · Available worldwide</p><div className="yh-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><Link to="/services/bridal" className="editorial-link">Bridal Services</Link><Link to="/services/clinical" className="editorial-link">Clinical Esthetics</Link></div></div>
+   <div className="yh-hero-copy"><p className="eyebrow hero-kicker">Yasrah Beauty · Calgary & Vancouver</p><h1 className="hero-title">Luxury beauty, authentically yours.</h1><p className="yh-sub">Enhanced luxury, accessible to you</p><p>Based in Calgary & Vancouver · Available worldwide</p><div className="yh-actions"><Link to="/inquire" className="btn-dark">Inquire Now</Link><Link to="/services/bridal" className="editorial-link">Bridal Services</Link><Link to="/services/clinical" className="editorial-link">Clinical Esthetics</Link></div></div>
    <Motion id="H29" label="Yasrah Beauty cover film"/>
   </section>
   <section className="yh-quote"><blockquote>“YOU ARE LOVE, TO FEEL LOVE, TO SEE LOVE, TO BE LOVE”</blockquote></section>

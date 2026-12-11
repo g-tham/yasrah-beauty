@@ -226,24 +226,3 @@
 @media(hover:hover) and (pointer:fine){.yh-service-card:hover .yh-service-cta{background:#c6b7a6}}
 @media(max-width:767px){.yh-service-card .yh-service-cta{padding-inline:.62rem;font-size:clamp(.62rem,2.65vw,.75rem);letter-spacing:.11em}}
 @media(prefers-reduced-motion:reduce){.yh-service-card:active .yh-service-cta{transform:none}}
-
-/* The bridal photograph is the backdrop of the introductory copy only.
-   The original cover film retains its independent grid cell. */
-.yh-hero-copy {
-  color: #f5f0e7;
-  background-color: #2a1c16;
-  background-image: linear-gradient(90deg, rgba(42,28,22,.79), rgba(42,28,22,.62)), var(--yh-hero-portrait);
-  background-size: cover;
-  background-position: center, center 40%;
-  background-repeat: no-repeat;
-}
-.yh-hero-copy > :is(h1,p) {
-  text-shadow: 0 1px 9px rgba(42,28,22,.45);
-}
-.yh-hero-copy :is(a,button):focus-visible { outline-color: #f5f0e7; }
-@media (max-width: 767px) {
-  .yh-hero-copy {
-    background-image: linear-gradient(180deg, rgba(42,28,22,.73), rgba(42,28,22,.64) 48%, rgba(42,28,22,.81)), var(--yh-hero-portrait);
-    background-position: center, center 40%;
-  }
-}
