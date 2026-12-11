@@ -52,7 +52,7 @@ export default function NonBridalPage() {
         <div><p className="eyebrow">Hairstyling Services</p><p className="mt-3 font-display text-4xl">$185 + GST</p></div>
         <div><p className="eyebrow">Makeup Services</p><p className="mt-3 font-display text-4xl">$185 + GST</p></div>
       </div>
-      <p className="mt-6 text-xs uppercase tracking-[0.18em] text-ink/50">Mobile services require an additional travel fee.</p>
+      <p className="mt-6 text-xs uppercase tracking-[0.18em] text-ink/50">Studio and mobile appointments are available. Mobile services require an additional travel fee.</p>
       <Link to="/inquire" className="btn-dark mt-8 w-full sm:w-auto">Inquire Now</Link>
     </section>
     <section className="nb-gallery">
