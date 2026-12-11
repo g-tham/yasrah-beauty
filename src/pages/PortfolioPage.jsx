@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react'
 import Link from '../components/SiteLink'
+import SocialLinks from '../components/SocialLinks'
 import './home-portfolio-editorial.css'
 
 const media = id => `${import.meta.env.BASE_URL}images/portfolio/${id}.jpg`
@@ -37,6 +38,7 @@ export default function PortfolioPage(){
  const dialog=useRef(null);const [view,setView]=useState(null)
  function onView(id,title){setView({id,title});dialog.current.showModal()}
  return <div className="yp-page"><section className="yp-intro"><p className="eyebrow">The Yasrah portfolio</p><h1>Our Work</h1><p>A celebration of beauty, individuality and artistry.</p></section>
+ <section className="yp-social-edit" aria-labelledby="ys-social-title"><div className="yp-social-inner"><p className="eyebrow">Beyond the Portfolio</p><h2 id="ys-social-title">The Social Edit</h2><p>Behind the scenes, bridal artistry and more.</p><SocialLinks variant="feature"/><p className="ys-social-handle">@yasrahbeauty</p></div></section>
  <nav className="yp-tabs" aria-label="Portfolio categories"><a href="#bridal">Bridal</a><a href="#makeup">Makeup</a><a href="#hair">Hair</a></nav>
  <Spotlight group={groups[0]} number={1} onView={onView}/>
  <section className="yp-destination"><img src={media('P100')} alt="Destination wedding photography" loading="lazy" decoding="async"/><div><p className="eyebrow">Destination Weddings</p><h2>Love, wherever it takes you.</h2><p>Explore the Yasrah destination experience.</p><Link to="/services/destination" className="editorial-link">Destination Weddings</Link></div></section>
