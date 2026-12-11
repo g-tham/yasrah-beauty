@@ -1,0 +1,25 @@
+/* Variation 2: visible sitewide social links and editorial Portfolio feature. */
+.ys-social{display:flex;align-items:center;justify-content:center;gap:.65rem}
+.ys-social-link{display:inline-flex;align-items:center;justify-content:center;gap:.42rem;text-decoration:none;color:inherit;min-width:0;white-space:nowrap}
+.ys-social-link svg{width:18px;height:18px;flex:none}
+.ys-social-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.ys-social--mobile{gap:1.5rem;margin-top:0}
+.ys-social--mobile .ys-social-link{min-height:44px;font-size:.72rem;letter-spacing:.045em}
+.ys-social--desktop{gap:.25rem;border-inline-start:1px solid #2a1c1626;padding-inline-start:.6rem}
+.ys-social--desktop .ys-social-link{min-height:44px;min-width:40px;font-size:.7rem}
+.ys-social--desktop .ys-social-link span{display:none}
+@media(min-width:1440px){.ys-social--desktop .ys-social-link span{display:inline}.ys-social--desktop{gap:.8rem}}
+@media(hover:hover){.ys-social--mobile .ys-social-link:hover,.ys-social--desktop .ys-social-link:hover{text-decoration:underline;text-underline-offset:4px;opacity:.75}}
+.yp-social-edit{margin:0 auto 2rem;width:89%;max-width:1100px;background:#2a1c16;color:#f5f0e7;padding:8px}
+.yp-social-inner{border:1px solid #f5f0e74d;text-align:center;padding:clamp(1.5rem,4vw,3rem) clamp(.65rem,3vw,2rem)}
+.yp-page .yp-social-edit h2{font-size:clamp(2.1rem,4.2vw,3.7rem);margin:.45rem 0 .65rem;color:inherit}
+.yp-social-edit .eyebrow{color:#e3d7ca}
+.yp-social-edit p{margin-inline:auto}
+.yp-social-edit .ys-social--feature{margin:1.25rem auto .9rem;max-width:540px;gap:.8rem}
+.ys-social--feature .ys-social-link{flex:1 1 0;border:1px solid #f5f0e7;border-radius:2px;min-height:48px;padding:.65rem .9rem;font-size:.76rem;letter-spacing:.025em;box-shadow:0 3px 9px #0002;transition:background .2s,color .2s}
+.ys-social--feature .ys-social-link:first-child{background:#f5f0e7;color:#2a1c16}
+.ys-social--feature .ys-social-link:last-child{background:transparent;color:#f5f0e7}
+@media(hover:hover){.ys-social--feature .ys-social-link:hover{background:#e8e0d5;color:#2a1c16}}
+.yp-page .yp-social-edit .ys-social-handle{font-size:.76rem;letter-spacing:.09em;color:#e3d7ca}
+@media(max-width:767px){.yp-social-edit{width:92%;margin-bottom:1.5rem}.yp-social-edit .ys-social--feature{gap:.5rem;flex-wrap:wrap}.ys-social--feature .ys-social-link{flex:1 1 135px;min-height:44px;padding:.55rem .5rem;font-size:.72rem}.ys-social--feature .ys-social-link svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.ys-social-link{transition:none}}
