@@ -137,12 +137,9 @@ export default function Header() {
               <SiteLink to="/portfolio" onClick={closeMobile} className={`mobile-main-link ${active('/portfolio') ? 'is-current' : ''}`} aria-current={active('/portfolio') ? 'page' : undefined}><span>04</span>Portfolio</SiteLink>
             </div>
             <SiteLink to="/inquire" onClick={closeMobile} className="btn-light w-full">Inquire Now</SiteLink>
-            <div className="flex justify-between gap-6 pt-3 text-xs text-bone/75">
-              <span className="eyebrow text-bone/50">Follow Yasrah</span>
-              <div className="flex gap-5">
-                <a href="https://www.instagram.com/yasrahbeauty?gwpx=b3d3amhtejZ6bjBy" target="_blank" rel="noreferrer">Instagram</a>
-                <a href="https://www.tiktok.com/@yasrahbeauty?_r=1&_t=ZS-9C3L80s8mua" target="_blank" rel="noreferrer">TikTok</a>
-              </div>
+            <div className="ys-menu-social">
+              <p className="ys-menu-social-title">Follow Yasrah</p>
+              <SocialLinks variant="menu"/>
             </div>
           </nav>
         </div>, document.body)}
