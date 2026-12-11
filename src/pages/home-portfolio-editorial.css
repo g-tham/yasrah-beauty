@@ -251,7 +251,7 @@
 .yh-page .yh-heritage-photo h2,.yh-page .yh-heritage-photo p{color:#f5f0e7;text-shadow:0 1px 6px #180e0b70}
 .yh-page .yh-heritage-photo .editorial-link{margin-top:1.5rem;color:#2a1c16;background:#d5dcd6;text-shadow:none}
 .yp-slide.yp-slide-bridal-crop{overflow:hidden}
-.yp-slide.yp-slide-bridal-crop img{transform:scale(1.5);transform-origin:58% 28%;object-position:center 35%}
+.yp-slide.yp-slide-bridal-crop img{transform:scale(1.5);transform-origin:73% 20%;object-position:center 35%}
 @media(max-width:767px){
  .yh-page .yh-heritage-photo{min-height:420px;padding:3rem 6%;background-image:linear-gradient(rgba(28,18,15,.60),rgba(28,18,15,.67)),var(--yh-heritage-image);background-position:center 66%}
  .yp-tabs{gap:clamp(.65rem,3vw,1.15rem);flex-wrap:wrap}
