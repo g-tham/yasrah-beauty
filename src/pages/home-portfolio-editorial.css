@@ -226,3 +226,22 @@
 @media(hover:hover) and (pointer:fine){.yh-service-card:hover .yh-service-cta{background:#c6b7a6}}
 @media(max-width:767px){.yh-service-card .yh-service-cta{padding-inline:.62rem;font-size:clamp(.62rem,2.65vw,.75rem);letter-spacing:.11em}}
 @media(prefers-reduced-motion:reduce){.yh-service-card:active .yh-service-cta{transform:none}}
+
+/* Approved cinematic Portfolio destination feature. */
+.yp-page .yp-destination-cinematic{position:relative;isolation:isolate;overflow:hidden;padding:clamp(30px,5vw,72px) 5.5%;min-height:460px;background:#3e423e;color:#f5f0e7}
+.yp-destination-cinematic>.yp-destination-water{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 48%;z-index:-2;pointer-events:none}
+.yp-destination-cinematic::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(22,24,22,.35),rgba(22,24,22,.72))}
+.yp-destination-cinematic>img{box-shadow:0 12px 38px #0005;border:1px solid #f5f0e740}
+.yp-destination-cinematic>div{min-width:0}
+.yp-destination-cinematic .eyebrow,.yp-destination-cinematic h2,.yp-destination-cinematic p{color:#f5f0e7;text-shadow:0 1px 6px #0005}
+.yp-page .yp-destination-cinematic h2{font-size:clamp(2.65rem,4.6vw,4.5rem);margin:.6rem 0 1.2rem}
+.yp-destination-cinematic .editorial-link{color:#2a1c16;background:#d5dcd6;border-color:#2a1c16;text-shadow:none}
+@media(max-width:767px){
+ .yp-page .yp-destination-cinematic{padding:26px 5.5% 36px;min-height:0;gap:24px}
+ .yp-destination-cinematic>.yp-destination-water{object-position:center 58%}
+ .yp-destination-cinematic::before{background:linear-gradient(180deg,#171b1938,#171b19b3 60%,#171b19d1)}
+ .yp-page .yp-destination-cinematic h2{font-size:clamp(2.25rem,10vw,2.65rem)}
+}
+/* Eight homepage details: four across on desktop, two across on phones. */
+.yh-details{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:767px){.yh-details{grid-template-columns:repeat(2,minmax(0,1fr))}}
