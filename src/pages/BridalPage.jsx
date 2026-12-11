@@ -25,15 +25,15 @@ function PriceLine({ price }) {
 const packageGroups = {
   Packages: [
     ['The Yasrah Signature Package','Bride + 2 guests','$1,900 + GST'],
-    ['The Muse Package','Bride + 3 guests','$2,400'],
-    ['The Heirloom Package','Bride + 4 guests','$2,850'],
-    ['The Amour Package','Bride + 5 guests','$3,500'],
+    ['The Muse Package','Bride + 3 guests','$2,400 + GST'],
+    ['The Heirloom Package','Bride + 4 guests','$2,850 + GST'],
+    ['The Amour Package','Bride + 5 guests','$3,500 + GST'],
   ],
   'South Asian Bridal Packages': [
-    ['The Ayah Package','3 event days · bride + at least 2 guests','$3,949+'],
-    ['The Noor Package','4 event days · bride + at least 2 guests','$5,099+'],
-    ['The Rooh Package','5 event days · bride + at least 2 guests','$5,749+'],
-    ['The Yasrah Rani Package','7 event days · bride + at least 2 guests','$7,999+'],
+    ['The Ayah Package','3 event days · bride + at least 2 guests','$3,949+ + GST'],
+    ['The Noor Package','4 event days · bride + at least 2 guests','$5,099+ + GST'],
+    ['The Rooh Package','5 event days · bride + at least 2 guests','$5,749+ + GST'],
+    ['The Yasrah Rani Package','7 event days · bride + at least 2 guests','$7,999+ + GST'],
   ],
 }
 const inquiryPath = (name, group) => `/inquire?service=${encodeURIComponent(group === 'South Asian Bridal Packages' ? 'South Asian Bridal' : 'Bridal Hair & Makeup')}&package=${encodeURIComponent(name)}`
@@ -140,15 +140,15 @@ export default function BridalPage() {
 
       <div key={active} className="tab-panel mt-7 sm:mt-9">
         {active==='Brides-to-Be' && <div className="space-y-6">
-          <p className="body-copy max-w-3xl">Weekend bookings require either The Yasrah Signature Package (minimum package price of $1,900) or a bride-only booking at a flat rate of $800.</p>
-          <Card title="Bridal Services"><p>These rates apply to brides receiving luxury services alongside at least two guests receiving both luxury hair and makeup services, or bookings with an equivalent minimum value of $1,900.</p><EditorialList items={["Bridal hair and makeup — $500 + GST", "Bridal hair and makeup preview — $500 + GST", "Bridal pre-event makeup — $275 + GST", "Bridal pre-event hair — $275 + GST"]} /></Card>
+          <p className="body-copy max-w-3xl">Weekend bookings require either The Yasrah Signature Package (minimum package price of $1,900 + GST) or a bride-only booking at a flat rate of $800 + GST.</p>
+          <Card title="Bridal Services"><p>These rates apply to brides receiving luxury services alongside at least two guests receiving both luxury hair and makeup services, or bookings with an equivalent minimum value of $1,900 + GST.</p><EditorialList items={["Bridal hair and makeup — $500 + GST", "Bridal hair and makeup preview — $500 + GST", "Bridal pre-event makeup — $275 + GST", "Bridal pre-event hair — $275 + GST"]} /></Card>
           <div className="grid gap-6 lg:grid-cols-2">
             <Card title="Bridal Services Only — Weekends"><p>These rates apply to brides receiving services during our peak season (May to October), on Saturdays from 6 am to 3 pm.</p><p>This includes travel within Calgary only. Additional travel fees may apply to destinations outside the city.</p><EditorialList items={["Bridal hair and makeup — $800 + GST", "Travel within Calgary", "Touch-up kits", "Lashes", "Western veil setting / Eastern bridal setting and pinning", "Content creation (1 hour, optional)"]} /><br/><EditorialList items={["Bridal hair and makeup with bridal preview — $1,300 + GST", "Travel within Calgary", "Touch-up kits", "Lashes", "Western veil setting / Eastern bridal setting and pinning", "Content creation (1 hour, optional)"]} /></Card>
             <Card title="Bridal Services Only — Weekday Package"><p>The perfect elopement-style package for brides only, available Monday to Thursday.</p><EditorialList items={["Bridal hair and makeup", "Bridal preview", "Travel within Calgary — $1,200 + GST", "Touch-up kits", "Lashes", "Western veil setting / Eastern bridal setting and pinning", "Content creation (1 hour, optional)"]} /></Card>
           </div>
         </div>}
 
-        {active==='Non-Bridal Services' && <div><Card title="Non-Bridal Services"><p>For every celebration beyond the wedding day, Yasrah Beauty offers elevated hair and makeup artistry designed to make you feel effortlessly beautiful and completely yourself. From intimate celebrations and milestone moments to galas, photo shoots, cultural events, and special occasions, each look is thoughtfully tailored to your features, personal style, and the occasion.</p><p>Our approach is refined yet personal—enhancing what makes you uniquely you while creating polished, camera-ready beauty that lasts from the first moment to the final celebration.</p><EditorialList items={["Hairstyling services — $185 + GST", "Makeup services — $185 + GST"]} /><p>Mobile services require an additional travel fee.</p></Card><Link to="/services/non-bridal" className="editorial-link mt-8">Non-Bridal Services</Link></div>}
+        {active==='Non-Bridal Services' && <div><Card title="Non-Bridal Services"><p>For every celebration beyond the wedding day, Yasrah Beauty offers elevated hair and makeup artistry designed to make you feel effortlessly beautiful and completely yourself. From intimate celebrations and milestone moments to galas, photo shoots, cultural events, and special occasions, each look is thoughtfully tailored to your features, personal style, and the occasion.</p><p>Our approach is refined yet personal—enhancing what makes you uniquely you while creating polished, camera-ready beauty that lasts from the first moment to the final celebration.</p><EditorialList items={["Hairstyling services — $185 + GST", "Makeup services — $185 + GST"]} /><p>Both studio and mobile appointments are available. Mobile services require an additional travel fee.</p></Card><Link to="/services/non-bridal" className="editorial-link mt-8">Non-Bridal Services</Link></div>}
 
         {active==='Packages' && <div className="space-y-6">
           <PackageComparison key={active} group={active} />
@@ -161,7 +161,7 @@ export default function BridalPage() {
 
         {active==='South Asian Bridal Packages' && <div className="space-y-6">
           <PackageComparison key={active} group={active} />
-          <p className="text-sm leading-6 text-ink/65">Prices may increase as the final number of services increases.</p>
+          <p className="text-sm leading-6 text-ink/65">All prices are subject to 5% GST. Prices may increase as the final number of services increases.</p>
           <SharedInclusions>
             <p>All Yasrah Beauty packages include bridal hair and makeup, a bridal preview, local travel within the city only, fees for additional artists if necessary, extension installation, pinning, setting, dressing, non-bridal hair and makeup services, touch-up kits and lashes.</p>
             <EditorialList items={["Guest hair and makeup", "Local city travel (travel outside Calgary and travel in BC are subject to change)"]} />
