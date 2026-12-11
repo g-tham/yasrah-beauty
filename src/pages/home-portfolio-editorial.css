@@ -226,3 +226,30 @@
 @media(hover:hover) and (pointer:fine){.yh-service-card:hover .yh-service-cta{background:#c6b7a6}}
 @media(max-width:767px){.yh-service-card .yh-service-cta{padding-inline:.62rem;font-size:clamp(.62rem,2.65vw,.75rem);letter-spacing:.11em}}
 @media(prefers-reduced-motion:reduce){.yh-service-card:active .yh-service-cta{transform:none}}
+
+/* Portrait cover: show the complete photograph without stretching or cropping. */
+.yh-hero-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(1rem, 2.4vw, 2.5rem);
+}
+.yh-page .yh-hero-portrait img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(530px, 48vw, 730px);
+  aspect-ratio: 1007 / 1460;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 767px) {
+  .yh-hero-portrait { padding: 0; }
+  .yh-page .yh-hero-portrait img {
+    width: 100%;
+    height: auto;
+    max-height: none;
+  }
+}
