@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useLocation } from 'react-router-dom'
 import SiteLink from './SiteLink'
 import Icon from './Icon'
+import SocialLinks from './SocialLinks'
 
 const aboutLinks = [
   ['/about','About Yasrah'],
@@ -100,13 +101,15 @@ export default function Header() {
             <span className="grid w-5 gap-[5px]" aria-hidden="true"><span className="h-px w-full bg-ink"/><span className="ml-auto h-px w-4 bg-ink"/></span>
           </button>
         </div>
-        <div className="hidden items-center justify-between gap-5 lg:flex">
+        <div className="lg:hidden"><SocialLinks variant="mobile"/></div>
+        <div className="hidden items-center justify-between gap-4 lg:flex">
           <SiteLink to="/" className="shrink-0 font-display text-2xl tracking-[0.16em]">YASRAH BEAUTY</SiteLink>
           <nav aria-label="Main navigation" className="flex items-center gap-5 xl:gap-7">
             <SiteLink to="/" className={navClass('/')} aria-current={active('/') ? 'page' : undefined}>Home</SiteLink>
             {desktopDropdown('about', 'About', aboutLinks, aboutActive, '/about')}
             {desktopDropdown('services', 'Services', serviceLinks, servicesActive)}
             <SiteLink to="/portfolio" className={navClass('/portfolio')} aria-current={active('/portfolio') ? 'page' : undefined}>Portfolio</SiteLink>
+            <SocialLinks variant="desktop"/>
             <SiteLink to="/inquire" className="btn-dark !px-5 !py-3">Inquire Now</SiteLink>
           </nav>
         </div>
